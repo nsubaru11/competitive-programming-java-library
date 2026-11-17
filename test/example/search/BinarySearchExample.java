@@ -12,20 +12,25 @@ public final class BinarySearchExample {
 		};
 
 		// 条件を満たす値
-		System.out.println(BinarySearch.normalSearch(0, 100, cmp));
+		System.out.println(BinarySearch.contains(0, 100, cmp));
 		System.out.println();
 
 		// 最小・最大
-		System.out.println(BinarySearch.lowerBoundSearch(0, 100, cmp));
-		System.out.println(BinarySearch.upperBoundSearch(0, 100, cmp));
+		System.out.println(BinarySearch.lowerBound(0, 100, cmp));
+		System.out.println(BinarySearch.upperBound(0, 100, cmp));
+		System.out.println();
+
+		// 条件を満たす値の個数
+		System.out.println(BinarySearch.count(0, 100, cmp));
 		System.out.println();
 
 		// long の範囲
-		System.out.println(BinarySearch.lowerBoundSearch(0L, 1L << 40, x -> Long.compare(x, 123_456_789_012L)));
+		System.out.println(BinarySearch.lowerBound(0L, 1L << 40, x -> Long.compare(x, 123_456_789_012L)));
 		System.out.println();
 
 		// 見つからないとき
-		int i = BinarySearch.normalSearch(0, 100, x -> Long.compare(x * x, 50));
+		System.out.println(BinarySearch.contains(0, 100, x -> Long.compare(x * x, 50)));
+		int i = BinarySearch.lowerBound(0, 100, x -> Long.compare(x * x, 50));
 		System.out.println(i);
 		System.out.println(~i);
 	}
