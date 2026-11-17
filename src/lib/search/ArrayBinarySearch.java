@@ -47,8 +47,7 @@ public final class ArrayBinarySearch {
 
 	public static int count(final int[] a, final int v) {
 		final int up = upperBound(a, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, v) + 1;
 	}
 
 	public static int count(final int[] a, final int l, final int r) {
@@ -58,8 +57,7 @@ public final class ArrayBinarySearch {
 
 	public static int count(final int[] a, final int l, final int r, final int v) {
 		final int up = upperBound(a, l, r, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, l, r, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, l, r, v) + 1;
 	}
 	// endregion
 
@@ -93,8 +91,7 @@ public final class ArrayBinarySearch {
 
 	public static int count(final long[] a, final long v) {
 		final int up = upperBound(a, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, v) + 1;
 	}
 
 	public static int count(final long[] a, final long l, final long r) {
@@ -104,8 +101,7 @@ public final class ArrayBinarySearch {
 
 	public static int count(final long[] a, final int l, final int r, final long v) {
 		final int up = upperBound(a, l, r, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, l, r, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, l, r, v) + 1;
 	}
 	// endregion
 
@@ -139,8 +135,7 @@ public final class ArrayBinarySearch {
 
 	public static int count(final double[] a, final double v) {
 		final int up = upperBound(a, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, v) + 1;
 	}
 
 	public static int count(final double[] a, final double l, final double r) {
@@ -150,8 +145,7 @@ public final class ArrayBinarySearch {
 
 	public static int count(final double[] a, final int l, final int r, final double v) {
 		final int up = upperBound(a, l, r, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, l, r, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, l, r, v) + 1;
 	}
 	// endregion
 
@@ -185,8 +179,7 @@ public final class ArrayBinarySearch {
 
 	public static <T extends Comparable<? super T>> int count(final T[] a, final T v) {
 		final int up = upperBound(a, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, v) + 1;
 	}
 
 	public static <T extends Comparable<? super T>> int count(final T[] a, final T l, final T r) {
@@ -196,8 +189,7 @@ public final class ArrayBinarySearch {
 
 	public static <T extends Comparable<? super T>> int count(final T[] a, final int l, final int r, final T v) {
 		final int up = upperBound(a, l, r, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, l, r, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, l, r, v) + 1;
 	}
 	// endregion
 
@@ -231,8 +223,7 @@ public final class ArrayBinarySearch {
 
 	public static int count(final IntArray a, final int v) {
 		final int up = upperBound(a, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, v) + 1;
 	}
 
 	public static int count(final IntArray a, final int l, final int r) {
@@ -242,8 +233,7 @@ public final class ArrayBinarySearch {
 
 	public static int count(final IntArray a, final int l, final int r, final int v) {
 		final int up = upperBound(a, l, r, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, l, r, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, l, r, v) + 1;
 	}
 	// endregion
 
@@ -277,8 +267,7 @@ public final class ArrayBinarySearch {
 
 	public static int count(final LongArray a, final long v) {
 		final int up = upperBound(a, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, v) + 1;
 	}
 
 	public static int count(final LongArray a, final long l, final long r) {
@@ -288,8 +277,7 @@ public final class ArrayBinarySearch {
 
 	public static int count(final LongArray a, final int l, final int r, final long v) {
 		final int up = upperBound(a, l, r, v);
-		if (up < 0) return 0;
-		return up - lowerBound(a, l, r, v) + 1;
+		return up < 0 ? 0 : up - lowerBound(a, l, r, v) + 1;
 	}
 	// endregion
 
