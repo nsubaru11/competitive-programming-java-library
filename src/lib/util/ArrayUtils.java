@@ -1580,7 +1580,7 @@ public final class ArrayUtils {
 		int ans = 0;
 		for (int i = 0; i < len; i++) {
 			final int v = a[i];
-			int pos = ArrayBinarySearch.upperBoundSearch(dp, 0, ans, v);
+			int pos = ArrayBinarySearch.upperBound(dp, 0, ans, v);
 			pos = pos < 0 ? ~pos : pos + 1;
 			dp[pos] = v;
 			if (pos == ans) ans++;
@@ -1598,7 +1598,7 @@ public final class ArrayUtils {
 		int ans = 0;
 		for (int i = 0; i < len; i++) {
 			final int v = a[i];
-			int pos = ArrayBinarySearch.upperBoundSearch(dp, 0, ans, v);
+			int pos = ArrayBinarySearch.upperBound(dp, 0, ans, v);
 			pos = pos < 0 ? ~pos : pos + 1;
 			dp[pos] = v;
 			if (pos == ans) ans++;
@@ -1616,7 +1616,7 @@ public final class ArrayUtils {
 		int ans = 0;
 		for (int i = 0; i < len; i++) {
 			final long v = a[i];
-			int pos = ArrayBinarySearch.upperBoundSearch(dp, 0, ans, v);
+			int pos = ArrayBinarySearch.upperBound(dp, 0, ans, v);
 			pos = pos < 0 ? ~pos : pos + 1;
 			dp[pos] = v;
 			if (pos == ans) ans++;
@@ -1706,7 +1706,7 @@ public final class ArrayUtils {
 		int ans = 0;
 		for (int i = 0; i < len; i++) {
 			final int v = -a[i];
-			int pos = ArrayBinarySearch.upperBoundSearch(dp, 0, ans, v);
+			int pos = ArrayBinarySearch.upperBound(dp, 0, ans, v);
 			pos = pos < 0 ? ~pos : pos + 1;
 			dp[pos] = v;
 			if (pos == ans) ans++;
@@ -1724,7 +1724,7 @@ public final class ArrayUtils {
 		int ans = 0;
 		for (int i = 0; i < len; i++) {
 			final int v = -a[i];
-			int pos = ArrayBinarySearch.upperBoundSearch(dp, 0, ans, v);
+			int pos = ArrayBinarySearch.upperBound(dp, 0, ans, v);
 			pos = pos < 0 ? ~pos : pos + 1;
 			dp[pos] = v;
 			if (pos == ans) ans++;
@@ -1742,7 +1742,7 @@ public final class ArrayUtils {
 		int ans = 0;
 		for (int i = 0; i < len; i++) {
 			final long v = -a[i];
-			int pos = ArrayBinarySearch.upperBoundSearch(dp, 0, ans, v);
+			int pos = ArrayBinarySearch.upperBound(dp, 0, ans, v);
 			pos = pos < 0 ? ~pos : pos + 1;
 			dp[pos] = v;
 			if (pos == ans) ans++;
@@ -1791,7 +1791,7 @@ public final class ArrayUtils {
 		int ans = 0;
 		for (int i = 0; i < len; i++) {
 			final int v = a.get(i);
-			int pos = ArrayBinarySearch.upperBoundSearch(dp, 0, ans, v);
+			int pos = ArrayBinarySearch.upperBound(dp, 0, ans, v);
 			pos = pos < 0 ? ~pos : pos + 1;
 			dp[pos] = v;
 			if (pos == ans) ans++;
@@ -1806,7 +1806,7 @@ public final class ArrayUtils {
 		int ans = 0;
 		for (int i = 0; i < len; i++) {
 			final long v = a.get(i);
-			int pos = ArrayBinarySearch.upperBoundSearch(dp, 0, ans, v);
+			int pos = ArrayBinarySearch.upperBound(dp, 0, ans, v);
 			pos = pos < 0 ? ~pos : pos + 1;
 			dp[pos] = v;
 			if (pos == ans) ans++;
@@ -1852,7 +1852,7 @@ public final class ArrayUtils {
 		int ans = 0;
 		for (int i = 0; i < len; i++) {
 			final int v = -a.get(i);
-			int pos = ArrayBinarySearch.upperBoundSearch(dp, 0, ans, v);
+			int pos = ArrayBinarySearch.upperBound(dp, 0, ans, v);
 			pos = pos < 0 ? ~pos : pos + 1;
 			dp[pos] = v;
 			if (pos == ans) ans++;
@@ -1866,7 +1866,7 @@ public final class ArrayUtils {
 		int ans = 0;
 		for (int i = 0; i < len; i++) {
 			final long v = -a.get(i);
-			int pos = ArrayBinarySearch.upperBoundSearch(dp, 0, ans, v);
+			int pos = ArrayBinarySearch.upperBound(dp, 0, ans, v);
 			pos = pos < 0 ? ~pos : pos + 1;
 			dp[pos] = v;
 			if (pos == ans) ans++;
