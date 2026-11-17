@@ -59,6 +59,8 @@
 | `contains(long t)`                | `boolean`  | 要素が1つ以上含まれているか確認します                                                    |
 | `containsAll(Collection<Long> c)` | `boolean`  | コレクションの全要素が含まれているか確認します                                           |
 | `count(long t)`                   | `long`     | 指定した要素の個数を返します                                                             |
+| `count(long l, long r)`           | `long`     | 値が `[l, r)` に入る要素数を重複を含めて返します（`l`, `r` は添字ではなく値、`l <= r`）  |
+| `uniqueCount(long l, long r)`     | `int`      | 値が `[l, r)` に入る異なる要素の個数を返します（`l`, `r` は添字ではなく値、`l <= r`）    |
 | `getByIndex(long index)`          | `long`     | 指定インデックスの要素を返します                                                         |
 | `getByUniqueIndex(int index)`     | `long`     | 指定ユニークインデックスの要素を返します                                                 |
 | `indexOf(long t)`                 | `long`     | 最初の要素のインデックスを返します                                                       |
@@ -122,6 +124,7 @@
 - `first()`, `last()` は空のマルチセットに対しては値が未定義です（高速化のため例外は投げません）
 - インデックスは0から始まります
 - スレッドセーフではありません
+- `count(l, r)` と `uniqueCount(l, r)` の `l`, `r` は添字ではなく値です（`sumRange` の `l`, `r` は添字です）。`l <= r` とし、`l`, `r` が含まれていなくても数えられます
 
 ## パフォーマンス特性
 
@@ -131,6 +134,7 @@
     - 検索 (`contains`, `count`): $\mathcal{O}(\log n)$
     - インデックスアクセス (`getByIndex`): $\mathcal{O}(\log n)$
     - 順位検索 (`rank`, `indexOf`): $\mathcal{O}(\log n)$
+    - 値範囲の個数 (`count(l, r)`, `uniqueCount`): $\mathcal{O}(\log n)$
     - 境界検索 (`higher`, `lowerBound` 等): $\mathcal{O}(\log n)$
     - 区間和 (`prefixSum`, `sumRange`): $\mathcal{O}(\log n)$
     - first(), last(), sum(): $\mathcal{O}(1)$
@@ -144,6 +148,7 @@
 | **バージョン 2.0** | 2025-10-13 | 区間和機能の追加、差分更新最適化による30-40%の性能向上                                                                                                           |
 | **バージョン 2.1** | 2025-10-17 | ドキュメント修正: メソッド名表記（suffixSum 系）と空集合時の挙動、sumRange の半開区間仕様を明確化                                                                |
 | **バージョン 3.0** | 2026-11-10 | `rank`・`uniqueRank` が存在しない値に挿入位置の補数を返すよう変更。`prefixSum`・`suffixSum`・`sumRange` と unique 版が部分木の中の和だけを返していた不具合を修正 |
+| **バージョン 4.0** | 2026-11-17 | 値が `[l, r)` に入る要素数 `count(l, r)` と、異なる要素の個数 `uniqueCount(l, r)` を追加                                                                         |
 
 ### バージョン管理について
 

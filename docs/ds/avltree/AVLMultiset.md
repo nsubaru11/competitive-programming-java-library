@@ -58,6 +58,8 @@
 | `contains(T t)`                | `boolean`  | 要素が1つ以上含まれているか確認します                                                    |
 | `containsAll(Collection<T> c)` | `boolean`  | コレクションの全要素が含まれているか確認します                                           |
 | `count(T t)`                   | `long`     | 指定した要素の個数を返します                                                             |
+| `count(T l, T r)`              | `long`     | 値が `[l, r)` に入る要素数を重複を含めて返します（`l`, `r` は添字ではなく値、`l <= r`）  |
+| `uniqueCount(T l, T r)`        | `int`      | 値が `[l, r)` に入る異なる要素の個数を返します（`l`, `r` は添字ではなく値、`l <= r`）    |
 | `getByIndex(long index)`       | `T`        | 指定インデックスの要素を返します                                                         |
 | `getByUniqueIndex(int index)`  | `T`        | 指定ユニークインデックスの要素を返します                                                 |
 | `indexOf(T t)`                 | `long`     | 最初の要素のインデックスを返します                                                       |
@@ -109,6 +111,7 @@
 - インデックスは0から始まります
 - `higher`, `ceiling`, `lower`, `floor` は要素が見つからない場合nullを返します
 - スレッドセーフではありません
+- `count(l, r)` と `uniqueCount(l, r)` の `l`, `r` は添字ではなく値です（`sumRange` の `l`, `r` は添字です）。`l <= r` とし、`l`, `r` が含まれていなくても数えられます
 
 ## パフォーマンス特性
 
@@ -118,6 +121,7 @@
     - 検索 (`contains`, `count`): $\mathcal{O}(\log n)$
     - インデックスアクセス (`getByIndex`): $\mathcal{O}(\log n)$
     - 順位検索 (`rank`, `indexOf`): $\mathcal{O}(\log n)$
+    - 値範囲の個数 (`count(l, r)`, `uniqueCount`): $\mathcal{O}(\log n)$
     - 境界検索 (`higher`, `lowerBound` 等): $\mathcal{O}(\log n)$
     - first(), last(): $\mathcal{O}(1)$
 - **空間計算量**: $\mathcal{O}(n)$ (nはユニーク要素数)
@@ -128,6 +132,7 @@
 |--------------------|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **バージョン 1.0** | 2025-09-25 | 初版リリース                                                                                                                                            |
 | **バージョン 2.0** | 2026-11-10 | `rank`・`uniqueRank` が存在しない値に挿入位置の補数を返すよう変更。空集合の `toArray()`・`toUniqueArray()` が `ClassCastException` を投げる不具合を修正 |
+| **バージョン 3.0** | 2026-11-17 | 値が `[l, r)` に入る要素数 `count(l, r)` と、異なる要素の個数 `uniqueCount(l, r)` を追加                                                                |
 
 ### バージョン管理について
 
