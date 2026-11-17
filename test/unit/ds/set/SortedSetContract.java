@@ -64,6 +64,8 @@ abstract class SortedSetContract {
 					final int less = naive.headSet(k).size();
 					assertEquals(naive.contains(k) ? less : ~less, s.rank(k), at);
 					assertEquals(naive.contains(k) ? naive.headSet(k).size() : -1, s.indexOf(k), at);
+					final long hi = k + r.nextInt(0, 20);
+					assertEquals(naive.subSet(k, hi).size(), s.count(k, hi), at);
 				})
 				.add("index", (r, at) -> {
 					assertEquals(naive.size(), s.size(), at);
@@ -109,6 +111,8 @@ abstract class SortedSetContract {
 		int indexOf(long t);
 
 		int rank(long t);
+
+		int count(long l, long r);
 
 		Long higher(long key);
 
@@ -219,6 +223,18 @@ abstract class SortedSetContract {
 			assertEquals(~2, s.rank(25), "存在しなければ ~挿入位置");
 			assertEquals(~0, s.rank(5));
 			assertEquals(~3, s.rank(35));
+		}
+
+		@Test
+		void countInValueRange() {
+			final Target s = of(10, 20, 30);
+			assertEquals(2, s.count(10, 30), "[10, 30) は 10 20");
+			assertEquals(3, s.count(10, 31));
+			assertEquals(1, s.count(11, 21), "端の値が存在しなくてよい");
+			assertEquals(0, s.count(21, 29), "存在しない値の間");
+			assertEquals(0, s.count(20, 20), "空区間");
+			assertEquals(3, s.count(-100, 100));
+			assertEquals(0, create().count(1, 5));
 		}
 
 		@Test

@@ -36,6 +36,11 @@ public final class LongAVLMultisetExample {
 		System.out.println(ms.higher(3));
 		System.out.println();
 
+		// 値範囲の個数（l, r は添字ではなく値）
+		System.out.println(ms.count(2, 5));
+		System.out.println(ms.uniqueCount(2, 5));
+		System.out.println();
+
 		// 削除
 		ms.remove(3);
 		System.out.println(Arrays.toString(ms.toArray()));

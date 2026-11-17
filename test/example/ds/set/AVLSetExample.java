@@ -31,6 +31,11 @@ public final class AVLSetExample {
 		System.out.println(set.indexOf(9));
 		System.out.println();
 
+		// 値範囲の個数（l, r は添字ではなく値）
+		System.out.println(set.count(3, 6));
+		System.out.println(set.count(2, 4));
+		System.out.println();
+
 		// 削除
 		set.remove(4);
 		System.out.println(set.pollFirst());

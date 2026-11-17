@@ -71,6 +71,9 @@ abstract class MultisetContract {
 					assertEquals(naive.containsKey(k) ? less : -1, s.indexOf(k), at);
 					assertEquals(naive.higherKey(k), s.higher(k), at);
 					assertEquals(naive.floorKey(k), s.floor(k), at);
+					final long hi = k + r.nextInt(0, 12);
+					assertEquals(naive.subMap(k, hi).values().stream().mapToLong(Long::longValue).sum(), s.count(k, hi), at);
+					assertEquals(naive.subMap(k, hi).size(), s.uniqueCount(k, hi), at);
 				})
 				.add("toArray", (r, at) -> {
 					final List<Long> expected = new ArrayList<>();
@@ -122,6 +125,10 @@ abstract class MultisetContract {
 		boolean removeUniqueAt(int index);
 
 		long count(long t);
+
+		long count(long l, long r);
+
+		int uniqueCount(long l, long r);
 
 		long getByIndex(long index);
 
@@ -281,6 +288,22 @@ abstract class MultisetContract {
 			assertEquals(~4L, s.rank(25), "存在しなければ ~挿入位置");
 			assertEquals(1L, s.uniqueRank(20));
 			assertEquals(~2L, s.uniqueRank(25));
+		}
+
+		@Test
+		void countInValueRange() {
+			final Target s = sample();
+			assertEquals(4L, s.count(10, 30), "[10, 30) は 10 20 20 20");
+			assertEquals(2, s.uniqueCount(10, 30));
+			assertEquals(3L, s.count(15, 25), "端の値が存在しなくてよい");
+			assertEquals(1, s.uniqueCount(15, 25));
+			assertEquals(5L, s.count(0, 100));
+			assertEquals(3, s.uniqueCount(0, 100));
+			assertEquals(0L, s.count(21, 30), "存在しない値の間");
+			assertEquals(0, s.uniqueCount(21, 30));
+			assertEquals(0L, s.count(20, 20), "空区間");
+			assertEquals(0L, create().count(1, 5));
+			assertEquals(0, create().uniqueCount(1, 5));
 		}
 
 		@Test
