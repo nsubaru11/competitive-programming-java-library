@@ -20,9 +20,9 @@
 - **特徴**:
     - ユーザー定義の比較関数を使用して柔軟な探索が可能
     - 整数型 (int) と長整数型 (long) の両方をサポート
-    - 3種類の探索方法を提供
-    - 比較関数 `CompareFunction` は `int compare(long index)` を採用
-    - 高速化のため、引数検証や専用例外クラスを省略した軽量実装
+    - 包含判定 `contains`、下限探索 `lowerBound`、上限探索 `upperBound` と、一致する値の個数を求める `count` を提供
+    - 比較関数 `CompareFunction` は `int compare(long i)` を採用
+    - 高速化のため、専用例外クラスを省略した軽量実装
 
 ### [ArrayBinarySearch](../../../src/lib/search/ArrayBinarySearch.java)
 
@@ -30,8 +30,8 @@
 - **特徴**:
     - 複数のデータ型 (`int[]`, `long[]`, `double[]`, `Comparable<T>[]`, `IntArray`, `LongArray`) に対応
     - 探索範囲の指定が可能
-    - `contains` による包含判定と `count` による出現数取得に対応
-    - 重複値がある場合、`lowerBoundSearch` は一致する左端インデックス、`upperBoundSearch` は一致する右端インデックスを返却
+    - `contains` による包含判定と `count` による出現数取得、値が `[l, r)` に入る要素数の取得に対応
+    - 重複値がある場合、`lowerBound` は一致する左端インデックス、`upperBound` は一致する右端インデックスを返却
 
 ## 注意事項
 
@@ -41,7 +41,8 @@
     - 0: 現在のインデックスが目標と一致
     - 正の値: 現在のインデックスが目標より大きい
 - ここでいう上限探索[UpperBound]（下限探索[LowerBound]）というのは、特定の条件を満たしている区間の最大値（最小値）を、取得するというものである。
-- `BinarySearch` / `ArrayBinarySearch` ともに、明示的な入力検証 (`validateRange`) と専用 `BSException` は提供していない。
+- `BinarySearch` は引数を検証しない。範囲が添字ではなく値の区間であり、`l` が負でもよいためである。
+- `ArrayBinarySearch` の区間指定版は、`Objects.checkFromToIndex` で区間だけを検査する。独自の `validateRange` と専用 `BSException` は、どちらのクラスも提供していない。
 
 ## 更新履歴
 
@@ -49,3 +50,7 @@
   `validateRange`/`BSException` 依存を削除。`ArrayBinarySearch` も同様に軽量化された現在実装に合わせて説明を更新し、重複値時の lower/upper の意味を明記。
 - **v4.0 (2026-07-31)**: `ArrayBinarySearch.normalSearch` を廃止し、配列版の包含判定を `Arrays.binarySearch` へ委譲。
   `IntArray` / `LongArray` の下限・上限探索、包含判定、カウントを追加。
+- **v5.0 (2026-11-17)**: `ArrayBinarySearch` に、値が `[l, r)` に入る要素数 `count(a, l, r)` を全型で追加。
+  `ArrayBinarySearch` の区間指定版に `Objects.checkFromToIndex` による範囲検査を追加。
+  `BinarySearch` の `normalSearch` を廃止して `contains` を追加し、比較結果が 0 になる添字の個数 `count` を追加。
+  両クラスの `lowerBoundSearch` / `upperBoundSearch` を `lowerBound` / `upperBound` に改名。
