@@ -68,6 +68,11 @@
 - Run executable examples by fully qualified name, for example `java -cp "out;out/test" example.graph.KruskalExample` on Windows, after compiling the test sources other than `test/unit/` against `out`. See `test/README.md` for the layout and commands, and `test/unit/README.md` for unit-test conventions.
 - The Java 24 benchmark entrypoints are `docs/io/java24/benchmark/run_tests_24.sh` and `.bat`; generated files stay under that directory's `work/` folder.
 
+## Git
+
+- This is a public repository. Before committing, check that the diff contains no secrets (sessions, passwords, tokens, e-mail addresses).
+- Push only when the user asks. Never force push, and do not rewrite history that has already been pushed.
+
 ## Submission Integration
 
 - Contest solutions should use ordinary imports such as `import lib.ds.UnionFind;` while editing locally.

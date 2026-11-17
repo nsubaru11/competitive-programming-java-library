@@ -55,17 +55,7 @@
 
 ## ビルドと検証
 
-ビルドツールは使用しません。PowerShellでは次を基本とします。
-
-```powershell
-$src = @(rg --files src -g '*.java')
-javac --release 24 -encoding UTF-8 -d out $src
-
-$verify = @(rg --files test -g '*.java')
-javac --release 24 -encoding UTF-8 -cp out -d out/test $verify
-```
-
-`src/lib/io/compat17/*.java`は`--release 17`でも確認してください。検証コードは完全修飾名で実行します。既存の `unit.*` は main 形式であり、実行時は `-ea` を付けて Java の assert を有効にします。配置・命名の詳細は `test/README.md` を参照してください。
+Gradle Wrapperでビルドとテストを行う。コマンドと配置は`AGENTS.md`の「Developer Workflows」、`test/README.md`、`test/unit/README.md`を参照する。
 
 ## ドキュメント保守
 
