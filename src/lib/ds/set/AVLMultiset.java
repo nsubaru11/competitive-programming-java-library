@@ -8,14 +8,13 @@ import static java.lang.Math.*;
 
 @SuppressWarnings({"unused", "unchecked"})
 public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
-	// -------------- Fields --------------
 	private final Comparator<? super T> comparator;
 	private Node root;
 	private T first, last;
 	private long size;
 	private int uniqueSize;
 
-	// -------------- Constructors --------------
+	// region Constructors
 	public AVLMultiset() {
 		this(Comparator.naturalOrder());
 	}
@@ -24,8 +23,8 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		this.comparator = comparator;
 		clear();
 	}
+	// endregion
 
-	// -------------- Size & State --------------
 	public long size() {
 		return size;
 	}
@@ -44,14 +43,12 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		size = uniqueSize = 0;
 	}
 
-	// -------------- String --------------
 	public String toString() {
 		final StringJoiner sj = new StringJoiner(", ", "[", "]");
 		for (final T t : this) sj.add(t.toString());
 		return sj.toString();
 	}
 
-	// -------------- Contains --------------
 	public boolean contains(final T t) {
 		if (size == 0) return false;
 		return count(t) > 0;
@@ -69,7 +66,7 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return contains;
 	}
 
-	// -------------- Add --------------
+	// region add
 	public boolean add(final T t) {
 		return applyDeltaAndUpdate(t, 1, false);
 	}
@@ -78,6 +75,7 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		if (cnt <= 0) throw new IllegalArgumentException("cnt must be > 0");
 		return applyDeltaAndUpdate(t, cnt, false);
 	}
+	// endregion
 
 	public boolean addAll(Collection<T> c) {
 		final long oldSize = size;
@@ -85,7 +83,7 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return size != oldSize;
 	}
 
-	// -------------- Remove --------------
+	// region remove
 	public boolean remove(final T t) {
 		return applyDeltaAndUpdate(t, -1, false);
 	}
@@ -94,7 +92,9 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		if (cnt <= 0) throw new IllegalArgumentException("cnt must be > 0");
 		return applyDeltaAndUpdate(t, -cnt, false);
 	}
+	// endregion
 
+	// region removeAll
 	public boolean removeAll(final T t) {
 		return applyDeltaAndUpdate(t, 0, true);
 	}
@@ -106,6 +106,7 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		for (final T v : hs) removeAll(v);
 		return size != oldSize;
 	}
+	// endregion
 
 	public boolean removeAt(final long index) {
 		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
@@ -135,7 +136,6 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return updated;
 	}
 
-	// -------------- Arrays --------------
 	public T[] toArray() {
 		if (size == 0) return (T[]) new Comparable[0];
 		if (size > Integer.MAX_VALUE)
@@ -154,7 +154,6 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return arr;
 	}
 
-	// -------------- Streams --------------
 	public Stream<T> stream() {
 		return toStream(false);
 	}
@@ -171,7 +170,6 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return StreamSupport.stream(Spliterators.spliterator(it, size, characteristics), false);
 	}
 
-	// -------------- Iteration --------------
 	public Iterator<T> iterator() {
 		return new AvlIterator(root, false);
 	}
@@ -180,7 +178,6 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return new AvlIterator(root, true);
 	}
 
-	// -------------- Access by Index --------------
 	public T getByIndex(long index) {
 		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
 		Node cur = root;
@@ -215,7 +212,6 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return cur.label;
 	}
 
-	// -------------- Search & Rank --------------
 	public long indexOf(final T t) {
 		if (size == 0) return -1;
 		final long index = index(t, false);
@@ -254,7 +250,6 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return cur == null ? ~index : index;
 	}
 
-	// -------------- Bounds --------------
 	public long upperBound(final T t) {
 		Node cur = root;
 		long index = 0;
@@ -291,7 +286,7 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return cur == null ? ~index : index;
 	}
 
-	// -------------- Counts --------------
+	// region count
 	public long count(final T t) {
 		if (size == 0) return 0;
 		Node cur = root;
@@ -303,7 +298,17 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return cur == null ? 0 : cur.cnt;
 	}
 
-	// -------------- Navigation --------------
+	public long count(final T l, final T r) {
+		final long i = rank(l), j = rank(r);
+		return (j < 0 ? ~j : j) - (i < 0 ? ~i : i);
+	}
+	// endregion
+
+	public int uniqueCount(final T l, final T r) {
+		final long i = uniqueRank(l), j = uniqueRank(r);
+		return (int) ((j < 0 ? ~j : j) - (i < 0 ? ~i : i));
+	}
+
 	public T higher(final T key) {
 		return boundary(key, false, true);
 	}
@@ -352,7 +357,6 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return t;
 	}
 
-	// -------------- Endpoints --------------
 	public T first() {
 		return first;
 	}
@@ -389,7 +393,6 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return temp;
 	}
 
-	// -------------- Internal Helpers --------------
 	private boolean applyDeltaAndUpdate(final T t, final long delta, final boolean removeAll) {
 		if (size == 0) {
 			if (delta <= 0 || removeAll) return false;
@@ -444,7 +447,6 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		return cur.parent;
 	}
 
-	// -------------- Nested classes --------------
 	private final class Node {
 		private final T label;
 		private long cnt, size;

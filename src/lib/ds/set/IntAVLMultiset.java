@@ -7,18 +7,15 @@ import static java.lang.Math.*;
 
 @SuppressWarnings("unused")
 public final class IntAVLMultiset implements Iterable<Integer> {
-	// -------------- Fields --------------
 	private Node root;
 	private int first, last;
 	private long size, sum, uniqueSum;
 	private int uniqueSize;
 
-	// -------------- Constructors --------------
 	public IntAVLMultiset() {
 		clear();
 	}
 
-	// -------------- Size & State --------------
 	public long sum() {
 		return sum;
 	}
@@ -46,7 +43,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		size = uniqueSize = 0;
 	}
 
-	// -------------- String --------------
 	public String toString() {
 		final StringJoiner sj = new StringJoiner(", ", "[", "]");
 		final PrimitiveIterator.OfInt it = iterator();
@@ -54,7 +50,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return sj.toString();
 	}
 
-	// -------------- Contains --------------
 	public boolean contains(final int t) {
 		if (size == 0) return false;
 		return count(t) > 0;
@@ -72,7 +67,7 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return contains;
 	}
 
-	// -------------- Add --------------
+	// region add
 	public boolean add(final int t) {
 		return applyDeltaAndUpdate(t, 1, false);
 	}
@@ -81,6 +76,7 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		if (cnt <= 0) throw new IllegalArgumentException("cnt must be > 0");
 		return applyDeltaAndUpdate(t, cnt, false);
 	}
+	// endregion
 
 	public boolean addAll(final Collection<Integer> c) {
 		final long oldSize = size;
@@ -88,7 +84,7 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return size != oldSize;
 	}
 
-	// -------------- Remove --------------
+	// region remove
 	public boolean remove(final int t) {
 		return applyDeltaAndUpdate(t, -1, false);
 	}
@@ -97,7 +93,9 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		if (cnt <= 0) throw new IllegalArgumentException("cnt must be > 0");
 		return applyDeltaAndUpdate(t, -cnt, false);
 	}
+	// endregion
 
+	// region removeAll
 	public boolean removeAll(final int t) {
 		return applyDeltaAndUpdate(t, 0, true);
 	}
@@ -109,6 +107,7 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		for (final int v : hs) removeAll(v);
 		return size != oldSize;
 	}
+	// endregion
 
 	public boolean removeAt(final long index) {
 		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
@@ -138,7 +137,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return updated;
 	}
 
-	// -------------- Arrays --------------
 	public int[] toArray() {
 		if (size == 0) return new int[0];
 		if (size > Integer.MAX_VALUE)
@@ -157,7 +155,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return arr;
 	}
 
-	// -------------- Streams --------------
 	public IntStream stream() {
 		return toStream(false);
 	}
@@ -174,7 +171,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return StreamSupport.intStream(Spliterators.spliterator(it, size, characteristics), false);
 	}
 
-	// -------------- Iteration --------------
 	public PrimitiveIterator.OfInt iterator() {
 		return new AvlIterator(root, false);
 	}
@@ -183,7 +179,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return new AvlIterator(root, true);
 	}
 
-	// -------------- Access by Index --------------
 	public int getByIndex(long index) {
 		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
 		return getByIndex(index, false).label;
@@ -212,7 +207,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return cur;
 	}
 
-	// -------------- Search & Rank --------------
 	public long indexOf(final int t) {
 		if (size == 0) return -1;
 		final long index = index(t, false);
@@ -251,7 +245,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return cur == null ? ~index : index;
 	}
 
-	// -------------- Bounds --------------
 	public long upperBound(final int t) {
 		Node cur = root;
 		long index = 0;
@@ -288,7 +281,7 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return cur == null ? ~index : index;
 	}
 
-	// -------------- Counts --------------
+	// region count
 	public long count(final int t) {
 		if (size == 0) return 0;
 		Node cur = root;
@@ -305,7 +298,17 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return cur == null ? 0 : cur.cnt;
 	}
 
-	// -------------- Navigation --------------
+	public long count(final int l, final int r) {
+		final long i = rank(l), j = rank(r);
+		return (j < 0 ? ~j : j) - (i < 0 ? ~i : i);
+	}
+	// endregion
+
+	public int uniqueCount(final int l, final int r) {
+		final long i = uniqueRank(l), j = uniqueRank(r);
+		return (int) ((j < 0 ? ~j : j) - (i < 0 ? ~i : i));
+	}
+
 	public Integer higher(final int key) {
 		return boundary(key, false, true);
 	}
@@ -351,7 +354,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return t;
 	}
 
-	// -------------- sum --------------
 	public long prefixSum(final int i) {
 		if (i < 0 || size <= i) throw new IndexOutOfBoundsException();
 		return headSum(i + 1L, false);
@@ -404,7 +406,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return prefixUniqueSum(r) - prefixUniqueSum(l);
 	}
 
-	// -------------- Endpoints --------------
 	public int first() {
 		return first;
 	}
@@ -441,7 +442,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return temp;
 	}
 
-	// -------------- Internal Helpers --------------
 	private boolean applyDeltaAndUpdate(final int t, final long delta, final boolean removeAll) {
 		if (size == 0) {
 			if (delta <= 0 || removeAll) return false;
@@ -497,7 +497,6 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		return cur.parent;
 	}
 
-	// -------------- Nested classes --------------
 	private static final class Node {
 		private final int label;
 		private long cnt, size, sum, uniqueSum;

@@ -7,17 +7,14 @@ import static java.lang.Math.*;
 
 @SuppressWarnings("unused")
 public final class LongAVLSet implements Iterable<Long> {
-	// -------------- Fields --------------
 	private Node root;
 	private long first, last;
 	private int size;
 
-	// -------------- Constructors --------------
 	public LongAVLSet() {
 		clear();
 	}
 
-	// -------------- Size & State --------------
 	public int size() {
 		return size;
 	}
@@ -32,7 +29,6 @@ public final class LongAVLSet implements Iterable<Long> {
 		size = 0;
 	}
 
-	// -------------- String --------------
 	public String toString() {
 		final StringJoiner sj = new StringJoiner(", ", "[", "]");
 		final PrimitiveIterator.OfLong it = iterator();
@@ -40,7 +36,6 @@ public final class LongAVLSet implements Iterable<Long> {
 		return sj.toString();
 	}
 
-	// -------------- Contains --------------
 	public boolean contains(final long t) {
 		if (size == 0) return false;
 		Node cur = root;
@@ -64,7 +59,6 @@ public final class LongAVLSet implements Iterable<Long> {
 		return contains;
 	}
 
-	// -------------- Add --------------
 	public boolean add(final long t) {
 		if (size == 0) {
 			first = last = t;
@@ -86,7 +80,6 @@ public final class LongAVLSet implements Iterable<Long> {
 		return size != oldSize;
 	}
 
-	// -------------- Remove --------------
 	public boolean remove(final long t) {
 		if (size == 0) return false;
 		final int oldSize = size;
@@ -120,7 +113,6 @@ public final class LongAVLSet implements Iterable<Long> {
 		return size != oldSize;
 	}
 
-	// -------------- Arrays --------------
 	public long[] toArray() {
 		if (size == 0) return new long[0];
 		final long[] arr = new long[size];
@@ -129,13 +121,11 @@ public final class LongAVLSet implements Iterable<Long> {
 		return arr;
 	}
 
-	// -------------- Streams --------------
 	public LongStream stream() {
 		final int characteristics = Spliterator.ORDERED | Spliterator.NONNULL | Spliterator.SIZED | Spliterator.SUBSIZED | Spliterator.DISTINCT;
 		return StreamSupport.longStream(Spliterators.spliterator(iterator(), size, characteristics), false);
 	}
 
-	// -------------- Iteration --------------
 	public PrimitiveIterator.OfLong iterator() {
 		return new PrimitiveIterator.OfLong() {
 			private Node cur;
@@ -157,7 +147,6 @@ public final class LongAVLSet implements Iterable<Long> {
 		};
 	}
 
-	// -------------- Access by Index --------------
 	public long getByIndex(int index) {
 		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
 		Node cur = root;
@@ -175,7 +164,6 @@ public final class LongAVLSet implements Iterable<Long> {
 		return cur.label;
 	}
 
-	// -------------- Search & Rank --------------
 	public int indexOf(final long t) {
 		if (size == 0) return -1;
 		final int index = rank(t);
@@ -200,7 +188,11 @@ public final class LongAVLSet implements Iterable<Long> {
 		return cur == null ? ~index : index;
 	}
 
-	// -------------- Navigation --------------
+	public int count(final long l, final long r) {
+		final int i = rank(l), j = rank(r);
+		return (j < 0 ? ~j : j) - (i < 0 ? ~i : i);
+	}
+
 	public Long higher(final long key) {
 		return boundary(key, false, true);
 	}
@@ -246,7 +238,6 @@ public final class LongAVLSet implements Iterable<Long> {
 		return t;
 	}
 
-	// -------------- Endpoints --------------
 	public long first() {
 		return first;
 	}
@@ -269,7 +260,6 @@ public final class LongAVLSet implements Iterable<Long> {
 		return temp;
 	}
 
-	// -------------- Internal Helpers --------------
 	private void update() {
 		if (root == null) {
 			clear();
@@ -298,7 +288,6 @@ public final class LongAVLSet implements Iterable<Long> {
 		return cur.parent;
 	}
 
-	// -------------- Nested classes --------------
 	private static final class Node {
 		private final long label;
 		private int height, size;

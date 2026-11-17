@@ -8,13 +8,12 @@ import static java.lang.Math.*;
 
 @SuppressWarnings({"unused", "unchecked"})
 public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
-	// -------------- Fields --------------
 	private final Comparator<? super T> comparator;
 	private Node root;
 	private T first, last;
 	private int size;
 
-	// -------------- Constructors --------------
+	// region Constructors
 	public AVLSet() {
 		this(Comparator.naturalOrder());
 	}
@@ -23,8 +22,8 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		this.comparator = comparator;
 		clear();
 	}
+	// endregion
 
-	// -------------- Size & State --------------
 	public int size() {
 		return size;
 	}
@@ -39,14 +38,12 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		size = 0;
 	}
 
-	// -------------- String --------------
 	public String toString() {
 		final StringJoiner sj = new StringJoiner(", ", "[", "]");
 		for (final T t : this) sj.add(t.toString());
 		return sj.toString();
 	}
 
-	// -------------- Contains --------------
 	public boolean contains(final T t) {
 		if (size == 0) return false;
 		Node cur = root;
@@ -70,7 +67,6 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		return contains;
 	}
 
-	// -------------- Add --------------
 	public boolean add(final T t) {
 		if (size == 0) {
 			first = last = t;
@@ -92,7 +88,6 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		return size != oldSize;
 	}
 
-	// -------------- Remove --------------
 	public boolean remove(final T t) {
 		if (size == 0) return false;
 		final int oldSize = size;
@@ -126,7 +121,6 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		return size != oldSize;
 	}
 
-	// -------------- Arrays --------------
 	public T[] toArray() {
 		if (size == 0) return (T[]) new Comparable[0];
 		final T[] arr = (T[]) Array.newInstance(first.getClass(), size);
@@ -135,13 +129,11 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		return arr;
 	}
 
-	// -------------- Streams --------------
 	public Stream<T> stream() {
 		final int characteristics = Spliterator.ORDERED | Spliterator.NONNULL | Spliterator.SIZED | Spliterator.SUBSIZED | Spliterator.DISTINCT;
 		return StreamSupport.stream(Spliterators.spliterator(iterator(), size, characteristics), false);
 	}
 
-	// -------------- Iteration --------------
 	public Iterator<T> iterator() {
 		return new Iterator<>() {
 			private Node cur;
@@ -163,7 +155,6 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		};
 	}
 
-	// -------------- Access by Index --------------
 	public T getByIndex(int index) {
 		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
 		Node cur = root;
@@ -181,7 +172,6 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		return cur.label;
 	}
 
-	// -------------- Search & Rank --------------
 	public int indexOf(final T t) {
 		if (size == 0) return -1;
 		final int index = rank(t);
@@ -206,7 +196,11 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		return cur == null ? ~index : index;
 	}
 
-	// -------------- Navigation --------------
+	public int count(final T l, final T r) {
+		final int i = rank(l), j = rank(r);
+		return (j < 0 ? ~j : j) - (i < 0 ? ~i : i);
+	}
+
 	public T higher(final T key) {
 		return boundary(key, false, true);
 	}
@@ -255,7 +249,6 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		return t;
 	}
 
-	// -------------- Endpoints --------------
 	public T first() {
 		return first;
 	}
@@ -278,7 +271,6 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		return temp;
 	}
 
-	// -------------- Internal Helpers --------------
 	private void update() {
 		if (root == null) {
 			clear();
@@ -307,7 +299,6 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		return cur.parent;
 	}
 
-	// -------------- Nested classes --------------
 	private final class Node {
 		private final T label;
 		private int height, size;

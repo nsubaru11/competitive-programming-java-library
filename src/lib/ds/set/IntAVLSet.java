@@ -7,17 +7,14 @@ import static java.lang.Math.*;
 
 @SuppressWarnings("unused")
 public final class IntAVLSet implements Iterable<Integer> {
-	// -------------- Fields --------------
 	private Node root;
 	private int first, last;
 	private int size;
 
-	// -------------- Constructors --------------
 	public IntAVLSet() {
 		clear();
 	}
 
-	// -------------- Size & State --------------
 	public int size() {
 		return size;
 	}
@@ -32,7 +29,6 @@ public final class IntAVLSet implements Iterable<Integer> {
 		size = 0;
 	}
 
-	// -------------- String --------------
 	public String toString() {
 		final StringJoiner sj = new StringJoiner(", ", "[", "]");
 		final PrimitiveIterator.OfInt it = iterator();
@@ -40,7 +36,6 @@ public final class IntAVLSet implements Iterable<Integer> {
 		return sj.toString();
 	}
 
-	// -------------- Contains --------------
 	public boolean contains(final int t) {
 		if (size == 0) return false;
 		Node cur = root;
@@ -64,7 +59,6 @@ public final class IntAVLSet implements Iterable<Integer> {
 		return contains;
 	}
 
-	// -------------- Add --------------
 	public boolean add(final int t) {
 		if (size == 0) {
 			first = last = t;
@@ -86,7 +80,6 @@ public final class IntAVLSet implements Iterable<Integer> {
 		return size != oldSize;
 	}
 
-	// -------------- Remove --------------
 	public boolean remove(final int t) {
 		if (size == 0) return false;
 		final int oldSize = size;
@@ -120,7 +113,6 @@ public final class IntAVLSet implements Iterable<Integer> {
 		return size != oldSize;
 	}
 
-	// -------------- Arrays --------------
 	public int[] toArray() {
 		if (size == 0) return new int[0];
 		final int[] arr = new int[size];
@@ -129,13 +121,11 @@ public final class IntAVLSet implements Iterable<Integer> {
 		return arr;
 	}
 
-	// -------------- Streams --------------
 	public IntStream stream() {
 		final int characteristics = Spliterator.ORDERED | Spliterator.NONNULL | Spliterator.SIZED | Spliterator.SUBSIZED | Spliterator.DISTINCT;
 		return StreamSupport.intStream(Spliterators.spliterator(iterator(), size, characteristics), false);
 	}
 
-	// -------------- Iteration --------------
 	public PrimitiveIterator.OfInt iterator() {
 		return new PrimitiveIterator.OfInt() {
 			private Node cur;
@@ -157,7 +147,6 @@ public final class IntAVLSet implements Iterable<Integer> {
 		};
 	}
 
-	// -------------- Access by Index --------------
 	public int getByIndex(int index) {
 		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
 		Node cur = root;
@@ -175,7 +164,6 @@ public final class IntAVLSet implements Iterable<Integer> {
 		return cur.label;
 	}
 
-	// -------------- Search & Rank --------------
 	public int indexOf(final int t) {
 		if (size == 0) return -1;
 		final int index = rank(t);
@@ -200,7 +188,11 @@ public final class IntAVLSet implements Iterable<Integer> {
 		return cur == null ? ~index : index;
 	}
 
-	// -------------- Navigation --------------
+	public int count(final int l, final int r) {
+		final int i = rank(l), j = rank(r);
+		return (j < 0 ? ~j : j) - (i < 0 ? ~i : i);
+	}
+
 	public Integer higher(final int key) {
 		return boundary(key, false, true);
 	}
@@ -246,7 +238,6 @@ public final class IntAVLSet implements Iterable<Integer> {
 		return t;
 	}
 
-	// -------------- Endpoints --------------
 	public int first() {
 		return first;
 	}
@@ -269,7 +260,6 @@ public final class IntAVLSet implements Iterable<Integer> {
 		return temp;
 	}
 
-	// -------------- Internal Helpers --------------
 	private void update() {
 		if (root == null) {
 			clear();
@@ -298,7 +288,6 @@ public final class IntAVLSet implements Iterable<Integer> {
 		return cur.parent;
 	}
 
-	// -------------- Nested classes --------------
 	private static final class Node {
 		private final int label;
 		private int height, size;
