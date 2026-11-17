@@ -7,17 +7,14 @@ import java.util.stream.*;
 public final class IntTreap implements Iterable<Integer> {
 	// TODO: 開発中。merge の後に size と木の要素数が食い違い、toArray が範囲外アクセスになるため、完成まで使用しない
 	// TODO: merge・splitHigher・splitCeiling・splitLower・splitFloor を検証し、Guide・Test を整備する
-	// -------------- Fields --------------
 	private Node root;
 	private int first, last;
 	private int size;
 
-	// -------------- Constructors --------------
 	public IntTreap() {
 		clear();
 	}
 
-	// -------------- Size & State --------------
 	public int size() {
 		return size;
 	}
@@ -32,7 +29,6 @@ public final class IntTreap implements Iterable<Integer> {
 		size = 0;
 	}
 
-	// -------------- String --------------
 	public String toString() {
 		final StringJoiner sj = new StringJoiner(", ", "[", "]");
 		final PrimitiveIterator.OfInt it = iterator();
@@ -40,7 +36,6 @@ public final class IntTreap implements Iterable<Integer> {
 		return sj.toString();
 	}
 
-	// -------------- Contains --------------
 	public boolean contains(final int t) {
 		if (size == 0) return false;
 		Node cur = root;
@@ -64,7 +59,6 @@ public final class IntTreap implements Iterable<Integer> {
 		return contains;
 	}
 
-	// -------------- Add --------------
 	public boolean add(final int t) {
 		if (size == 0) {
 			first = last = t;
@@ -86,7 +80,6 @@ public final class IntTreap implements Iterable<Integer> {
 		return size != oldSize;
 	}
 
-	// -------------- Remove --------------
 	public boolean remove(final int t) {
 		if (size == 0) return false;
 		final int oldSize = size;
@@ -120,7 +113,6 @@ public final class IntTreap implements Iterable<Integer> {
 		return size != oldSize;
 	}
 
-	// -------------- Merge --------------
 	// TODO: 現在の実装はキー範囲が交差する2つのTreapに対してBST性を破壊する（splitを使った正しいマージへの再実装が必要）
 	public void merge(final IntTreap treap2) {
 		if (treap2.isEmpty()) return;
@@ -140,7 +132,6 @@ public final class IntTreap implements Iterable<Integer> {
 		treap2.clear();
 	}
 
-	// -------------- Split --------------
 	// TODO: split系4メソッドの実装（key超過/以上/未満/以下の要素を新しいTreapとして切り出す）。
 	//  未実装のため呼び出し時は例外を送出する（以前は空のTreapを返しサイレントに誤動作していた）
 
@@ -160,7 +151,6 @@ public final class IntTreap implements Iterable<Integer> {
 		throw new UnsupportedOperationException("TODO: splitFloor は未実装");
 	}
 
-	// -------------- Arrays --------------
 	public int[] toArray() {
 		if (size == 0) return new int[0];
 		final int[] arr = new int[size];
@@ -169,13 +159,11 @@ public final class IntTreap implements Iterable<Integer> {
 		return arr;
 	}
 
-	// -------------- Streams --------------
 	public IntStream stream() {
 		final int characteristics = Spliterator.ORDERED | Spliterator.NONNULL | Spliterator.SIZED | Spliterator.SUBSIZED | Spliterator.DISTINCT;
 		return StreamSupport.intStream(Spliterators.spliterator(iterator(), size, characteristics), false);
 	}
 
-	// -------------- Iteration --------------
 	public PrimitiveIterator.OfInt iterator() {
 		return new PrimitiveIterator.OfInt() {
 			private Node cur;
@@ -197,7 +185,6 @@ public final class IntTreap implements Iterable<Integer> {
 		};
 	}
 
-	// -------------- Access by Index --------------
 	public int getByIndex(int index) {
 		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
 		Node cur = root;
@@ -215,7 +202,6 @@ public final class IntTreap implements Iterable<Integer> {
 		return cur.label;
 	}
 
-	// -------------- Search & Rank --------------
 	public int indexOf(final int t) {
 		if (size == 0) return -1;
 		final int index = rank(t);
@@ -240,7 +226,6 @@ public final class IntTreap implements Iterable<Integer> {
 		return cur == null ? ~index : index;
 	}
 
-	// -------------- Navigation --------------
 	public Integer higher(final int key) {
 		return boundary(key, false, true);
 	}
@@ -286,7 +271,6 @@ public final class IntTreap implements Iterable<Integer> {
 		return t;
 	}
 
-	// -------------- Endpoints --------------
 	public int first() {
 		return first;
 	}
@@ -309,7 +293,6 @@ public final class IntTreap implements Iterable<Integer> {
 		return temp;
 	}
 
-	// -------------- Internal Helpers --------------
 	private void update() {
 		if (root == null) {
 			clear();
@@ -338,7 +321,6 @@ public final class IntTreap implements Iterable<Integer> {
 		return cur.parent;
 	}
 
-	// -------------- Nested classes --------------
 	private static final class Node {
 		private static int seed = (int) System.nanoTime();
 		private final int label, priority;
