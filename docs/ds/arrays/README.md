@@ -1,9 +1,9 @@
 # Primitive Array Utilities
 
-`lib.ds.arrays` のプリミティブ配列ラッパーと、`lib.util.ArrayUtils` の配列アルゴリズムをまとめる。
-現在の `src/` の実装を正とし、`int` 版と `long` 版を同じ Guide で説明する。
+`lib.ds.arrays` のプリミティブ配列ラッパーと、`lib.util.ArrayUtils` の配列アルゴリズムをまとめます。
+現在の `src/` の実装を正とし、`int` 版と `long` 版を同じ Guide で説明します。
 
-添字・区間は必要な明示検査と配列アクセスの範囲検査を組み合わせて確認する。閉区間の引数は `i, j`、半開区間の引数は `l, r` とする。`reverse(l, r)` は半開区間を更新前に検査する。詳細は各Guideを参照する。
+添字・区間は必要な明示検査と配列アクセスの範囲検査を組み合わせて確認します。閉区間の引数は `i, j`、半開区間の引数は `l, r` とします。`reverse(l, r)` は半開区間を更新前に検査します。詳細は各Guideを参照します。
 
 ## クラス一覧
 
@@ -43,63 +43,63 @@
 
 ## 選択の目安
 
-- 値を読むだけの共通引数には `IntArray` / `LongArray`
-- 固定長で要素を回転させるなら `CircularArray`
-- 循環配列の左・右回転は `rotateLeft` / `rotateRight`。2次元配列の90度回転は `rotateLeft` / `rotateRight`
-- 先頭・末尾の追加削除が必要なら `ArrayDeque`
-- 更新せず区間和を繰り返すなら `PrefixSum`、各和を法で保持するなら `PrefixModSum`
-- 値を順位へ写すなら `CompressedArray`。元の値と順位の対応を保持する複製には同型のコピーコンストラクタを使う
-- 集計、線形探索、反転、LIS、固定幅窓、部分集合の個数には `ArrayUtils`
+- 値を読むだけの共通引数には `IntArray` / `LongArray` を使います。
+- 固定長で要素を回転させるなら `CircularArray` を使います。
+- 循環配列の左右回転にも、2次元配列の90度回転にも `rotateLeft` / `rotateRight` を使います。
+- 先頭・末尾の追加削除が必要なら `ArrayDeque` を使います。
+- 更新せず区間和を繰り返すなら `PrefixSum`、各和を法で保持するなら `PrefixModSum` を使います。
+- 値を順位へ写すなら `CompressedArray` を使います。元の値と順位の対応を保持する複製には同型のコピーコンストラクタを使います。
+- 集計、線形探索、反転、LIS、固定幅窓、部分集合の個数には `ArrayUtils` を使います。
 
 ## 共通方針
 
-- `int` / `long` をプリミティブのまま扱い、ボクシングと不要な割り当てを避ける。
-- `IntArray` / `LongArray` を受け取る API により、具体実装を差し替えられる。
-- 添字・座標が範囲外の場合に指定値を返す getOrDefault を利用できる。1次元版は配列インターフェースの既定実装を提供する。
-- `IntArray` / `LongArray` は先頭・末尾取得の `getFirst` / `getLast` と対応する `OrDefault`、値の位置を探す `indexOf` / `lastIndexOf` を提供する。詳細は [ArrayGuide](./ArrayGuide.md) を参照する。
-- 更新可能配列は `fill` / `setAll` により実装を問わず一括更新できる。
-- コンテストの問題制約を満たす入力を前提とし、全ての不正引数を検査する汎用コレクションではない。
-- 配列長、添字、窓幅などの事前条件は各 Guide に記載する。
+- `int` / `long` をプリミティブのまま扱い、ボクシングと不要な割り当てを避けます。
+- `IntArray` / `LongArray` を受け取る API により、具体実装を差し替えられます。
+- 添字・座標が範囲外の場合に指定値を返す getOrDefault を利用できます。1次元版は配列インターフェースの既定実装を提供します。
+- `IntArray` / `LongArray` は先頭・末尾取得の `getFirst` / `getLast` と対応する `OrDefault`、値の位置を探す `indexOf` / `lastIndexOf` を提供します。詳細は [ArrayGuide](./ArrayGuide.md) を参照してください。
+- 更新可能配列は `fill` / `setAll` により実装を問わず一括更新できます。
+- コンテストの問題制約を満たす入力を前提とし、全ての不正引数を検査する汎用コレクションではありません。
+- 配列長、添字、窓幅などの事前条件は各 Guide に記載します。
 
 ## 利用例・テスト
 
-以下はファイルに実装されている操作の一覧であり、実行結果やオンラインジャッジの受理状況を示すものではない。
+以下はファイルに実装されている操作の一覧であり、実行結果やオンラインジャッジの受理状況を示すものではありません。
 
-| ファイル                                                                                               | 種別                 | 実装されている操作                                                                               |
-|--------------------------------------------------------------------------------------------------------|----------------------|--------------------------------------------------------------------------------------------------|
-| [CharArray2DExample.java](../../../test/example/ds/arrays/CharArray2DExample.java)                     | 出力例               | CharArray2D の構築・左回転・右回転・転置・文字列化                                               |
-| [IntArray2DExample.java](../../../test/example/ds/arrays/IntArray2DExample.java)                       | 出力例               | IntArray2D の構築・左回転・右回転・転置・文字列化                                                |
-| [LongArray2DExample.java](../../../test/example/ds/arrays/LongArray2DExample.java)                     | 出力例               | LongArray2D の構築・左回転・右回転・転置・文字列化                                               |
-| [IntArrayDequeExample.java](../../../test/example/ds/arrays/IntArrayDequeExample.java)                 | 出力例               | IntArrayDeque の先頭・末尾の追加削除、添字の取得・更新、反転、全削除                             |
-| [LongArrayDequeExample.java](../../../test/example/ds/arrays/LongArrayDequeExample.java)               | 出力例               | LongArrayDeque の先頭・末尾の追加削除、添字の取得・更新、反転、全削除                            |
-| [IntCircularArrayExample.java](../../../test/example/ds/arrays/IntCircularArrayExample.java)           | 出力例               | IntCircularArray の左回転・右回転、回転量と添字の取得・更新、回転の解除                          |
-| [LongCircularArrayExample.java](../../../test/example/ds/arrays/LongCircularArrayExample.java)         | 出力例               | LongCircularArray の左回転・右回転、回転量と添字の取得・更新、回転の解除                         |
-| [IntCompressedArrayExample.java](../../../test/example/ds/arrays/IntCompressedArrayExample.java)       | 出力例               | IntCompressedArray の構築、順位と値の相互変換、個数、復元、順位の付け方                          |
-| [LongCompressedArrayExample.java](../../../test/example/ds/arrays/LongCompressedArrayExample.java)     | 出力例               | LongCompressedArray の構築、順位と値の相互変換、個数、復元、順位の付け方                         |
-| [IntCompressedArray2DExample.java](../../../test/example/ds/arrays/IntCompressedArray2DExample.java)   | 出力例               | IntCompressedArray2D の構築、順位と値の相互変換、個数、復元                                      |
-| [LongCompressedArray2DExample.java](../../../test/example/ds/arrays/LongCompressedArray2DExample.java) | 出力例               | LongCompressedArray2D の構築、順位と値の相互変換、個数、復元                                     |
-| [IntPrefixSumExample.java](../../../test/example/ds/arrays/IntPrefixSumExample.java)                   | 出力例               | IntPrefixSum の構築、区間和、元の値、初期化関数                                                  |
-| [LongPrefixSumExample.java](../../../test/example/ds/arrays/LongPrefixSumExample.java)                 | 出力例               | LongPrefixSum の構築、区間和、元の値、初期化関数                                                 |
-| [IntPrefixSum2DExample.java](../../../test/example/ds/arrays/IntPrefixSum2DExample.java)               | 出力例               | IntPrefixSum2D の構築、矩形和、元の値、初期化関数                                                |
-| [LongPrefixSum2DExample.java](../../../test/example/ds/arrays/LongPrefixSum2DExample.java)             | 出力例               | LongPrefixSum2D の構築、矩形和、元の値、初期化関数                                               |
-| [IntPrefixSum3DExample.java](../../../test/example/ds/arrays/IntPrefixSum3DExample.java)               | 出力例               | IntPrefixSum3D の構築、直方体の和、元の値、初期化関数                                            |
-| [LongPrefixSum3DExample.java](../../../test/example/ds/arrays/LongPrefixSum3DExample.java)             | 出力例               | LongPrefixSum3D の構築、直方体の和、元の値、初期化関数                                           |
-| [IntPrefixModSumExample.java](../../../test/example/ds/arrays/IntPrefixModSumExample.java)             | 出力例               | IntPrefixModSum の構築、区間和の剰余、元の値、初期化関数                                         |
-| [LongPrefixModSumExample.java](../../../test/example/ds/arrays/LongPrefixModSumExample.java)           | 出力例               | LongPrefixModSum の構築、区間和の剰余、元の値、初期化関数                                        |
-| [IntPrefixModSum2DExample.java](../../../test/example/ds/arrays/IntPrefixModSum2DExample.java)         | 出力例               | IntPrefixModSum2D の構築、矩形和の剰余、元の値、初期化関数                                       |
-| [LongPrefixModSum2DExample.java](../../../test/example/ds/arrays/LongPrefixModSum2DExample.java)       | 出力例               | LongPrefixModSum2D の構築、矩形和の剰余、元の値、初期化関数                                      |
-| [IntPrefixModSum3DExample.java](../../../test/example/ds/arrays/IntPrefixModSum3DExample.java)         | 出力例               | IntPrefixModSum3D の構築、直方体の和の剰余、元の値、初期化関数                                   |
-| [LongPrefixModSum3DExample.java](../../../test/example/ds/arrays/LongPrefixModSum3DExample.java)       | 出力例               | LongPrefixModSum3D の構築、直方体の和の剰余、元の値、初期化関数                                  |
-| [intarraydeque/Judge2.java](../../../test/judge/ds/arrays/intarraydeque/Judge2.java)                   | オンラインジャッジ用 | IntArrayDeque の先頭・末尾の追加削除と添字取得。初期容量をクエリ数から確保するため、拡張は対象外 |
-| [intcompressedarray/Judge3.java](../../../test/judge/ds/arrays/intcompressedarray/Judge3.java)         | オンラインジャッジ用 | IntCompressedArray の DENSE・0始まりの構築と配列化                                               |
-| [longprefixsum/Judge1.java](../../../test/judge/ds/arrays/longprefixsum/Judge1.java)                   | オンラインジャッジ用 | LongPrefixSum の構築と区間和。入力の半開区間を閉区間へ変換                                       |
+| ファイル                                                                                               | 種別                 | 実装されている操作                                                                                     |
+|--------------------------------------------------------------------------------------------------------|----------------------|--------------------------------------------------------------------------------------------------------|
+| [CharArray2DExample.java](../../../test/example/ds/arrays/CharArray2DExample.java)                     | 出力例               | CharArray2D の構築・左回転・右回転・転置・文字列化                                                     |
+| [IntArray2DExample.java](../../../test/example/ds/arrays/IntArray2DExample.java)                       | 出力例               | IntArray2D の構築・左回転・右回転・転置・文字列化                                                      |
+| [LongArray2DExample.java](../../../test/example/ds/arrays/LongArray2DExample.java)                     | 出力例               | LongArray2D の構築・左回転・右回転・転置・文字列化                                                     |
+| [IntArrayDequeExample.java](../../../test/example/ds/arrays/IntArrayDequeExample.java)                 | 出力例               | IntArrayDeque の先頭・末尾の追加削除、添字の取得・更新、反転、全削除                                   |
+| [LongArrayDequeExample.java](../../../test/example/ds/arrays/LongArrayDequeExample.java)               | 出力例               | LongArrayDeque の先頭・末尾の追加削除、添字の取得・更新、反転、全削除                                  |
+| [IntCircularArrayExample.java](../../../test/example/ds/arrays/IntCircularArrayExample.java)           | 出力例               | IntCircularArray の左回転・右回転、回転量と添字の取得・更新、回転の解除                                |
+| [LongCircularArrayExample.java](../../../test/example/ds/arrays/LongCircularArrayExample.java)         | 出力例               | LongCircularArray の左回転・右回転、回転量と添字の取得・更新、回転の解除                               |
+| [IntCompressedArrayExample.java](../../../test/example/ds/arrays/IntCompressedArrayExample.java)       | 出力例               | IntCompressedArray の構築、順位と値の相互変換、個数、復元、順位の付け方                                |
+| [LongCompressedArrayExample.java](../../../test/example/ds/arrays/LongCompressedArrayExample.java)     | 出力例               | LongCompressedArray の構築、順位と値の相互変換、個数、復元、順位の付け方                               |
+| [IntCompressedArray2DExample.java](../../../test/example/ds/arrays/IntCompressedArray2DExample.java)   | 出力例               | IntCompressedArray2D の構築、順位と値の相互変換、個数、復元                                            |
+| [LongCompressedArray2DExample.java](../../../test/example/ds/arrays/LongCompressedArray2DExample.java) | 出力例               | LongCompressedArray2D の構築、順位と値の相互変換、個数、復元                                           |
+| [IntPrefixSumExample.java](../../../test/example/ds/arrays/IntPrefixSumExample.java)                   | 出力例               | IntPrefixSum の構築、区間和、元の値、初期化関数                                                        |
+| [LongPrefixSumExample.java](../../../test/example/ds/arrays/LongPrefixSumExample.java)                 | 出力例               | LongPrefixSum の構築、区間和、元の値、初期化関数                                                       |
+| [IntPrefixSum2DExample.java](../../../test/example/ds/arrays/IntPrefixSum2DExample.java)               | 出力例               | IntPrefixSum2D の構築、矩形和、元の値、初期化関数                                                      |
+| [LongPrefixSum2DExample.java](../../../test/example/ds/arrays/LongPrefixSum2DExample.java)             | 出力例               | LongPrefixSum2D の構築、矩形和、元の値、初期化関数                                                     |
+| [IntPrefixSum3DExample.java](../../../test/example/ds/arrays/IntPrefixSum3DExample.java)               | 出力例               | IntPrefixSum3D の構築、直方体の和、元の値、初期化関数                                                  |
+| [LongPrefixSum3DExample.java](../../../test/example/ds/arrays/LongPrefixSum3DExample.java)             | 出力例               | LongPrefixSum3D の構築、直方体の和、元の値、初期化関数                                                 |
+| [IntPrefixModSumExample.java](../../../test/example/ds/arrays/IntPrefixModSumExample.java)             | 出力例               | IntPrefixModSum の構築、区間和の剰余、元の値、初期化関数                                               |
+| [LongPrefixModSumExample.java](../../../test/example/ds/arrays/LongPrefixModSumExample.java)           | 出力例               | LongPrefixModSum の構築、区間和の剰余、元の値、初期化関数                                              |
+| [IntPrefixModSum2DExample.java](../../../test/example/ds/arrays/IntPrefixModSum2DExample.java)         | 出力例               | IntPrefixModSum2D の構築、矩形和の剰余、元の値、初期化関数                                             |
+| [LongPrefixModSum2DExample.java](../../../test/example/ds/arrays/LongPrefixModSum2DExample.java)       | 出力例               | LongPrefixModSum2D の構築、矩形和の剰余、元の値、初期化関数                                            |
+| [IntPrefixModSum3DExample.java](../../../test/example/ds/arrays/IntPrefixModSum3DExample.java)         | 出力例               | IntPrefixModSum3D の構築、直方体の和の剰余、元の値、初期化関数                                         |
+| [LongPrefixModSum3DExample.java](../../../test/example/ds/arrays/LongPrefixModSum3DExample.java)       | 出力例               | LongPrefixModSum3D の構築、直方体の和の剰余、元の値、初期化関数                                        |
+| [intarraydeque/Judge2.java](../../../test/judge/ds/arrays/intarraydeque/Judge2.java)                   | オンラインジャッジ用 | IntArrayDeque の先頭・末尾の追加削除と添字取得。初期容量をクエリ数から確保するため、拡張は対象外です。 |
+| [intcompressedarray/Judge3.java](../../../test/judge/ds/arrays/intcompressedarray/Judge3.java)         | オンラインジャッジ用 | IntCompressedArray の DENSE・0始まりの構築と配列化                                                     |
+| [longprefixsum/Judge1.java](../../../test/judge/ds/arrays/longprefixsum/Judge1.java)                   | オンラインジャッジ用 | LongPrefixSum の構築と区間和。入力の半開区間を閉区間へ変換                                             |
 
-deque の Judge は `removeFirst` / `removeLast`、MoAlgorithm の Judge1・Judge2 は `uniqueSize` フィールドへ追従済みである。arrays の `Test.java` の添字アクセスは要素数に合わせて修正済みである。配置整理後のコンパイル・実行による動作確認は行っていない。
+deque の Judge は `removeFirst` / `removeLast`、MoAlgorithm の Judge1・Judge2 は `uniqueSize` フィールドへ追従済みです。arrays の `Test.java` の添字アクセスは要素数に合わせて修正済みです。配置整理後のコンパイル・実行による動作確認は行っていません。
 
-`IntCompressedArray` は [MoAlgorithm](../../util/moalgorithm/README.md) の検証コード（`test/judge/util/mo` の `Judge1.java` から `Judge4.java`）でも利用する。`getLast` / `OrDefault` 系、範囲外例外、コピー後の独立性、spliterator の特性を自動照合するテストも未実装である。
+`IntCompressedArray` は [MoAlgorithm](../../util/moalgorithm/README.md) の検証コード（`test/judge/util/mo` の `Judge1.java` から `Judge4.java`）でも利用します。`getLast` / `OrDefault` 系、範囲外例外、コピー後の独立性、spliterator の特性を自動照合するテストも未実装です。
 
 ## import
 
-`import lib.ds.arrays.*;` と `import lib.util.*;` を使う。
+`import lib.ds.arrays.*;` と `import lib.util.*;` を使います。
 
-提出用ソースでは通常の `lib.*` import を使用し、AtCoder 側のバンドラで展開する。
+提出用ソースでは通常の `lib.*` import を使用し、AtCoder 側のバンドラで展開します。

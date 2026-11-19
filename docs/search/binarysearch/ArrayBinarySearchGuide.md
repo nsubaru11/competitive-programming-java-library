@@ -1,6 +1,6 @@
 # ArrayBinarySearch 利用ガイド
 
-> `ArrayBinarySearch` は、昇順ソート済みの配列に対して下限探索、上限探索、包含判定、出現数の取得、値が範囲に入る要素数の取得を行うユーティリティクラスである。
+> `ArrayBinarySearch` は、昇順ソート済みの配列に対して下限探索、上限探索、包含判定、出現数の取得、値が範囲に入る要素数の取得を行うユーティリティクラスです。
 
 [← README: Binary Search](./README.md) · ソース: [ArrayBinarySearch.java](../../../src/lib/search/ArrayBinarySearch.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-プリミティブ配列、`Comparable` 配列、`IntArray`、`LongArray` に対応し、配列全体または半開区間 `[l, r)` を探索できる。
+プリミティブ配列、`Comparable` 配列、`IntArray`、`LongArray` に対応し、配列全体または半開区間 `[l, r)` を探索できます。
 
 ## 特徴
 
@@ -31,8 +31,8 @@
 
 ## API
 
-各メソッドには配列全体を対象とする形式と、`l`, `r` を受け取って `[l, r)` を対象とする形式がある。
-ただし `count(a, l, r)`（引数が配列と 2 つの値）は例外で、`l`, `r` は添字ではなく、数える値の範囲 `[l, r)` を表す。
+各メソッドには配列全体を対象とする形式と、`l`, `r` を受け取って `[l, r)` を対象とする形式があります。
+ただし `count(a, l, r)`（引数が配列と 2 つの値）は例外で、`l`, `r` は添字ではなく、数える値の範囲 `[l, r)` を表します。
 
 ### 1. `int[]`
 
@@ -90,7 +90,7 @@
 | `count(T[] a, T l, T r)`               | `int`     | 値が [l, r) に入る要素数             |
 | `count(T[] a, int l, int r, T v)`      | `int`     | 範囲指定版                           |
 
-各 `T` は `Comparable<? super T>` を実装している必要がある。
+各 `T` は `Comparable<? super T>` を実装している必要があります。
 
 ### 5. `IntArray`
 
@@ -126,19 +126,19 @@
 
 ## 制約・注意事項
 
-- 探索対象は昇順にソート済みであることを前提とする。
-- 範囲指定版は半開区間 `[l, r)` を対象とする。
-- `lowerBound` / `upperBound` で値が見つからない場合、戻り値の補数 `~result` が挿入位置である。
-- `contains` / `count` は値が見つからない場合、それぞれ `false` / `0` を返す。
-- `count(a, l, r)` の `l`, `r` は値であり、`l <= r` とする。`l`, `r` が配列に存在しなくてもよい。`double` では `NaN` を扱わない。
-- 範囲指定版 `count(a, l, r, v)` の `l`, `r` は添字である。引数の個数と型で区別する。
-- 区間指定版は `Objects.checkFromToIndex` で区間を検査し、`[0, 配列の長さ)` に収まらないか `l > r` なら `IndexOutOfBoundsException` を投げる。
-- 区間以外の引数（昇順であること、`null` でないこと）は検証しない。
+- 探索対象は昇順にソート済みであることを前提とします。
+- 範囲指定版は半開区間 `[l, r)` を対象とします。
+- `lowerBound` / `upperBound` で値が見つからない場合、戻り値の補数 `~result` が挿入位置です。
+- `contains` / `count` は値が見つからない場合、それぞれ `false` / `0` を返します。
+- `count(a, l, r)` の `l`, `r` は値であり、`l <= r` とします。`l`, `r` が配列に存在しなくても構いません。`double` では `NaN` を扱いません。
+- 範囲指定版 `count(a, l, r, v)` の `l`, `r` は添字です。引数の個数と型で区別します。
+- 区間指定版は `Objects.checkFromToIndex` で区間を検査し、`[0, 配列の長さ)` に収まらないか `l > r` なら `IndexOutOfBoundsException` を投げます。
+- 区間以外の引数（昇順であること、`null` でないこと）は検証しません。
 
 ## 性能特性
 
 - `lowerBound`, `upperBound`, `contains`: 時間 $\mathcal{O}(\log n)$、追加メモリ $\mathcal{O}(1)$
-- `count`（出現数、値範囲とも）: 時間 $\mathcal{O}(\log n)$、追加メモリ $\mathcal{O}(1)$。$n$ は探索対象の要素数。値範囲版は下限探索を 2 回行う
+- `count`（出現数、値範囲とも）: 時間 $\mathcal{O}(\log n)$、追加メモリ $\mathcal{O}(1)$。$n$ は探索対象の要素数。値範囲版は下限探索を 2 回行います。
 
 ## 実装履歴
 

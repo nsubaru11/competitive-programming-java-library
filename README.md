@@ -22,31 +22,31 @@
 | `lib.string` | 文字列アルゴリズム           | [モジュール一覧](./docs/string/README.md) |
 | `lib.util`   | 変換・順列・その他の汎用処理 | [モジュール一覧](./docs/util/README.md)   |
 
-配列とFenwick Treeの更新API・添字規約は、[Primitive Array Utilities](./docs/ds/arrays/README.md) と [Binary Indexed Tree](./docs/ds/fenwick/README.md) を参照する。
+配列とFenwick Treeの更新API・添字規約は、[Primitive Array Utilities](./docs/ds/arrays/README.md) と [Binary Indexed Tree](./docs/ds/fenwick/README.md) を参照してください。
 
 ## 使い方
 
-ソースのまま使う。jarは配布していない。
+ソースのまま使います。jarは配布していません。
 
-| 方法                       | 手順                                                                                                              |
-|----------------------------|-------------------------------------------------------------------------------------------------------------------|
-| 解答へ貼り付ける           | `src/lib`の必要なクラスを解答のファイルへコピーする。依存するクラスは各Guideの「依存関係」で確かめる              |
-| importして提出時に展開する | [Local Runner](https://github.com/nsubaru11/competitive-programming-tools/blob/main/local-runner/README.md)を使う |
+| 方法                           | 手順                                                                                                                    |
+|--------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| 解答へ貼り付けます。           | `src/lib`の必要なクラスを解答のファイルへコピーします。依存するクラスは各Guideの「依存関係」で確かめます。              |
+| importして提出時に展開します。 | [Local Runner](https://github.com/nsubaru11/competitive-programming-tools/blob/main/local-runner/README.md)を使います。 |
 
-Local Runnerを使うと、`import lib.ds.unionfind.UnionFind;`のように通常のimportで書いた解答を、提出用の1つのソースへ展開できる。このリポジトリを入手し、`setlib`に`src/lib`を指定する。
+Local Runnerを使うと、`import lib.ds.unionfind.UnionFind;`のように通常のimportで書いた解答を、提出用の1つのソースへ展開できます。このリポジトリを入手し、`setlib`に`src/lib`を指定します。
 
 ```bash
 git clone https://github.com/nsubaru11/competitive-programming-java-library.git
 setlib competitive-programming-java-library/src/lib
 ```
 
-- `src/patterns`は読んで写すための雛形である。importして使う対象ではないので、`setlib`には`src/lib`を指定する
-- 展開の規則と、展開できない書き方（`import static`、完全修飾の参照）は、[Javaのライブラリを使う](https://github.com/nsubaru11/competitive-programming-tools/blob/main/local-runner/README.md#ライブラリを使う)を参照する
-- IDEで補完を使うには、`src`をソースルートに追加する
+- `src/patterns`は読んで写すための雛形です。importして使う対象ではないので、`setlib`には`src/lib`を指定します。
+- 展開の規則と、展開できない書き方（`import static`、完全修飾の参照）は、[Javaのライブラリを使う](https://github.com/nsubaru11/competitive-programming-tools/blob/main/local-runner/README.md#ライブラリを使う)を参照してください。
+- IDEで補完を使うには、`src`をソースルートに追加します。
 
 ## 実装環境
 
-利用例・検証コードは `test/example`、`test/unit`、`test/judge`、`test/benchmark` に分ける。配置と実行方法は [テスト・利用例の構成](./test/README.md) を参照する。
+利用例・検証コードは `test/example`、`test/unit`、`test/judge`、`test/benchmark` に分けます。配置と実行方法は [テスト・利用例の構成](./test/README.md) を参照してください。
 
 基本ターゲットはJava 24です。`lib.io.compat17`はJava 17互換です。外部ライブラリやビルドツールには依存していません。
 

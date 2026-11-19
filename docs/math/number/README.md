@@ -1,6 +1,6 @@
 # lib.math.number
 
-数値型として`Fraction`、`Int128`、`ModInt`、`ModLong`を提供する。
+数値型として`Fraction`、`Int128`、`ModInt`、`ModLong`を提供します。
 
 ## クラス一覧
 
@@ -18,6 +18,6 @@
 | [`ModInt`](../../../src/lib/math/number/ModInt.java)     | `int`値と法を保持する`Number`                    |
 | [`ModLong`](../../../src/lib/math/number/ModLong.java)   | `long`値と法を保持する`Number`                   |
 
-`ModInt`と`ModLong`は`Number`を継承する。二項演算では、両辺の法が等しいことを前提とする。
+`ModInt`と`ModLong`は`Number`を継承します。二項演算では、両辺の法が等しいことを前提とします。
 
 詳細資料: [ModInt](./ModInt.md) · [ModLong](./ModLong.md)

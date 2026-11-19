@@ -2,7 +2,7 @@
 
 ## 概要
 
-無向グラフのlow-link値を利用した橋・関節点検出を提供する。二重辺連結成分分解と二重頂点連結成分分解は未実装である。
+無向グラフのlow-link値を利用した橋・関節点検出を提供します。二重辺連結成分分解と二重頂点連結成分分解は未実装です。
 
 ## クラス一覧
 
@@ -19,7 +19,7 @@
     - 橋・関節点の検出
 - **特徴**：
     - 再帰を使わない反復DFS
-    - `UndirectedGraph`の論理辺IDで橋を参照
+    - `UndirectedGraph`の論理辺IDで橋を参照してください
 - **時間計算量**：
     - `lowLink`: $\mathcal{O}(V + E)$
 - **空間計算量**：
@@ -28,14 +28,14 @@
 
 ## アルゴリズム（データ構造）選択ガイド
 
-橋・関節点の検出には`Connectivity.lowLink`を使用する。二重辺連結成分分解・二重頂点連結成分分解は今後追加予定である。
+橋・関節点の検出には`Connectivity.lowLink`を使用します。二重辺連結成分分解・二重頂点連結成分分解は今後追加予定です。
 
 ## 注意事項
 
-- `lowLink`の入力は`UndirectedGraph`である。辺IDは辺の追加順に割り当てられる論理辺IDである。
-- `UndirectedGraph`は自己ループを含まない前提のクラスである。
-- 二重辺連結成分分解と二重頂点連結成分分解は未実装である。
+- `lowLink`の入力は`UndirectedGraph`です。辺IDは辺の追加順に割り当てられる論理辺IDです。
+- `UndirectedGraph`は自己ループを含まない前提のクラスです。
+- 二重辺連結成分分解と二重頂点連結成分分解は未実装です。
 
 ## 関連実装
 
-[`OfflineDynamicConnectivity`](../../../src/lib/graph/OfflineDynamicConnectivity.java)は動的連結性をオフラインで扱うための実装予定クラスである。現在はTODOのみで、利用できない。
+[`OfflineDynamicConnectivity`](../../../src/lib/graph/OfflineDynamicConnectivity.java)は動的連結性をオフラインで扱うための実装予定クラスです。現在はTODOのみで、利用できません。

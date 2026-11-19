@@ -1,6 +1,6 @@
 # FactorialTable 利用ガイド
 
-> `FactorialTable`は、素数mod上の逆元・階乗・階乗逆元を動的に拡張し、組み合わせ数を定数時間で返すテーブルである。
+> `FactorialTable`は、素数mod上の逆元・階乗・階乗逆元を動的に拡張し、組み合わせ数を定数時間で返すテーブルです。
 
 [← README: FactorialTable](./README.md) · ソース: [FactorialTable.java](../../../src/lib/math/FactorialTable.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-`FactorialTable`は、素数mod上の逆元・階乗・階乗逆元を動的に拡張し、組み合わせ数を定数時間で返すテーブルである。
+`FactorialTable`は、素数mod上の逆元・階乗・階乗逆元を動的に拡張し、組み合わせ数を定数時間で返すテーブルです。
 
 ## 特徴
 
@@ -48,12 +48,12 @@
 
 ## 制約・注意事項
 
-- `mod`は素数を前提とする。
-- `inv`は`1 <= n < mod`、`invFact`は`0 <= n < mod`を前提とする。
-- `nCr`など逆元を使うメソッドは、参照する最大添字が`mod`未満である必要がある。
-- `fact(n)`だけは`n >= mod`で0を返す。
-- Lucasの定理は提供しない。
-- `catalan(n)`は`2n < mod`を前提とする。
+- `mod`は素数を前提とします。
+- `inv`は`1 <= n < mod`、`invFact`は`0 <= n < mod`を前提とします。
+- `nCr`など逆元を使うメソッドは、参照する最大添字が`mod`未満である必要があります。
+- `fact(n)`だけは`n >= mod`で0を返します。
+- Lucasの定理は提供しません。
+- `catalan(n)`は`2n < mod`を前提とします。
 
 ## 性能特性
 

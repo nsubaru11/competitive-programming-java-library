@@ -2,19 +2,19 @@
 
 ## 概要
 
-無向重み付きグラフの最小・最大全域森を求めるAPIである。
-入力が連結なら結果は全域木、非連結なら各連結成分の全域木を合わせた全域森になる。
-入力グラフは [`UndirectedGraph`](../core/UndirectedGraphGuide.md) で共通化され、Kruskal法とPrim法のどちらにも同じグラフを渡せる。
-採用辺を含む計算結果には [`SpanningForestResult`](../../../src/lib/graph/SpanningForestResult.java) ([Guide](./SpanningForestResultGuide.md)) を使用する。
+無向重み付きグラフの最小・最大全域森を求めるAPIです。
+入力が連結なら結果は全域木、非連結なら各連結成分の全域木を合わせた全域森になります。
+入力グラフは [`UndirectedGraph`](../core/UndirectedGraphGuide.md) で共通化され、Kruskal法とPrim法のどちらにも同じグラフを渡せます。
+採用辺を含む計算結果には [`SpanningForestResult`](../../../src/lib/graph/SpanningForestResult.java) ([Guide](./SpanningForestResultGuide.md)) を使用します。
 
 ## クラス一覧
 
 | クラス                 | 用途                                                                                                                  | Guide                                                       | ソース                                                                   | 利用例                                                     | テスト                                                                                                      |
 |------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|--------------------------------------------------------------------------|------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| `Kruskal`              | `Kruskal`は、`UndirectedGraph`の辺を重み順に処理し、最小または最大全域森を求める静的ユーティリティクラスである。      | [KruskalGuide](./KruskalGuide.md)                           | [Kruskal](../../../src/lib/graph/Kruskal.java)                           | [Example](../../../test/example/graph/KruskalExample.java) | [Unit](../../../test/unit/graph/KruskalTest.java) · [Judge1](../../../test/judge/graph/kruskal/Judge1.java) |
-| `Prim`                 | `Prim`は、`UndirectedGraph`の前方スター形式を直接走査し、最小または最大全域森を求める静的ユーティリティクラスである。 | [PrimGuide](./PrimGuide.md)                                 | [Prim](../../../src/lib/graph/Prim.java)                                 | [Example](../../../test/example/graph/PrimExample.java)    | [Unit](../../../test/unit/graph/PrimTest.java) · [Judge1](../../../test/judge/graph/prim/Judge1.java)       |
-| `SpanningForestResult` | `SpanningForestResult`は、Kruskal法またはPrim法で求めた最小・最大全域森の共通結果型である。                           | [SpanningForestResultGuide](./SpanningForestResultGuide.md) | [SpanningForestResult](../../../src/lib/graph/SpanningForestResult.java) | —                                                          | —                                                                                                           |
-| `Edmonds`              | 有向グラフの最小全域有向木を求める予定の未実装クラスである。                                                          | —                                                           | [Edmonds](../../../src/lib/graph/Edmonds.java)                           | —                                                          | —                                                                                                           |
+| `Kruskal`              | `Kruskal`は、`UndirectedGraph`の辺を重み順に処理し、最小または最大全域森を求める静的ユーティリティクラスです。        | [KruskalGuide](./KruskalGuide.md)                           | [Kruskal](../../../src/lib/graph/Kruskal.java)                           | [Example](../../../test/example/graph/KruskalExample.java) | [Unit](../../../test/unit/graph/KruskalTest.java) · [Judge1](../../../test/judge/graph/kruskal/Judge1.java) |
+| `Prim`                 | `Prim`は、`UndirectedGraph`の前方スター形式を直接走査し、最小または最大全域森を求める静的ユーティリティクラスです。   | [PrimGuide](./PrimGuide.md)                                 | [Prim](../../../src/lib/graph/Prim.java)                                 | [Example](../../../test/example/graph/PrimExample.java)    | [Unit](../../../test/unit/graph/PrimTest.java) · [Judge1](../../../test/judge/graph/prim/Judge1.java)       |
+| `SpanningForestResult` | `SpanningForestResult`は、Kruskal法またはPrim法で求めた最小・最大全域森の共通結果型です。                             | [SpanningForestResultGuide](./SpanningForestResultGuide.md) | [SpanningForestResult](../../../src/lib/graph/SpanningForestResult.java) | —                                                          | —                                                                                                           |
+| `Edmonds`              | 有向グラフの最小全域有向木を求める予定の未実装クラスです。                                                            | —                                                           | [Edmonds](../../../src/lib/graph/Edmonds.java)                           | —                                                          | —                                                                                                           |
 
 ## 実装クラス
 
@@ -28,16 +28,16 @@
 
 ### [Prim](../../../src/lib/graph/Prim.java) · [Guide](./PrimGuide.md)
 
-- `LongIndexedPriorityQueue`で各頂点を森へ接続する最良の辺を管理
-- 非連結グラフでは、頂点番号が小さい未訪問頂点から次の成分を開始
-- `minimum` / `maximum`で採用辺ID・総コスト・連結成分数を取得
-- `minimumCost` / `maximumCost`では採用辺ID・親辺配列を確保しない
+- `LongIndexedPriorityQueue`で各頂点を森へ接続する最良の辺を管理します。
+- 非連結グラフでは、頂点番号が小さい未訪問頂点から次の成分を開始します。
+- `minimum` / `maximum`で採用辺ID・総コスト・連結成分数を取得します。
+- `minimumCost` / `maximumCost`では採用辺ID・親辺配列を確保しません。
 - 時間計算量: $\mathcal{O}((\lvert V\rvert + \lvert E\rvert) \log \lvert V\rvert)$
 - 追加メモリ: $\mathcal{O}(\lvert V\rvert)$
 
 ### [Edmonds](../../../src/lib/graph/Edmonds.java)
 
-有向グラフの最小全域有向木を求める予定の未実装クラスである。Kruskal法・Prim法が対象とする無向全域森とは入力と結果の意味が異なる。
+有向グラフの最小全域有向木を求める予定の未実装クラスです。Kruskal法・Prim法が対象とする無向全域森とは入力と結果の意味が異なります。
 
 ## 共通API
 
@@ -50,22 +50,22 @@
 
 ## 選択ガイド
 
-| 条件                                         | 推奨                                     |
-|----------------------------------------------|------------------------------------------|
-| 辺数が少ない、または辺IDを重み順に扱いやすい | Kruskal                                  |
-| 前方スター形式の隣接辺をそのまま走査したい   | Prim                                     |
-| 総コストだけ必要                             | 各クラスの `minimumCost` / `maximumCost` |
-| 実装結果を相互検証したい                     | 同じ `UndirectedGraph`を両方へ渡して比較 |
+| 条件                                               | 推奨                                     |
+|----------------------------------------------------|------------------------------------------|
+| 辺数が少ない、または辺IDを重み順に扱いやすいです。 | Kruskal                                  |
+| 前方スター形式の隣接辺をそのまま走査したい         | Prim                                     |
+| 総コストだけ必要                                   | 各クラスの `minimumCost` / `maximumCost` |
+| 実装結果を相互検証したい                           | 同じ `UndirectedGraph`を両方へ渡して比較 |
 
-同じコストの辺が複数ある場合、Kruskal法とPrim法で採用辺の順序や集合が異なることがある。総コストと連結成分数が一致し、それぞれの結果が閉路を持たなければ正常である。
+同じコストの辺が複数ある場合、Kruskal法とPrim法で採用辺の順序や集合が異なることがあります。総コストと連結成分数が一致し、それぞれの結果が閉路を持たなければ正常です。
 
 ## 注意事項
 
-- 辺IDは`UndirectedGraph`へ追加した順序の0-indexedである。
-- 負の辺も処理できる。全域木・全域森では閉路を採用しないため、「負閉路」は問題にならない。
-- 非連結グラフでも`-1`は返さず、全域森の総コストを返す。
-- cost-only版は連結成分数を返さないため、連結性も必要ならResult版を使用すること。
-- 入力された`UndirectedGraph`は変更されない。
+- 辺IDは`UndirectedGraph`へ追加した順序の0-indexedです。
+- 負の辺も処理できます。全域木・全域森では閉路を採用しないため、「負閉路」は問題になりません。
+- 非連結グラフでも`-1`は返さず、全域森の総コストを返します。
+- cost-only版は連結成分数を返さないため、連結性も必要ならResult版を使用してください。
+- 入力された`UndirectedGraph`は変更されません。
 
 ## 利用例・テスト
 

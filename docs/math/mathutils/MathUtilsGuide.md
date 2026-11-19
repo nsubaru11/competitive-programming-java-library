@@ -1,6 +1,6 @@
 # MathUtils 利用ガイド
 
-> `MathUtils`は、一回限りの整数演算、数論、階乗、組み合わせ計算を集約した静的ユーティリティである。
+> `MathUtils`は、一回限りの整数演算、数論、階乗、組み合わせ計算を集約した静的ユーティリティです。
 
 [← README: MathUtils](./README.md) · ソース: [MathUtils.java](../../../src/lib/math/MathUtils.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-繰り返し問い合わせ用の状態は保持しない。
+繰り返し問い合わせ用の状態は保持しません。
 
 ## 特徴
 
@@ -83,13 +83,13 @@
 
 ## 制約・注意事項
 
-- 整数演算のオーバーフローは呼び出し側の制約で避ける。
-- mod なしの`nCr`は、途中の値 $\binom{n}{i-1} (n-i+1)$ が`long`に収まることを前提とする。
-- `floorSqrt`、`ceilSqrt`、`floorCbrt`、`ceilCbrt`、各対数は `n > 0` の入力を前提とする。`n <= 0` では 0 を返す。
-- `modInv`、`invFact`、mod付き`nCr`は素数modを前提とする。
-- `modPow`、`modFact`、mod付き`nPr`自体は素数modを必要としない。
-- 同じmodで多数の組み合わせを求める場合は`FactorialTable`を使用する。
-- `stirlingNumber2`は`S(0, 0) = 1`、`S(n, 0) = 0 (n > 0)`として扱う。
+- 整数演算のオーバーフローは呼び出し側の制約で避けます。
+- mod なしの`nCr`は、途中の値 $\binom{n}{i-1} (n-i+1)$ が`long`に収まることを前提とします。
+- `floorSqrt`、`ceilSqrt`、`floorCbrt`、`ceilCbrt`、各対数は `n > 0` の入力を前提とします。`n <= 0` では 0 を返します。
+- `modInv`、`invFact`、mod付き`nCr`は素数modを前提とします。
+- `modPow`、`modFact`、mod付き`nPr`自体は素数modを必要としません。
+- 同じmodで多数の組み合わせを求める場合は`FactorialTable`を使用します。
+- `stirlingNumber2`は`S(0, 0) = 1`、`S(n, 0) = 0 (n > 0)`として扱います。
 
 ## 性能特性
 

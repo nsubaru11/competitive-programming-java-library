@@ -1,7 +1,7 @@
 # FastIO24 Benchmark
 
 `FastScanner` / `FastPrinter`（src 本体）と、比較用実装 `FastScanner2` / `FastPrinter2`
-（ストリーミング型・本フォルダ内）の性能を比較計測するためのベンチマーク一式である。
+（ストリーミング型・本フォルダ内）の性能を比較計測するためのベンチマーク一式です。
 
 ## 構成
 
@@ -30,7 +30,7 @@
 - 既定値: RUN_COUNT=10, TOKEN_COUNT=10000000, STRING_PRINT_COUNT=256
 - 環境変数 `ENABLE_JFR=1` で JFR 記録を有効化（`JFR_SETTINGS` で設定変更可）
 - AtCoder 想定の JVM オプション（`-XX:TieredStopAtLevel=1 -Xms512M -Xss8M -XX:+UseSerialGC`）で計測
-- `ac_library.jar` / `bifurcan.jar` がリポジトリ直下にあればクラスパスに含める
+- `ac_library.jar` / `bifurcan.jar` がリポジトリ直下にあればクラスパスに含めます。
 
 ## 出力
 
@@ -40,6 +40,6 @@
 
 ## 別実装を比較したいとき
 
-1. 比較したい実装（例: `FastScanner3.java`）を`test/benchmark/io/bench24/`に置く
-2. `Test2.java` をコピーして参照クラスを差し替える
-3. ランナーのコンパイル対象と Test 実行部にファイルを追加する
+1. 比較したい実装（例: `FastScanner3.java`）を`test/benchmark/io/bench24/`に置きます。
+2. `Test2.java` をコピーして参照クラスを差し替えます。
+3. ランナーのコンパイル対象と Test 実行部にファイルを追加します。

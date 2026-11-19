@@ -2,7 +2,7 @@
 
 監査基準日: 2026-09-05（件数と未作成クラスの一覧は2026-11-01に更新）
 
-配置更新（2026-10-25）: 検証用Javaソース110件を `test/example`（24件）、`test/unit`（14件）、`test/judge`（57件）、`test/benchmark`（15件）へ分離し、Check系をJudge系へ改名した。下記の94件という集計と実行結果は過去の監査時点の記録であり、今回の移動後に再実行した結果ではない。現行の配置・実行方法は [test/README.md](../test/README.md) を参照する。
+配置更新（2026-10-25）: 検証用Javaソース110件を `test/example`（24件）、`test/unit`（14件）、`test/judge`（57件）、`test/benchmark`（15件）へ分離し、Check系をJudge系へ改名しました。下記の94件という集計と実行結果は過去の監査時点の記録であり、今回の移動後に再実行した結果ではありません。現行の配置・実行方法は [test/README.md](../test/README.md) を参照してください。
 
 `src/lib/`、`src/patterns/`、`docs/`、`test/`をファイル単位で突き合わせた結果です。
 ここでいう「実装済み」は、TODO雛形ではなく処理本体を持つという静的な分類であり、すべての入力に対する正当性を保証するものではありません。
@@ -28,11 +28,11 @@
 
 ## 未完成または制約を確認すべき公開API
 
-| クラス                                                       | 状態                                                                              | 影響                                        |
-|--------------------------------------------------------------|-----------------------------------------------------------------------------------|---------------------------------------------|
-| [`Convolution`](../src/lib/math/polynomial/Convolution.java) | FFTが未実装。NTT、任意mod、AND / OR / XOR / GCD / LCM畳み込みと各種変換は利用可能 | `convolveFft`は正しい畳み込み結果を返さない |
-| [`DivideConquer`](../src/lib/util/DivideConquer.java)        | `inversionCount`のループ本体が空                                                  | 入力にかかわらず`0`を返す                   |
-| [`IntTreap`](../src/lib/ds/set/IntTreap.java)                | `split*`は例外、`merge`はキー範囲が交差するとBST性を壊す                          | 一般のsplit/merge用途には利用不可           |
+| クラス                                                       | 状態                                                                              | 影響                                            |
+|--------------------------------------------------------------|-----------------------------------------------------------------------------------|-------------------------------------------------|
+| [`Convolution`](../src/lib/math/polynomial/Convolution.java) | FFTが未実装。NTT、任意mod、AND / OR / XOR / GCD / LCM畳み込みと各種変換は利用可能 | `convolveFft`は正しい畳み込み結果を返しません。 |
+| [`DivideConquer`](../src/lib/util/DivideConquer.java)        | `inversionCount`のループ本体が空                                                  | 入力にかかわらず`0`を返します。                 |
+| [`IntTreap`](../src/lib/ds/set/IntTreap.java)                | `split*`は例外、`merge`はキー範囲が交差するとBST性を壊します。                    | 一般のsplit/merge用途には利用不可               |
 
 TODOのみのクラスは公開メソッドを持たない雛形であり、APIとしては利用できません。
 雛形がコンパイルに成功することとアルゴリズムが利用可能であることを区別してください。
@@ -142,12 +142,12 @@ Javaの`available()`は全入力長を保証せず、`read`もshort readを許�
 
 特に次の領域は優先して検証を増やす必要があります。
 
-- ソート11クラス。基本ソートは教育・比較用として維持し、連動ソートなどの新規ユーティリティには用途に対応した決定的テストを必須とする
-- `Convolution` / `Transform`。AND / OR / XOR / GCD / LCMを含む素朴解とのランダム照合、変換・逆変換の性質、コピー版とin-place版の結果一致を検証する
+- ソート11クラス。基本ソートは教育・比較用として維持し、連動ソートなどの新規ユーティリティには用途に対応した決定的テストを必須とします。
+- `Convolution` / `Transform`。AND / OR / XOR / GCD / LCMを含む素朴解とのランダム照合、変換・逆変換の性質、コピー版とin-place版の結果一致を検証します。
 - `RootedTree` / `Tree`、線形代数、`Fraction` / `ModInt` / `ModLong`
 - 多くの配列派生クラス、2D/3D累積和、Range/2D BIT
 - Trie派生、`SuffixArray`、`IntDoubleEndedPriorityQueue`
-- プリミティブ関数型インターフェースはコンパイル利用例でシグネチャを固定する
+- プリミティブ関数型インターフェースはコンパイル利用例でシグネチャを固定します。
 
 オンラインジャッジ提出用の`Judge*.java`、実行例、ベンチマークを全件一括で実行して成否を判定する仕組みはありません。
 少なくともコンパイル検証と、決定的な小規模テストを分離したランナーの追加が望まれます。
@@ -161,9 +161,9 @@ Javaの`available()`は全入力長を保証せず、`read`もshort readを許�
 
 ## 推奨優先順位
 
-1. `Convolution`は利用可能なNTT・任意mod・ビット演算・GCD / LCM畳み込みの契約を維持しつつ、FFTを実装する。
-2. `DivideConquer`を実装するか公開APIから隔離する。
-3. `FastScanner`の一括読み込みをEOF/short read対応にし、現行高速パスとベンチマーク比較する。
-4. 頻出度が高い`KMP`、`Dinic`、`TwoSat`、`SparseTable`、`WeightedUnionFind`を実装する。
-5. `IntTreap`のsplit/mergeを完成させ、ランダムテストでAVL/TreeSetと照合する。
-6. 実装済みだが未検証のクラスへ小規模決定的テストを追加し、詳細ガイドのメソッド表をソースからシグネチャ単位で機械比較する保守チェックを追加する。
+1. `Convolution`は利用可能なNTT・任意mod・ビット演算・GCD / LCM畳み込みの契約を維持しつつ、FFTを実装します。
+2. `DivideConquer`を実装するか公開APIから隔離します。
+3. `FastScanner`の一括読み込みをEOF/short read対応にし、現行高速パスとベンチマーク比較します。
+4. 頻出度が高い`KMP`、`Dinic`、`TwoSat`、`SparseTable`、`WeightedUnionFind`を実装します。
+5. `IntTreap`のsplit/mergeを完成させ、ランダムテストでAVL/TreeSetと照合します。
+6. 実装済みだが未検証のクラスへ小規模決定的テストを追加し、詳細ガイドのメソッド表をソースからシグネチャ単位で機械比較する保守チェックを追加します。

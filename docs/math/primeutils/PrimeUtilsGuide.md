@@ -1,6 +1,6 @@
 # PrimeUtils 利用ガイド
 
-> `PrimeUtils`は、テーブルを保持せず、一回限りの素数判定・個数計算・列挙を行う静的ユーティリティである。
+> `PrimeUtils`は、テーブルを保持せず、一回限りの素数判定・個数計算・列挙を行う静的ユーティリティです。
 
 [← README: PrimeUtils](./README.md) · ソース: [PrimeUtils.java](../../../src/lib/math/PrimeUtils.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-`PrimeUtils`は、テーブルを保持せず、一回限りの素数判定・個数計算・列挙を行う静的ユーティリティである。
+`PrimeUtils`は、テーブルを保持せず、一回限りの素数判定・個数計算・列挙を行う静的ユーティリティです。
 
 ## 特徴
 
@@ -27,14 +27,14 @@
 
 ## API
 
-| メソッド                                      | 戻り値                          | 説明                          |
-|-----------------------------------------------|---------------------------------|-------------------------------|
-| `isPrime(long n)`                             | `boolean`                       | 試し割りによる素数判定        |
-| `isProbablePrime(long n, int k)`              | `boolean`                       | certaintyを指定した確率的判定 |
-| `primeCount(int n)`                           | `int`                           | `[2, n]`の素数個数            |
-| `primeCount(int min, int max)`                | `int`                           | `[min, max]`の素数個数        |
-| `eratosthenes(int min, int max)`              | `int[]`                         | 範囲内の素数を昇順配列で返す  |
-| `eratosthenes(int min, int max, Supplier<T>)` | `T extends Collection<Integer>` | 指定Collectionへ追加          |
+| メソッド                                      | 戻り値                          | 説明                               |
+|-----------------------------------------------|---------------------------------|------------------------------------|
+| `isPrime(long n)`                             | `boolean`                       | 試し割りによる素数判定             |
+| `isProbablePrime(long n, int k)`              | `boolean`                       | certaintyを指定した確率的判定      |
+| `primeCount(int n)`                           | `int`                           | `[2, n]`の素数個数                 |
+| `primeCount(int min, int max)`                | `int`                           | `[min, max]`の素数個数             |
+| `eratosthenes(int min, int max)`              | `int[]`                         | 範囲内の素数を昇順配列で返します。 |
+| `eratosthenes(int min, int max, Supplier<T>)` | `T extends Collection<Integer>` | 指定Collectionへ追加               |
 
 ## 利用例
 
@@ -42,10 +42,10 @@
 
 ## 制約・注意事項
 
-- 範囲メソッドは`max`が非負かつ`min <= max`であることを前提とする。
-- `isPrime`は大きな素数ほど時間がかかる。
-- 同じ上限で判定・検索を繰り返す場合は`PrimeTable`を使用する。
-- Collection版の反復順序はCollection実装に依存する。
+- 範囲メソッドは`max`が非負かつ`min <= max`であることを前提とします。
+- `isPrime`は大きな素数ほど時間がかかります。
+- 同じ上限で判定・検索を繰り返す場合は`PrimeTable`を使用します。
+- Collection版の反復順序はCollection実装に依存します。
 
 ## 性能特性
 

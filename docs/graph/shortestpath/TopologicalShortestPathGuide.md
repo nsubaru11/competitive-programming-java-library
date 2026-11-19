@@ -1,6 +1,6 @@
 # TopologicalShortestPath 利用ガイド
 
-> `TopologicalShortestPath`は、`DirectedGraph`がDAG（有向非巡回グラフ）であることを利用して、単一始点または複数始点からの最短経路・最長経路を計算する静的ユーティリティクラスである。
+> `TopologicalShortestPath`は、`DirectedGraph`がDAG（有向非巡回グラフ）であることを利用して、単一始点または複数始点からの最短経路・最長経路を計算する静的ユーティリティクラスです。
 
 [← README: Shortest Path](./README.md) · ソース: [TopologicalShortestPath.java](../../../src/lib/graph/TopologicalShortestPath.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-トポロジカル順に辺を緩和するため、負辺を含むDAGでも動作する。
+トポロジカル順に辺を緩和するため、負辺を含むDAGでも動作します。
 
 ## 特徴
 
@@ -31,27 +31,27 @@
 
 ### 1. 最短経路
 
-| メソッド                                  | 戻り値の型   | 説明                                               |
-|-------------------------------------------|--------------|----------------------------------------------------|
-| `solve(DirectedGraph graph, int s)`       | `PathResult` | 始点`s`から全頂点への最短距離と親を計算            |
-| `solve(DirectedGraph graph, int... s)`    | `PathResult` | 複数始点のいずれかから全頂点への最短距離と親を計算 |
-| `dist(DirectedGraph graph, int s)`        | `long[]`     | 始点`s`から全頂点への最短距離を返す                |
-| `dist(DirectedGraph graph, int... s)`     | `long[]`     | 複数始点のいずれかから全頂点への最短距離を返す     |
-| `dist(DirectedGraph graph, int s, int g)` | `long`       | 始点`s`から終点`g`への最短距離を返す               |
-| `path(DirectedGraph graph, int s, int g)` | `int[]`      | 始点`s`から終点`g`への最短経路を返す               |
+| メソッド                                  | 戻り値の型   | 説明                                                 |
+|-------------------------------------------|--------------|------------------------------------------------------|
+| `solve(DirectedGraph graph, int s)`       | `PathResult` | 始点`s`から全頂点への最短距離と親を計算              |
+| `solve(DirectedGraph graph, int... s)`    | `PathResult` | 複数始点のいずれかから全頂点への最短距離と親を計算   |
+| `dist(DirectedGraph graph, int s)`        | `long[]`     | 始点`s`から全頂点への最短距離を返します。            |
+| `dist(DirectedGraph graph, int... s)`     | `long[]`     | 複数始点のいずれかから全頂点への最短距離を返します。 |
+| `dist(DirectedGraph graph, int s, int g)` | `long`       | 始点`s`から終点`g`への最短距離を返します。           |
+| `path(DirectedGraph graph, int s, int g)` | `int[]`      | 始点`s`から終点`g`への最短経路を返します。           |
 
 ### 2. 最長経路
 
-| メソッド                                         | 戻り値の型   | 説明                                               |
-|--------------------------------------------------|--------------|----------------------------------------------------|
-| `solveLongest(DirectedGraph graph, int s)`       | `PathResult` | 始点`s`から全頂点への最長距離と親を計算            |
-| `solveLongest(DirectedGraph graph, int... s)`    | `PathResult` | 複数始点のいずれかから全頂点への最長距離と親を計算 |
-| `distLongest(DirectedGraph graph, int s)`        | `long[]`     | 始点`s`から全頂点への最長距離を返す                |
-| `distLongest(DirectedGraph graph, int... s)`     | `long[]`     | 複数始点のいずれかから全頂点への最長距離を返す     |
-| `distLongest(DirectedGraph graph, int s, int g)` | `long`       | 始点`s`から終点`g`への最長距離を返す               |
-| `pathLongest(DirectedGraph graph, int s, int g)` | `int[]`      | 始点`s`から終点`g`への最長経路を返す               |
+| メソッド                                         | 戻り値の型   | 説明                                                 |
+|--------------------------------------------------|--------------|------------------------------------------------------|
+| `solveLongest(DirectedGraph graph, int s)`       | `PathResult` | 始点`s`から全頂点への最長距離と親を計算              |
+| `solveLongest(DirectedGraph graph, int... s)`    | `PathResult` | 複数始点のいずれかから全頂点への最長距離と親を計算   |
+| `distLongest(DirectedGraph graph, int s)`        | `long[]`     | 始点`s`から全頂点への最長距離を返します。            |
+| `distLongest(DirectedGraph graph, int... s)`     | `long[]`     | 複数始点のいずれかから全頂点への最長距離を返します。 |
+| `distLongest(DirectedGraph graph, int s, int g)` | `long`       | 始点`s`から終点`g`への最長距離を返します。           |
+| `pathLongest(DirectedGraph graph, int s, int g)` | `int[]`      | 始点`s`から終点`g`への最長経路を返します。           |
 
-`solveLongest`は距離と親をまとめて取得したい場合に使用する。距離だけなら`distLongest`、経路だけなら`pathLongest`を使用できる。
+`solveLongest`は距離と親をまとめて取得したい場合に使用します。距離だけなら`distLongest`、経路だけなら`pathLongest`を使用できます。
 
 ## 利用例
 
@@ -59,13 +59,13 @@
 
 ## 制約・注意事項
 
-- 入力グラフはDAGである必要がある。閉路が1つでも存在すると`IllegalArgumentException`になる。
-- 頂点番号は0-indexedである。
-- 最短経路では負辺を使用できる。DAGである限り、負閉路は存在しない。
-- 到達不能な頂点の距離は`Long.MAX_VALUE`、`parent`は`-1`、`pathTo`は`null`である。
-- `solveLongest`でも到達不能な頂点の距離は`Long.MAX_VALUE`である。
-- 複数始点版では、すべての始点の初期距離を0として計算する。
-- 結果の`hasNegCycle`は常に`false`である。
+- 入力グラフはDAGである必要があります。閉路が1つでも存在すると`IllegalArgumentException`になります。
+- 頂点番号は0-indexedです。
+- 最短経路では負辺を使用できます。DAGである限り、負閉路は存在しません。
+- 到達不能な頂点の距離は`Long.MAX_VALUE`、`parent`は`-1`、`pathTo`は`null`です。
+- `solveLongest`でも到達不能な頂点の距離は`Long.MAX_VALUE`です。
+- 複数始点版では、すべての始点の初期距離を0として計算します。
+- 結果の`hasNegCycle`は常に`false`です。
 
 ## 性能特性
 

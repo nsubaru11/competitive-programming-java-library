@@ -1,6 +1,6 @@
 # PalindromeNaive 利用ガイド
 
-> PalindromeNaiveは回文に関する様々なユーティリティメソッドを提供するクラスである。
+> PalindromeNaiveは回文に関する様々なユーティリティメソッドを提供するクラスです。
 
 [← README: Palindrome](./README.md) · ソース: [PalindromeNaive.java](../../../src/lib/string/palindrome/PalindromeNaive.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-文字列や文字配列が回文かどうかの判定、最長回文部分文字列の検索、回文への変換など、回文に関する基本的な操作を簡単に行うことができる。
+文字列や文字配列が回文かどうかの判定、最長回文部分文字列の検索、回文への変換など、回文に関する基本的な操作を簡単に行うことができます。
 
 ## 特徴
 
@@ -29,19 +29,19 @@
 
 ### 1. 回文判定系メソッド
 
-| メソッド                                        | 戻り値の型 | 説明                                                   |
-|-------------------------------------------------|------------|--------------------------------------------------------|
-| isPalindrome(String s)                          | boolean    | 文字列が回文かどうかを判定する                         |
-| isPalindrome(char[] c)                          | boolean    | 文字配列が回文かどうかを判定する                       |
-| isPalindromeRange(String s, int start, int end) | boolean    | 文字列の指定範囲[start, end)が回文かどうかを判定する   |
-| isPalindromeRange(char[] c, int start, int end) | boolean    | 文字配列の指定範囲[start, end)が回文かどうかを判定する |
+| メソッド                                        | 戻り値の型 | 説明                                                       |
+|-------------------------------------------------|------------|------------------------------------------------------------|
+| isPalindrome(String s)                          | boolean    | 文字列が回文かどうかを判定します。                         |
+| isPalindrome(char[] c)                          | boolean    | 文字配列が回文かどうかを判定します。                       |
+| isPalindromeRange(String s, int start, int end) | boolean    | 文字列の指定範囲[start, end)が回文かどうかを判定します。   |
+| isPalindromeRange(char[] c, int start, int end) | boolean    | 文字配列の指定範囲[start, end)が回文かどうかを判定します。 |
 
 ### 2. 回文検索・変換系メソッド
 
-| メソッド                        | 戻り値の型 | 説明                                                                       |
-|---------------------------------|------------|----------------------------------------------------------------------------|
-| findLongestPalindrome(String s) | String     | 文字列内の最長回文部分文字列を見つける（$\mathcal{O}(n^2)$のアルゴリズム） |
-| makePalindrome(String s)        | String     | 文字列が回文になるように最小の文字を追加する                               |
+| メソッド                        | 戻り値の型 | 説明                                                                         |
+|---------------------------------|------------|------------------------------------------------------------------------------|
+| findLongestPalindrome(String s) | String     | 文字列内の最長回文部分文字列を見つけます（$\mathcal{O}(n^2)$のアルゴリズム） |
+| makePalindrome(String s)        | String     | 文字列が回文になるように最小の文字を追加します。                             |
 
 ## 利用例
 
@@ -49,9 +49,9 @@
 
 ## 制約・注意事項
 
-- isPalindromeRangeメソッドの引数endは含まれない（半開区間[start, end)）
-- findLongestPalindromeメソッドは$\mathcal{O}(n^2)$の時間計算量を持つ。より効率的な実装にはManacherクラスを使用すること
-- 空文字列や長さ1の文字列は常に回文として扱われる
+- isPalindromeRangeメソッドの対象範囲は半開区間 `[start, end)` で、右端の `end` は含みません。
+- findLongestPalindromeメソッドは$\mathcal{O}(n^2)$の時間計算量を持ちます。より効率的な実装にはManacherクラスを使用してください。
+- 空文字列や長さ1の文字列は常に回文として扱われます。
 
 ## 性能特性
 

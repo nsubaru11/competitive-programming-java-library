@@ -1,6 +1,6 @@
 # ArrayUtils 利用ガイド
 
-> [`ArrayUtils`](../../../src/lib/util/ArrayUtils.java) は、`char[]`, `int[]`, `long[]`, `IntArray`, `LongArray` に対する代表的な配列処理とアルゴリズムを提供する static utility クラスである。
+> [`ArrayUtils`](../../../src/lib/util/ArrayUtils.java) は、`char[]`, `int[]`, `long[]`, `IntArray`, `LongArray` に対する代表的な配列処理とアルゴリズムを提供する static utility クラスです。
 
 [← README: Primitive Array Utilities](./README.md) · ソース: [ArrayUtils.java](../../../src/lib/util/ArrayUtils.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-集計、探索、配列操作、局所値、連長、固定幅窓、最長単調部分列、部分集合の個数を扱う。
+集計、探索、配列操作、局所値、連長、固定幅窓、最長単調部分列、部分集合の個数を扱います。
 
 ## 特徴
 
@@ -82,7 +82,7 @@
 | Method | `anyMatch(char[] a, IntPredicate tester)` / `anyMatch(int[] a, IntPredicate tester)` / `anyMatch(long[] a, LongPredicate tester)` | `boolean`      | いずれかの要素が条件を満たすかを判定        |
 | Method | `anyMatch(IntArray a, IntPredicate tester)` / `anyMatch(LongArray a, LongPredicate tester)`                                       | `boolean`      | 配列インターフェース版                      |
 
-`argMin` / `argMax`、`min` / `max` は空でない配列を前提とする。`uniqueSize` はコピーをソートするため元配列を変更しない。
+`argMin` / `argMax`、`min` / `max` は空でない配列を前提とします。`uniqueSize` はコピーをソートするため元配列を変更しません。
 
 ### 2. 局所値・連長
 
@@ -101,7 +101,7 @@
 | Method | `maxRunLen(IntArray a)` / `maxRunLen(LongArray a)`         | `int`      | 配列インターフェース版           |
 | Method | `maxRunLen(char[] a)` / `maxRunLen(char[] a, int len)`     | `int`      | char配列版                       |
 
-端点は局所最大・局所最小に数えない。
+端点は局所最大・局所最小に数えません。
 
 ### 3. 固定幅窓の和
 
@@ -125,7 +125,7 @@
 | Method | `winMinLen(long[] a, int k)` / `winMinLen(long[] a, int len, int k)` | `int[]`    | long 配列版                                             |
 | Method | `winMinLen(IntArray a, int k)` / `winMinLen(LongArray a, int k)`     | `int[]`    | 配列インターフェース版                                  |
 
-`len < k` の場合は `{-1, -1}` を返す。同値では古い添字を deque に残すため、同じ値ではなく同じ要素位置が担当し続けた窓数である。
+`len < k` の場合は `{-1, -1}` を返します。同値では古い添字を deque に残すため、同じ値ではなく同じ要素位置が担当し続けた窓数です。
 
 ### 5. 最長単調部分列
 
@@ -168,22 +168,22 @@
 
 ## 制約・注意事項
 
-- `(a, len, ...)` 形式は配列の先頭 `len` 要素を対象とし、`0 <= len <= a.length` を前提とする。
-- `min` / `max` / `argMin` / `argMax` は空でない配列を前提とする。
-- 数値版の `freq` は全要素が `[0, size)` に含まれることを前提とする。`freqLower` / `mexLower`は英小文字、`freqUpper` / `mexUpper`は英大文字だけを受け取る。
-- `mexLower` / `mexUpper`は26文字を全て含む場合にNUL文字を返す。
-- `reverse` / `swap` / `swapRow` / `descendingSort` は入力配列を直接変更する。`descendingSort` は昇順ソート後に反転する。
-- 範囲指定 `reverse` は `[fromIdx, toIdx)` を対象とする。2次元版は各行の内容ではなく、行の並びを反転する。
-- 固定幅窓は問題の定義に合う `k` で使用する。
-- `winMaxLen` / `winMinLen` の戻り値は値ではなく、元配列の添字と継続窓数である。
-- LIS 系は部分列そのものではなく長さだけを返す。
-- subset 系は存在判定ではなく部分集合の個数を `int` で返し、空集合も数える。
-- subset 系の個数、途中の和、ビットマスクが型の範囲に収まり、実行時間・メモリが現実的な問題制約で使用する。
-- 上記以外のメソッドは入力配列を変更しない。
+- `(a, len, ...)` 形式は配列の先頭 `len` 要素を対象とし、`0 <= len <= a.length` を前提とします。
+- `min` / `max` / `argMin` / `argMax` は空でない配列を前提とします。
+- 数値版の `freq` は全要素が `[0, size)` に含まれることを前提とします。`freqLower` / `mexLower`は英小文字、`freqUpper` / `mexUpper`は英大文字だけを受け取ります。
+- `mexLower` / `mexUpper`は26文字を全て含む場合にNUL文字を返します。
+- `reverse` / `swap` / `swapRow` / `descendingSort` は入力配列を直接変更します。`descendingSort` は昇順ソート後に反転します。
+- 範囲指定 `reverse` は `[fromIdx, toIdx)` を対象とします。2次元版は各行の内容ではなく、行の並びを反転します。
+- 固定幅窓は問題の定義に合う `k` で使用します。
+- `winMaxLen` / `winMinLen` の戻り値は値ではなく、元配列の添字と継続窓数です。
+- LIS 系は部分列そのものではなく長さだけを返します。
+- subset 系は存在判定ではなく部分集合の個数を `int` で返し、空集合も数えます。
+- subset 系の個数、途中の和、ビットマスクが型の範囲に収まり、実行時間・メモリが現実的な問題制約で使用します。
+- 上記以外のメソッドは入力配列を変更しません。
 
 ## 性能特性
 
-`n` は処理対象の要素数とする。`len` 指定時は `n = len`、2次元配列の行操作では対象の行数である。
+`n` は処理対象の要素数とします。`len` 指定時は `n = len`、2次元配列の行操作では対象の行数です。
 
 - `sum`, `min`, `max`, `argMin`, `argMax`, `count`, `indexOf`, `lastIndexOf`, `reverse`, `isSorted`, `allEqual`, `allMatch`, `anyMatch`: 時間 $\mathcal{O}(n)$、追加メモリ $\mathcal{O}(1)$
 - `swap`: 時間 $\mathcal{O}(1)$、追加メモリ $\mathcal{O}(1)$

@@ -1,6 +1,6 @@
 # WarshallFloyd 利用ガイド
 
-> `WarshallFloyd`は、`Graph`の全頂点対間の最短距離を計算する静的ユーティリティクラスである。
+> `WarshallFloyd`は、`Graph`の全頂点対間の最短距離を計算する静的ユーティリティクラスです。
 
 [← README: Shortest Path](./README.md) · ソース: [WarshallFloyd.java](../../../src/lib/graph/WarshallFloyd.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-`WarshallFloyd`は、`Graph`の全頂点対間の最短距離を計算する静的ユーティリティクラスである。
+`WarshallFloyd`は、`Graph`の全頂点対間の最短距離を計算する静的ユーティリティクラスです。
 
 ## 特徴
 
@@ -39,8 +39,8 @@
 | `dist(int u, int v)`      | `long`     | 頂点`u`から`v`への距離         |
 | `reachable(int u, int v)` | `boolean`  | 頂点`u`から`v`へ到達可能か判定 |
 
-`Result`からは`hasNegCycle`と距離行列`dist`も直接参照できる。
-`hasNegCycle`は、グラフ内のいずれかに負閉路がある場合に`true`である。
+`Result`からは`hasNegCycle`と距離行列`dist`も直接参照できます。
+`hasNegCycle`は、グラフ内のいずれかに負閉路がある場合に`true`です。
 
 ## 利用例
 
@@ -48,11 +48,11 @@
 
 ## 制約・注意事項
 
-- 到達不能な頂点対の距離は`Long.MAX_VALUE`である。
-- `u`から負閉路へ到達でき、さらにその負閉路から`v`へ到達できる場合、`dist(u, v)`は`Long.MIN_VALUE`である。
-- `reachable(u, v)`は距離が`Long.MIN_VALUE`でも`true`を返す。
-- `hasNegCycle`が`true`でも、負閉路の影響を受けない距離はそのまま利用できる。
-- 経路復元情報は保持しない。
+- 到達不能な頂点対の距離は`Long.MAX_VALUE`です。
+- `u`から負閉路へ到達でき、さらにその負閉路から`v`へ到達できる場合、`dist(u, v)`は`Long.MIN_VALUE`です。
+- `reachable(u, v)`は距離が`Long.MIN_VALUE`でも`true`を返します。
+- `hasNegCycle`が`true`でも、負閉路の影響を受けない距離はそのまま利用できます。
+- 経路復元情報は保持しません。
 
 ## 性能特性
 

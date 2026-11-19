@@ -2,7 +2,7 @@
 
 ## プロジェクト概要
 
-このプロジェクトは競技プログラミング用のJavaライブラリです。ローカルではパッケージ付きソースとしてIDE支援を活用し、AtCoder提出時には別repoのバンドラで推移的依存を単一の`Main.java`へ展開します。
+このプロジェクトは競技プログラミング用のJavaライブラリである。ローカルではパッケージ付きソースとしてIDE支援を活用し、AtCoder提出時には別repoのバンドラで推移的依存を単一の`Main.java`へ展開する。
 
 ## ソース区分
 
@@ -14,7 +14,7 @@
 - `test/benchmark`: 性能測定ドライバ・比較用実装
 - `docs`: モジュールREADME、詳細ガイド、ベンチマークランナー
 
-`src/lib`のパッケージは次の責務で分けます。
+`src/lib`のパッケージは次の責務で分ける。
 
 - `lib.ds`: データ構造
 - `lib.graph`: グラフアルゴリズム
@@ -59,10 +59,12 @@ Gradle Wrapperでビルドとテストを行う。コマンドと配置は`AGENT
 
 ## ドキュメント保守
 
-クラスの詳細Guideを作成・更新する場合は、ルートの`docs/GuideTemplate.md`に従い、特徴、依存関係、全オーバーロードを含むメソッド表、利用例、注意事項、性能特性、実装のバージョン履歴を記載します。
+文体と箇条書きは [AGENTS.md の Documentation Conventions](../AGENTS.md#documentation-conventions) に従う。
 
-APIや配置を変えた場合は、関連する`docs/`のREADME・ガイド、ルート`README.md`、必要に応じて`docs/README_TEMPLATE.md`を同時に更新します。古い`Algorithms/`や`DataStructures/`パス、デフォルトパッケージ前提の説明を追加しないでください。
+クラスの詳細Guideを作成・更新する場合は、ルートの`docs/GuideTemplate.md`に従い、特徴、依存関係、全オーバーロードを含むメソッド表、利用例、注意事項、性能特性、実装のバージョン履歴を記載する。
+
+APIや配置を変えた場合は、関連する`docs/`のREADME・ガイド、ルート`README.md`、必要に応じて`docs/README_TEMPLATE.md`を同時に更新する。古い`Algorithms/`や`DataStructures/`パス、デフォルトパッケージ前提の説明を追加しない。
 
 ## JDKバージョン
 
-基本ターゲットはJDK 24です。`lib.io.compat17`だけはJDK 17互換を維持します。
+基本ターゲットはJDK 24とする。`lib.io.compat17`だけはJDK 17互換を維持する。

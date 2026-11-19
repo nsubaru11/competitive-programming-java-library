@@ -1,6 +1,6 @@
 # Kruskal 利用ガイド
 
-> [`Kruskal`](../../../src/lib/graph/Kruskal.java)は、`UndirectedGraph`の辺を重み順に処理し、最小または最大全域森を求める静的ユーティリティクラスである。
+> [`Kruskal`](../../../src/lib/graph/Kruskal.java)は、`UndirectedGraph`の辺を重み順に処理し、最小または最大全域森を求める静的ユーティリティクラスです。
 
 [← README: Minimum / Maximum Spanning Forest](./README.md) · ソース: [Kruskal.java](../../../src/lib/graph/Kruskal.java)
 
@@ -10,16 +10,16 @@
 
 ## 概要
 
-入力が連結なら結果は全域木になる。
+入力が連結なら結果は全域木になります。
 
 ## 特徴
 
-- 最小全域森と最大全域森に対応
-- `UndirectedGraph`に登録済みの辺を直接利用し、辺情報をソルバー内へ複製しない
-- 無向辺の偶数側内部辺IDをソートし、外部には元の論理辺IDを返す
-- `UnionFind`による閉路判定
-- 採用辺を含むResult版と、採用辺配列を確保しないcost-only版を提供
-- 負の辺、多重辺、非連結グラフを処理可能
+- 最小全域森と最大全域森に対応します。
+- `UndirectedGraph`に登録済みの辺を直接利用し、辺情報をソルバー内へ複製しません。
+- 無向辺の偶数側内部辺IDをソートし、外部には元の論理辺IDを返します。
+- `UnionFind` で閉路を判定します。
+- 採用辺を含むResult版と、採用辺配列を確保しないcost-only版を提供します。
+- 負の辺、多重辺、非連結グラフを処理できます。
 
 ## 依存関係
 
@@ -27,25 +27,25 @@
 - [`UnionFind`](../../ds/unionfind/UnionFindGuide.md)
 - [`SpanningForestResult`](./SpanningForestResultGuide.md)
 
-辺のソートにはクラス内のプリミティブ配列向け実装を使用する。
+辺のソートにはクラス内のプリミティブ配列向け実装を使用します。
 
 ## API
 
 ### 1. Resultを返すメソッド
 
-| メソッド                         | 戻り値の型             | 説明                                             |
-|----------------------------------|------------------------|--------------------------------------------------|
-| `minimum(UndirectedGraph graph)` | `SpanningForestResult` | 最小全域森の総コスト、採用辺ID、連結成分数を返す |
-| `maximum(UndirectedGraph graph)` | `SpanningForestResult` | 最大全域森の総コスト、採用辺ID、連結成分数を返す |
+| メソッド                         | 戻り値の型             | 説明                                                   |
+|----------------------------------|------------------------|--------------------------------------------------------|
+| `minimum(UndirectedGraph graph)` | `SpanningForestResult` | 最小全域森の総コスト、採用辺ID、連結成分数を返します。 |
+| `maximum(UndirectedGraph graph)` | `SpanningForestResult` | 最大全域森の総コスト、採用辺ID、連結成分数を返します。 |
 
 ### 2. 総コストだけを返すメソッド
 
-| メソッド                             | 戻り値の型 | 説明                           |
-|--------------------------------------|------------|--------------------------------|
-| `minimumCost(UndirectedGraph graph)` | `long`     | 最小全域森の総コストだけを返す |
-| `maximumCost(UndirectedGraph graph)` | `long`     | 最大全域森の総コストだけを返す |
+| メソッド                             | 戻り値の型 | 説明                                 |
+|--------------------------------------|------------|--------------------------------------|
+| `minimumCost(UndirectedGraph graph)` | `long`     | 最小全域森の総コストだけを返します。 |
+| `maximumCost(UndirectedGraph graph)` | `long`     | 最大全域森の総コストだけを返します。 |
 
-cost-only版でも辺のソートとUnion-Findは必要であるが、採用辺IDの配列と`SpanningForestResult`を確保しない。
+cost-only版でも辺のソートとUnion-Findは必要であるが、採用辺IDの配列と`SpanningForestResult`を確保しません。
 
 ## 利用例
 
@@ -55,13 +55,13 @@ cost-only版でも辺のソートとUnion-Findは必要であるが、採用辺I
 
 ## 制約・注意事項
 
-- 頂点番号は`0 <= u, v < graph.n`を前提とする。
-- `edgeIds`は入力した`UndirectedGraph`の論理辺IDである。内部辺IDではない。
-- `edgeIds`はKruskal法が採用した順序で格納される。同コスト辺の順序は保証しない。
-- 非連結グラフでは、各連結成分の最小または最大全域木を合わせた全域森を返す。
-- 非連結時も`cost`やcost-only版は`-1`ではなく、全域森の総コストである。
-- cost-only版だけでは入力グラフが連結だったか判定できない。必要ならResult版の`componentCount`または`isSpanningTree()`を使用すること。
-- 入力されたグラフと辺の重みは変更しない。
+- 頂点番号は`0 <= u, v < graph.n`を前提とします。
+- `edgeIds`は入力した`UndirectedGraph`の論理辺IDです。内部辺IDではありません。
+- `edgeIds`はKruskal法が採用した順序で格納されます。同コスト辺の順序は保証しません。
+- 非連結グラフでは、各連結成分の最小または最大全域木を合わせた全域森を返します。
+- 非連結時も`cost`やcost-only版は`-1`ではなく、全域森の総コストです。
+- cost-only版だけでは入力グラフが連結だったか判定できません。必要ならResult版の`componentCount`または`isSpanningTree()`を使用してください。
+- 入力されたグラフと辺の重みは変更しません。
 
 ## 性能特性
 
@@ -73,7 +73,7 @@ cost-only版でも辺のソートとUnion-Findは必要であるが、採用辺I
     - 時間計算量: $\mathcal{O}(\lvert E\rvert \log \lvert E\rvert)$
     - 追加メモリ: $\mathcal{O}(\lvert V\rvert + \lvert E\rvert)$
     - 採用辺ID配列とResult生成を省略
-- 入力が連結で`|V|-1`辺を採用した場合は、不要な残りの辺走査を打ち切る。非連結の場合は全辺を確認する。
+- 入力が連結で`|V|-1`辺を採用した場合は、不要な残りの辺走査を打ち切ります。非連結の場合は全辺を確認します。
 
 ## 実装履歴
 

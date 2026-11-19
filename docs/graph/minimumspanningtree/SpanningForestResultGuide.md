@@ -1,6 +1,6 @@
 # SpanningForestResult 利用ガイド
 
-> [`SpanningForestResult`](../../../src/lib/graph/SpanningForestResult.java)は、Kruskal法またはPrim法で求めた最小・最大全域森の共通結果型である。
+> [`SpanningForestResult`](../../../src/lib/graph/SpanningForestResult.java)は、Kruskal法またはPrim法で求めた最小・最大全域森の共通結果型です。
 
 [← README: Minimum / Maximum Spanning Forest](./README.md) · ソース: [SpanningForestResult.java](../../../src/lib/graph/SpanningForestResult.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-総コスト、採用辺ID、入力グラフの連結成分数を保持する。
+総コスト、採用辺ID、入力グラフの連結成分数を保持します。
 
 ## 特徴
 
@@ -37,13 +37,13 @@
 
 ### メソッド
 
-| メソッド           | 戻り値の型 | 説明                                            |
-|--------------------|------------|-------------------------------------------------|
-| `edgeCount()`      | `int`      | 採用辺数、すなわち`edgeIds.length`を返す        |
-| `isSpanningTree()` | `boolean`  | 入力グラフが連結で、結果が1本の全域木なら`true` |
-| `toString()`       | `String`   | cost、edgeIds、componentCountを複数行で返す     |
+| メソッド           | 戻り値の型 | 説明                                              |
+|--------------------|------------|---------------------------------------------------|
+| `edgeCount()`      | `int`      | 採用辺数、すなわち`edgeIds.length`を返します。    |
+| `isSpanningTree()` | `boolean`  | 入力グラフが連結で、結果が1本の全域木なら`true`   |
+| `toString()`       | `String`   | cost、edgeIds、componentCountを複数行で返します。 |
 
-コンストラクタはpackage-privateであり、通常はKruskal法またはPrim法の戻り値として取得する。
+コンストラクタはpackage-privateであり、通常はKruskal法またはPrim法の戻り値として取得します。
 
 ## 利用例
 
@@ -51,12 +51,12 @@
 
 ## 制約・注意事項
 
-- `edgeIds`は内部有向辺IDではなく、`UndirectedGraph`へ辺を追加した順序に対応する論理辺IDである。
-- `edgeIds`の具体的な順序はアルゴリズムによって異なる。
-- 同じ最適コストの全域森が複数存在する場合、Kruskal法とPrim法が異なる辺集合を返すことがある。
-- `edgeIds`は公開配列であり、複製せずに返される。呼び出し側で書き換えるとResultの内容も変化する。
-- 非連結グラフでは`isSpanningTree()`が`false`となるが、`cost`と`edgeIds`は有効な全域森を表す。
-- 総コストだけ必要なら、Resultを生成しない`minimumCost` / `maximumCost`を使用すること。
+- `edgeIds`は内部有向辺IDではなく、`UndirectedGraph`へ辺を追加した順序に対応する論理辺IDです。
+- `edgeIds`の具体的な順序はアルゴリズムによって異なります。
+- 同じ最適コストの全域森が複数存在する場合、Kruskal法とPrim法が異なる辺集合を返すことがあります。
+- `edgeIds`は公開配列であり、複製せずに返されます。呼び出し側で書き換えるとResultの内容も変化します。
+- 非連結グラフでは`isSpanningTree()`が`false`となるが、`cost`と`edgeIds`は有効な全域森を表します。
+- 総コストだけ必要なら、Resultを生成しない`minimumCost` / `maximumCost`を使用してください。
 
 ## 性能特性
 

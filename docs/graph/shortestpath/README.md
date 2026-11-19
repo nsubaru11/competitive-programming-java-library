@@ -2,9 +2,9 @@
 
 ## 概要
 
-`Graph`を引数として、単一始点・複数始点または全頂点対の最短距離を計算する静的ユーティリティを提供する。
+`Graph`を引数として、単一始点・複数始点または全頂点対の最短距離を計算する静的ユーティリティを提供します。
 
-最短経路の計算結果は[`PathResult`](../../../src/lib/graph/PathResult.java)で共通化されている。詳細は[PathResultGuide.md](./PathResultGuide.md)を参照すること。
+最短経路の計算結果は[`PathResult`](../../../src/lib/graph/PathResult.java)で共通化されています。詳細は[PathResultGuide.md](./PathResultGuide.md)を参照してください。
 
 ## クラス一覧
 
@@ -72,7 +72,7 @@
 ### [Johnson](../../../src/lib/graph/Johnson.java)（未実装）
 
 - **用途**: 負辺を許す疎な有向グラフの全頂点対最短路
-- **状態**: クラスとTODOコメントのみで、アルゴリズムは未実装である。
+- **状態**: クラスとTODOコメントのみで、アルゴリズムは未実装です。
 
 ## アルゴリズムの選択ガイド
 
@@ -87,20 +87,20 @@
 
 ## 距離値の共通表現
 
-| 値               | 意味                                   |
-|------------------|----------------------------------------|
-| `Long.MAX_VALUE` | 到達不能                               |
-| 通常の`long`値   | 有限の最短距離                         |
-| `Long.MIN_VALUE` | 負閉路の影響により最短距離が定まらない |
+| 値               | 意味                                       |
+|------------------|--------------------------------------------|
+| `Long.MAX_VALUE` | 到達不能                                   |
+| 通常の`long`値   | 有限の最短距離                             |
+| `Long.MIN_VALUE` | 負閉路の影響により最短距離が定まりません。 |
 
-`Long.MIN_VALUE`はBellman-FordとWarshall-Floydだけが返す。
+`Long.MIN_VALUE`はBellman-FordとWarshall-Floydだけが返します。
 
 ## 注意事項
 
-- 頂点番号は0-indexedである。
-- BFSは辺の重みを1、0-1 BFSは辺の重みを0または1として扱う。
-- Dijkstraはすべての辺が非負であることを前提とする。
-- `UndirectedGraph`では負辺を往復できるため、負辺が1本でもその連結範囲は負閉路の影響を受ける。
-- 各呼び出しは新しい結果を計算し、以前の始点に対するキャッシュは保持しない。
-- パッケージは`lib.graph`で、`Graph`、`DirectedGraph`、`UndirectedGraph`に依存する。
-- 検証コードはDijkstraの[Judge1.java](../../../test/judge/graph/dijkstra/Judge1.java)・[Judge2.java](../../../test/judge/graph/dijkstra/Judge2.java)、Bellman-Fordの[Judge1.java](../../../test/judge/graph/bellmanford/Judge1.java)、Warshall-Floydの[Judge1.java](../../../test/judge/graph/warshallfloyd/Judge1.java)を参照すること。
+- 頂点番号は0-indexedです。
+- BFSは辺の重みを1、0-1 BFSは辺の重みを0または1として扱います。
+- Dijkstraはすべての辺が非負であることを前提とします。
+- `UndirectedGraph`では負辺を往復できるため、負辺が1本でもその連結範囲は負閉路の影響を受けます。
+- 各呼び出しは新しい結果を計算し、以前の始点に対するキャッシュは保持しません。
+- パッケージは`lib.graph`で、`Graph`、`DirectedGraph`、`UndirectedGraph`に依存します。
+- 検証コードはDijkstraの[Judge1.java](../../../test/judge/graph/dijkstra/Judge1.java)・[Judge2.java](../../../test/judge/graph/dijkstra/Judge2.java)、Bellman-Fordの[Judge1.java](../../../test/judge/graph/bellmanford/Judge1.java)、Warshall-Floydの[Judge1.java](../../../test/judge/graph/warshallfloyd/Judge1.java)を参照してください。

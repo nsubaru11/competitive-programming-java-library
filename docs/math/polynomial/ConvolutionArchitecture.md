@@ -12,11 +12,11 @@
 | `convolveNtt`          | `long[]` / `int[]`、各`mod`付き                   | 多項式畳み込み。長さ`a.length + b.length - 1`                     | 利用可能 |
 | `convolveArbitraryMod` | `long[]` / `int[]`、各`mod`付き                   | 3素数NTTとGarner復元。長さ`a.length + b.length - 1`               | 利用可能 |
 | `convolveFft`          | `double[]`、`long[]`、`int[]`                     | 実数または整数係数の多項式畳み込み。長さ`a.length + b.length - 1` | 未実装   |
-| `convolveXor`          | `long[]`（modあり/なし）、`int[]`（modあり/なし） | XOR畳み込み。2冪へ拡張した定義域長を返す                          | 利用可能 |
-| `convolveAnd`          | `long[]`（modあり/なし）、`int[]`（modあり/なし） | AND畳み込み。2冪へ拡張した定義域長を返す                          | 利用可能 |
-| `convolveOr`           | `long[]`（modあり/なし）、`int[]`（modあり/なし） | OR畳み込み。2冪へ拡張した定義域長を返す                           | 利用可能 |
-| `convolveGcd`          | `long[]`（modあり/なし）、`int[]`（modあり/なし） | GCD畳み込み。最大入力長を返す                                     | 利用可能 |
-| `convolveLcm`          | `long[]`（modあり/なし）、`int[]`（modあり/なし） | LCM畳み込み。最大入力長の定義域内の結果を返す                     | 利用可能 |
+| `convolveXor`          | `long[]`（modあり/なし）、`int[]`（modあり/なし） | XOR畳み込み。2冪へ拡張した定義域長を返します。                    | 利用可能 |
+| `convolveAnd`          | `long[]`（modあり/なし）、`int[]`（modあり/なし） | AND畳み込み。2冪へ拡張した定義域長を返します。                    | 利用可能 |
+| `convolveOr`           | `long[]`（modあり/なし）、`int[]`（modあり/なし） | OR畳み込み。2冪へ拡張した定義域長を返します。                     | 利用可能 |
+| `convolveGcd`          | `long[]`（modあり/なし）、`int[]`（modあり/なし） | GCD畳み込み。最大入力長を返します。                               | 利用可能 |
+| `convolveLcm`          | `long[]`（modあり/なし）、`int[]`（modあり/なし） | LCM畳み込み。最大入力長の定義域内の結果を返します。               | 利用可能 |
 
 NTT・任意mod・FFTによる通常の多項式畳み込みは、内部の変換配列を2の冪へ拡張しても、末尾の不要な0を除いた論理長`a.length + b.length - 1`で返します。
 ビット演算畳み込みは任意の正の入力長を受け取り、最大入力長以上の最小の2の冪を定義域長として返します。短い方の配列と拡張部分は0埋めされます。GCD / LCM畳み込みは最大入力長を返し、配列添字`t`が数学上の整数`t + 1`を表します。LCM畳み込みは返却定義域外の添字を保持しません。

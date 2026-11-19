@@ -1,8 +1,8 @@
 # HashMap
 
-> `lib.ds.map` の int・long 特化のオープンアドレス法ハッシュマップと、int の組・3つ組をキーとするマップをまとめる。
+> `lib.ds.map` の int・long 特化のオープンアドレス法ハッシュマップと、int の組・3つ組をキーとするマップをまとめます。
 
-全クラスが未存在キー用の `defaultValue`、`java.util.Map` と同様に操作前の値を返す `put`・`putIfAbsent`・`remove`、O(1) の `clear`、`computeIfAbsent`・`mergeMin`・`mergeMax` などの更新、コピーコンストラクタを持つ。Pair・Triple Map はキーを long へパックして `LongIntMap`・`LongLongMap` へ委譲する。
+全クラスが未存在キー用の `defaultValue`、`java.util.Map` と同様に操作前の値を返す `put`・`putIfAbsent`・`remove`、O(1) の `clear`、`computeIfAbsent`・`mergeMin`・`mergeMax` などの更新、コピーコンストラクタを持ちます。Pair・Triple Map はキーを long へパックして `LongIntMap`・`LongLongMap` へ委譲します。
 
 ## クラス一覧
 
@@ -17,4 +17,4 @@
 | `IntTripleIntMap`  | (int, int, int) キー・int 値のハッシュマップ。各成分は -2^20 以上 2^20 - 1 以下  | [TripleMapGuide](./TripleMapGuide.md) | [IntTripleIntMap](../../../src/lib/ds/map/IntTripleIntMap.java)   | [Example](../../../test/example/ds/map/IntTripleIntMapExample.java)  | [Unit](../../../test/unit/ds/map/IntTripleIntMapTest.java)                                                            |
 | `IntTripleLongMap` | (int, int, int) キー・long 値のハッシュマップ。各成分は -2^20 以上 2^20 - 1 以下 | [TripleMapGuide](./TripleMapGuide.md) | [IntTripleLongMap](../../../src/lib/ds/map/IntTripleLongMap.java) | [Example](../../../test/example/ds/map/IntTripleLongMapExample.java) | [Unit](../../../test/unit/ds/map/IntTripleLongMapTest.java)                                                           |
 
-ハッシュ関数の選定に使った測定結果は [ハッシュ関数の検証](./hashFunc.md) にある。
+ハッシュ関数の選定に使った測定結果は [ハッシュ関数の検証](./hashFunc.md) にあります。

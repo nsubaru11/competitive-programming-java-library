@@ -2,7 +2,7 @@
 
 ## 概要
 
-前方スター形式でグラフを保持するクラスと、基本的な探索・判定アルゴリズムを提供する。木専用の型・アルゴリズムは [Graph/Tree](../tree/README.md) を参照すること。
+前方スター形式でグラフを保持するクラスと、基本的な探索・判定アルゴリズムを提供します。木専用の型・アルゴリズムは [Graph/Tree](../tree/README.md) を参照してください。
 
 ## クラス一覧
 
@@ -43,8 +43,8 @@
 
 | 目的                         | 使用するクラス・メソッド                             |
 |------------------------------|------------------------------------------------------|
-| 有向グラフを構築する         | `DirectedGraph`                                      |
-| 無向グラフを構築する         | `UndirectedGraph`                                    |
+| 有向グラフを構築します。     | `DirectedGraph`                                      |
+| 無向グラフを構築します。     | `UndirectedGraph`                                    |
 | 重みを無視した探索           | `GraphUtils.bfs`                                     |
 | DAG判定・トポロジカル順      | `GraphUtils.hasCycle` / `GraphUtils.topologicalSort` |
 | 有向・無向閉路の復元         | `GraphUtils.findCycle`                               |
@@ -54,7 +54,7 @@
 
 ## 注意事項
 
-- グラフ本体と内部配列へ直接アクセスするアルゴリズムのパッケージは`lib.graph`である。
-- 辺配列の容量はコンストラクタで固定され、自動拡張されない。
-- `Tree`と`RootedTree`は`lib.graph.tree`にあり、一般グラフとは独立した木専用の内部表現を持つ。
-- 利用例は[UndirectedGraphExample.java](../../../test/example/graph/UndirectedGraphExample.java)、ローカル検証は[ConnectivityTest.java](../../../test/unit/graph/ConnectivityTest.java)、`GraphUtils`のオンラインジャッジ用コードは[Judge1.java](../../../test/judge/graph/graphutils/Judge1.java)・[Judge2.java](../../../test/judge/graph/graphutils/Judge2.java)・[Judge3.java](../../../test/judge/graph/graphutils/Judge3.java)を参照すること。各アルゴリズムの検証コードは分野別READMEに記載する。
+- グラフ本体と内部配列へ直接アクセスするアルゴリズムのパッケージは`lib.graph`です。
+- 辺配列の容量はコンストラクタで固定され、自動拡張されません。
+- `Tree`と`RootedTree`は`lib.graph.tree`にあり、一般グラフとは独立した木専用の内部表現を持ちます。
+- 利用例は[UndirectedGraphExample.java](../../../test/example/graph/UndirectedGraphExample.java)、ローカル検証は[ConnectivityTest.java](../../../test/unit/graph/ConnectivityTest.java)、`GraphUtils`のオンラインジャッジ用コードは[Judge1.java](../../../test/judge/graph/graphutils/Judge1.java)・[Judge2.java](../../../test/judge/graph/graphutils/Judge2.java)・[Judge3.java](../../../test/judge/graph/graphutils/Judge3.java)を参照してください。各アルゴリズムの検証コードは分野別READMEに記載します。

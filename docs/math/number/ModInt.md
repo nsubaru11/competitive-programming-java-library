@@ -14,7 +14,7 @@
 | `add` / `sub` / `mul`             | 同じ法の値との加減乗算   |
 | `div`                             | Fermatの小定理による除算 |
 | `pow(int exp)`                    | 非負整数乗               |
-| `value()` / `mod()`               | 値と法を返す             |
+| `value()` / `mod()`               | 値と法を返します。       |
 | `intValue()` / `longValue()` ほか | `Number`として値を変換   |
 
 ## 注意事項

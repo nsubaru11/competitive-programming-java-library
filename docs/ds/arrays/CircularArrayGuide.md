@@ -1,6 +1,6 @@
 # IntCircularArray / LongCircularArray 利用ガイド
 
-> [`IntCircularArray`](../../../src/lib/ds/arrays/IntCircularArray.java) と [`LongCircularArray`](../../../src/lib/ds/arrays/LongCircularArray.java) は、固定長配列を物理移動せず $\mathcal{O}(1)$ で左右へ論理回転するプリミティブ配列である。
+> [`IntCircularArray`](../../../src/lib/ds/arrays/IntCircularArray.java) と [`LongCircularArray`](../../../src/lib/ds/arrays/LongCircularArray.java) は、固定長配列を物理移動せず $\mathcal{O}(1)$ で左右へ論理回転するプリミティブ配列です。
 
 [← README: Primitive Array Utilities](./README.md) · ソース: [IntCircularArray.java](../../../src/lib/ds/arrays/IntCircularArray.java) · [LongCircularArray.java](../../../src/lib/ds/arrays/LongCircularArray.java)
 
@@ -10,17 +10,17 @@
 
 ## 概要
 
-現在の論理順に対する要素アクセスと更新、一括初期化に対応する。
+現在の論理順に対する要素アクセスと更新、一括初期化に対応します。
 
 ## 特徴
 
-- `offset` の更新だけで左右の論理回転を実現
-- 現在の論理順に対する $\mathcal{O}(1)$ の `get` / `set`
-- 左回転を正、右回転を負とする総回転数を保持
-- `fill` と `setAll` による一括更新と回転状態の正規化
-- 長さ・初期値・配列・コピーによる構築に対応。添字関数による初期化は構築後に `setAll` を呼ぶ
-- `IntMutableArray` / `LongMutableArray` として汎用アルゴリズムへ渡せる
-- iterator、配列化、文字列化はいずれも現在の論理順を反映
+- `offset` の更新だけで左右の論理回転を実現します。
+- 現在の論理順に対する $\mathcal{O}(1)$ で `get` / `set` を実行できます。
+- 左回転を正、右回転を負とする総回転数を保持します。
+- `fill` と `setAll` で一括更新し、回転状態を正規化します。
+- 長さ・初期値・配列・コピーによる構築に対応。添字関数による初期化は構築後に `setAll` を呼びます。
+- `IntMutableArray` / `LongMutableArray` として汎用アルゴリズムへ渡せます。
+- iterator、配列化、文字列化はいずれも現在の論理順を反映します。
 
 ### 型別クラス
 
@@ -44,30 +44,30 @@
 
 ### `IntCircularArray`
 
-| 種別        | シグネチャ                                 | 戻り値                    | 説明                                                                                |
-|-------------|--------------------------------------------|---------------------------|-------------------------------------------------------------------------------------|
-| Constructor | `IntCircularArray(int n)`                  | —                         | 長さ n の0初期化配列を構築する。                                                    |
-| Constructor | `IntCircularArray(int n, int v)`           | —                         | 長さ n の全要素を v で初期化する。                                                  |
-| Constructor | `IntCircularArray(int[] a)`                | —                         | 指定された配列の要素を同じ順序で保持する循環配列を構築する。                        |
-| Constructor | `IntCircularArray(IntCollection a)`        | —                         | コレクションの iterator 順に全要素をコピーして構築する。                            |
-| Constructor | `IntCircularArray(IntCircularArray other)` | —                         | 全要素・回転状態・総回転数を保持する独立したコピーを構築する。                      |
-| Method      | `size()`                                   | `int`                     | 要素数を返す。                                                                      |
-| Method      | `rotation()`                               | `long`                    | 左回転を正、右回転を負とする総回転数を返す。                                        |
-| Method      | `get(int i)`                               | `int`                     | 指定した有効な論理添字の値を返す。                                                  |
-| Method      | `set(int i, int v)`                        | `int`                     | 指定した有効な論理添字を更新し、更新前の値を返す。                                  |
-| Method      | `fill(int v)`                              | `IntCircularArray`        | 全要素を指定値で更新し、回転状態と総回転数を0へ戻す。                               |
-| Method      | `setAll(IntUnaryOperator init)`            | `IntCircularArray`        | init(i) で全要素を再構築し、回転状態と総回転数を0へ戻す。 init は添字の昇順に呼ぶ。 |
-| Method      | `swap(int i, int j)`                       | `IntCircularArray`        | IntMutableArray の既定実装で2要素を交換し、自身を返す。                             |
-| Method      | `reverse()`                                | `IntCircularArray`        | 全要素の順序を反転し、自身を返す。                                                  |
-| Method      | `reverse(int l, int r)`                    | `IntCircularArray`        | IntMutableArray の既定実装で半開区間 [l, r) 内の順序を反転し、自身を返す。          |
-| Method      | `rotateLeft()`                             | `IntCircularArray`        | 論理配列を左へ1要素回転する。                                                       |
-| Method      | `rotateLeft(int distance)`                 | `IntCircularArray`        | 論理配列を左へ distance 要素回転する。                                              |
-| Method      | `rotateRight()`                            | `IntCircularArray`        | 論理配列を右へ1要素回転する。                                                       |
-| Method      | `rotateRight(int distance)`                | `IntCircularArray`        | 論理配列を右へ distance 要素回転する。                                              |
-| Method      | `resetRotation()`                          | `IntCircularArray`        | 回転状態を初期位置へ戻す。                                                          |
-| Method      | `toArray()`                                | `int[]`                   | 現在の論理順で独立した配列へコピーする。                                            |
-| Method      | `iterator()`                               | `PrimitiveIterator.OfInt` | 論理順に走査する iterator を返す。終端後の取得は NoSuchElementException を投げる。  |
-| Method      | `toString()`                               | `String`                  | 論理順の要素を半角スペースで区切った文字列として返す。                              |
+| 種別        | シグネチャ                                 | 戻り値                    | 説明                                                                                        |
+|-------------|--------------------------------------------|---------------------------|---------------------------------------------------------------------------------------------|
+| Constructor | `IntCircularArray(int n)`                  | —                         | 長さ n の0初期化配列を構築します。                                                          |
+| Constructor | `IntCircularArray(int n, int v)`           | —                         | 長さ n の全要素を v で初期化します。                                                        |
+| Constructor | `IntCircularArray(int[] a)`                | —                         | 指定された配列の要素を同じ順序で保持する循環配列を構築します。                              |
+| Constructor | `IntCircularArray(IntCollection a)`        | —                         | コレクションの iterator 順に全要素をコピーして構築します。                                  |
+| Constructor | `IntCircularArray(IntCircularArray other)` | —                         | 全要素・回転状態・総回転数を保持する独立したコピーを構築します。                            |
+| Method      | `size()`                                   | `int`                     | 要素数を返します。                                                                          |
+| Method      | `rotation()`                               | `long`                    | 左回転を正、右回転を負とする総回転数を返します。                                            |
+| Method      | `get(int i)`                               | `int`                     | 指定した有効な論理添字の値を返します。                                                      |
+| Method      | `set(int i, int v)`                        | `int`                     | 指定した有効な論理添字を更新し、更新前の値を返します。                                      |
+| Method      | `fill(int v)`                              | `IntCircularArray`        | 全要素を指定値で更新し、回転状態と総回転数を0へ戻します。                                   |
+| Method      | `setAll(IntUnaryOperator init)`            | `IntCircularArray`        | init(i) で全要素を再構築し、回転状態と総回転数を0へ戻します。 init は添字の昇順に呼びます。 |
+| Method      | `swap(int i, int j)`                       | `IntCircularArray`        | IntMutableArray の既定実装で2要素を交換し、自身を返します。                                 |
+| Method      | `reverse()`                                | `IntCircularArray`        | 全要素の順序を反転し、自身を返します。                                                      |
+| Method      | `reverse(int l, int r)`                    | `IntCircularArray`        | IntMutableArray の既定実装で半開区間 [l, r) 内の順序を反転し、自身を返します。              |
+| Method      | `rotateLeft()`                             | `IntCircularArray`        | 論理配列を左へ1要素回転します。                                                             |
+| Method      | `rotateLeft(int distance)`                 | `IntCircularArray`        | 論理配列を左へ distance 要素回転します。                                                    |
+| Method      | `rotateRight()`                            | `IntCircularArray`        | 論理配列を右へ1要素回転します。                                                             |
+| Method      | `rotateRight(int distance)`                | `IntCircularArray`        | 論理配列を右へ distance 要素回転します。                                                    |
+| Method      | `resetRotation()`                          | `IntCircularArray`        | 回転状態を初期位置へ戻します。                                                              |
+| Method      | `toArray()`                                | `int[]`                   | 現在の論理順で独立した配列へコピーします。                                                  |
+| Method      | `iterator()`                               | `PrimitiveIterator.OfInt` | 論理順に走査する iterator を返します。終端後の取得は NoSuchElementException を投げます。    |
+| Method      | `toString()`                               | `String`                  | 論理順の要素を半角スペースで区切った文字列として返します。                                  |
 
 継承するメソッド：
 
@@ -78,30 +78,30 @@
 
 ### `LongCircularArray`
 
-| 種別        | シグネチャ                                   | 戻り値                     | 説明                                                                                |
-|-------------|----------------------------------------------|----------------------------|-------------------------------------------------------------------------------------|
-| Constructor | `LongCircularArray(int n)`                   | —                          | 長さ n の0初期化配列を構築する。                                                    |
-| Constructor | `LongCircularArray(int n, long v)`           | —                          | 長さ n の全要素を v で初期化する。                                                  |
-| Constructor | `LongCircularArray(long[] a)`                | —                          | 指定された配列の要素を同じ順序で保持する循環配列を構築する。                        |
-| Constructor | `LongCircularArray(LongCollection a)`        | —                          | コレクションの iterator 順に全要素をコピーして構築する。                            |
-| Constructor | `LongCircularArray(LongCircularArray other)` | —                          | 全要素・回転状態・総回転数を保持する独立したコピーを構築する。                      |
-| Method      | `size()`                                     | `int`                      | 要素数を返す。                                                                      |
-| Method      | `rotation()`                                 | `long`                     | 左回転を正、右回転を負とする総回転数を返す。                                        |
-| Method      | `get(int i)`                                 | `long`                     | 指定した有効な論理添字の値を返す。                                                  |
-| Method      | `set(int i, long v)`                         | `long`                     | 指定した有効な論理添字を更新し、更新前の値を返す。                                  |
-| Method      | `fill(long v)`                               | `LongCircularArray`        | 全要素を指定値で更新し、回転状態と総回転数を0へ戻す。                               |
-| Method      | `setAll(IntToLongFunction init)`             | `LongCircularArray`        | init(i) で全要素を再構築し、回転状態と総回転数を0へ戻す。 init は添字の昇順に呼ぶ。 |
-| Method      | `swap(int i, int j)`                         | `LongCircularArray`        | LongMutableArray の既定実装で2要素を交換し、自身を返す。                            |
-| Method      | `reverse()`                                  | `LongCircularArray`        | 全要素の順序を反転し、自身を返す。                                                  |
-| Method      | `reverse(int l, int r)`                      | `LongCircularArray`        | LongMutableArray の既定実装で半開区間 [l, r) 内の順序を反転し、自身を返す。         |
-| Method      | `rotateLeft()`                               | `LongCircularArray`        | 論理配列を左へ1要素回転する。                                                       |
-| Method      | `rotateLeft(int distance)`                   | `LongCircularArray`        | 論理配列を左へ distance 要素回転する。                                              |
-| Method      | `rotateRight()`                              | `LongCircularArray`        | 論理配列を右へ1要素回転する。                                                       |
-| Method      | `rotateRight(int distance)`                  | `LongCircularArray`        | 論理配列を右へ distance 要素回転する。                                              |
-| Method      | `resetRotation()`                            | `LongCircularArray`        | 回転状態を初期位置へ戻す。                                                          |
-| Method      | `toArray()`                                  | `long[]`                   | 現在の論理順で独立した配列へコピーする。                                            |
-| Method      | `iterator()`                                 | `PrimitiveIterator.OfLong` | 論理順に走査する iterator を返す。終端後の取得は NoSuchElementException を投げる。  |
-| Method      | `toString()`                                 | `String`                   | 論理順の要素を半角スペースで区切った文字列として返す。                              |
+| 種別        | シグネチャ                                   | 戻り値                     | 説明                                                                                        |
+|-------------|----------------------------------------------|----------------------------|---------------------------------------------------------------------------------------------|
+| Constructor | `LongCircularArray(int n)`                   | —                          | 長さ n の0初期化配列を構築します。                                                          |
+| Constructor | `LongCircularArray(int n, long v)`           | —                          | 長さ n の全要素を v で初期化します。                                                        |
+| Constructor | `LongCircularArray(long[] a)`                | —                          | 指定された配列の要素を同じ順序で保持する循環配列を構築します。                              |
+| Constructor | `LongCircularArray(LongCollection a)`        | —                          | コレクションの iterator 順に全要素をコピーして構築します。                                  |
+| Constructor | `LongCircularArray(LongCircularArray other)` | —                          | 全要素・回転状態・総回転数を保持する独立したコピーを構築します。                            |
+| Method      | `size()`                                     | `int`                      | 要素数を返します。                                                                          |
+| Method      | `rotation()`                                 | `long`                     | 左回転を正、右回転を負とする総回転数を返します。                                            |
+| Method      | `get(int i)`                                 | `long`                     | 指定した有効な論理添字の値を返します。                                                      |
+| Method      | `set(int i, long v)`                         | `long`                     | 指定した有効な論理添字を更新し、更新前の値を返します。                                      |
+| Method      | `fill(long v)`                               | `LongCircularArray`        | 全要素を指定値で更新し、回転状態と総回転数を0へ戻します。                                   |
+| Method      | `setAll(IntToLongFunction init)`             | `LongCircularArray`        | init(i) で全要素を再構築し、回転状態と総回転数を0へ戻します。 init は添字の昇順に呼びます。 |
+| Method      | `swap(int i, int j)`                         | `LongCircularArray`        | LongMutableArray の既定実装で2要素を交換し、自身を返します。                                |
+| Method      | `reverse()`                                  | `LongCircularArray`        | 全要素の順序を反転し、自身を返します。                                                      |
+| Method      | `reverse(int l, int r)`                      | `LongCircularArray`        | LongMutableArray の既定実装で半開区間 [l, r) 内の順序を反転し、自身を返します。             |
+| Method      | `rotateLeft()`                               | `LongCircularArray`        | 論理配列を左へ1要素回転します。                                                             |
+| Method      | `rotateLeft(int distance)`                   | `LongCircularArray`        | 論理配列を左へ distance 要素回転します。                                                    |
+| Method      | `rotateRight()`                              | `LongCircularArray`        | 論理配列を右へ1要素回転します。                                                             |
+| Method      | `rotateRight(int distance)`                  | `LongCircularArray`        | 論理配列を右へ distance 要素回転します。                                                    |
+| Method      | `resetRotation()`                            | `LongCircularArray`        | 回転状態を初期位置へ戻します。                                                              |
+| Method      | `toArray()`                                  | `long[]`                   | 現在の論理順で独立した配列へコピーします。                                                  |
+| Method      | `iterator()`                                 | `PrimitiveIterator.OfLong` | 論理順に走査する iterator を返します。終端後の取得は NoSuchElementException を投げます。    |
+| Method      | `toString()`                                 | `String`                   | 論理順の要素を半角スペースで区切った文字列として返します。                                  |
 
 継承するメソッド：
 
@@ -110,7 +110,7 @@
 - [`LongCollection`](./ArrayGuide.md#longcollection)：`contains`、`forEachLong`、`isEmpty`、`longStream`、`toList`
 - `Iterable`：`forEach`
 
-両クラスの `public final int size` は固定の要素数を表す。
+両クラスの `public final int size` は固定の要素数を表します。
 
 ## 利用例
 
@@ -118,34 +118,34 @@
 
 ## 制約・注意事項
 
-- 更新関数の共通条件は [MutableArrayGuide](./MutableArrayGuide.md#制約注意事項) を参照する。
-- iterator / spliterator / Stream と、それらを使う一括処理の実行中は、`rotateLeft` / `rotateRight` / `resetRotation` / `fill` / `setAll` を呼び出さない。各要素の取得時に現在の `offset` を参照するため、途中で回転状態が変わると走査位置がずれる。変更検出は保証しない。
-- getOrDefault(int i, int defaultValue) / getOrDefault(int i, long defaultValue) は配列インターフェースの既定実装を使う。範囲外では指定値を返す。
-- contains はコレクションの既定実装を使い、論理順に線形探索する。
-- 同型のコピーコンストラクタは内部配列を複製し、offset と rotation も保持する。IntCollection / LongCollection 型の引数からの構築では iterator 順をコピーし、回転状態は0から開始する。
-- 現在の実装は `n >= 1` の問題制約を前提とする。
-- `get` / `set` は `0 <= i < size` の論理添字を受け付け、範囲外では `IndexOutOfBoundsException` を投げる。負の添字は使用できない。末尾の取得には `getLast()` を使う。
-- `fill` と `setAll` は物理配列を先頭から再構築し、`offset` と総回転数を0へ戻す。
-- `setAll(init)` の `init` には正規化後の論理添字が渡される。
-- `rotation()` は配列長で剰余を取らず、左回転を正、右回転を負として累積する。
-- `rotateLeft(distance)` / `rotateRight(distance)` の負の回転数は逆方向の回転を表す。
-- 回転・`resetRotation()` は自身を返し、連続呼び出しができる。
-- `resetRotation()` は要素を並べ替えず、`offset` と総回転数を0へ戻す。
-- 合計は保持しない。必要な場合は [ArrayUtils.sum](./ArrayUtilsGuide.md) で集計する。
+- 更新関数の共通条件は [MutableArrayGuide](./MutableArrayGuide.md#制約注意事項) を参照してください。
+- iterator / spliterator / Stream と、それらを使う一括処理の実行中は、`rotateLeft` / `rotateRight` / `resetRotation` / `fill` / `setAll` を呼び出しません。各要素の取得時に現在の `offset` を参照するため、途中で回転状態が変わると走査位置がずれます。変更検出は保証しません。
+- getOrDefault(int i, int defaultValue) / getOrDefault(int i, long defaultValue) は配列インターフェースの既定実装を使います。範囲外では指定値を返します。
+- contains はコレクションの既定実装を使い、論理順に線形探索します。
+- 同型のコピーコンストラクタは内部配列を複製し、offset と rotation も保持します。IntCollection / LongCollection 型の引数からの構築では iterator 順をコピーし、回転状態は0から開始します。
+- 現在の実装は `n >= 1` の問題制約を前提とします。
+- `get` / `set` は `0 <= i < size` の論理添字を受け付け、範囲外では `IndexOutOfBoundsException` を投げます。負の添字は使用できません。末尾の取得には `getLast()` を使います。
+- `fill` と `setAll` は物理配列を先頭から再構築し、`offset` と総回転数を0へ戻します。
+- `setAll(init)` の `init` には正規化後の論理添字が渡されます。
+- `rotation()` は配列長で剰余を取らず、左回転を正、右回転を負として累積します。
+- `rotateLeft(distance)` / `rotateRight(distance)` の負の回転数は逆方向の回転を表します。
+- 回転・`resetRotation()` は自身を返し、連続呼び出しができます。
+- `resetRotation()` は要素を並べ替えず、`offset` と総回転数を0へ戻します。
+- 合計は保持しません。必要な場合は [ArrayUtils.sum](./ArrayUtilsGuide.md) で集計します。
 
 ## 性能特性
 
-`n` は要素数とする。関数の評価時間は別途加算する。
+`n` は要素数とします。関数の評価時間は別途加算します。
 
-| 操作                                                                                        | 時間計算量 | 補足                                                                        |
-|---------------------------------------------------------------------------------------------|------------|-----------------------------------------------------------------------------|
-| `get`, `getOrDefault`, `getLast`, `getLastOrDefault`, `set`, `size`, `rotation`, 各回転操作 | `O(1)`     | 回転は `offset` の更新だけで行う                                            |
-| 各コンストラクタ                                                                            | `O(n)`     | `IntCollection` / `LongCollection` からの構築はコピー元の `toArray` を使う  |
-| `fill`, `setAll`, `contains`, 全要素の走査                                                  | `O(n)`     | —                                                                           |
-| `toArray`, `toString`                                                                       | `O(n)`     | `toArray` は回転の折り返し位置で分け、2回の `System.arraycopy` でコピーする |
-| iterator の生成・1要素取得                                                                  | `O(1)`     | —                                                                           |
+| 操作                                                                                        | 時間計算量 | 補足                                                                             |
+|---------------------------------------------------------------------------------------------|------------|----------------------------------------------------------------------------------|
+| `get`, `getOrDefault`, `getLast`, `getLastOrDefault`, `set`, `size`, `rotation`, 各回転操作 | `O(1)`     | 回転は `offset` の更新だけで行います。                                           |
+| 各コンストラクタ                                                                            | `O(n)`     | `IntCollection` / `LongCollection` からの構築はコピー元の `toArray` を使います。 |
+| `fill`, `setAll`, `contains`, 全要素の走査                                                  | `O(n)`     | —                                                                                |
+| `toArray`, `toString`                                                                       | `O(n)`     | `toArray` は回転の折り返し位置で分け、2回の `System.arraycopy` でコピーします。  |
+| iterator の生成・1要素取得                                                                  | `O(1)`     | —                                                                                |
 
-- **空間計算量**: 本体は `O(n)`。`toArray` と `toString` は結果用に `O(n)` を使う
+- **空間計算量**: 本体は `O(n)`。`toArray` と `toString` は結果用に `O(n)` を使います。
 
 ## 実装履歴
 

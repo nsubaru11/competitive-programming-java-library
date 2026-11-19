@@ -1,9 +1,9 @@
 # PrimeUtils
 
-[`PrimeUtils`](../../../src/lib/math/PrimeUtils.java) は、一回限りの素数判定、素数個数、範囲内の素数列挙を提供する。
+[`PrimeUtils`](../../../src/lib/math/PrimeUtils.java) は、一回限りの素数判定、素数個数、範囲内の素数列挙を提供します。
 
 ## クラス一覧
 
 | クラス       | 用途                                                                                                   | Guide                                   | ソース                                              | 利用例                                                       | テスト                                              |
 |--------------|--------------------------------------------------------------------------------------------------------|-----------------------------------------|-----------------------------------------------------|--------------------------------------------------------------|-----------------------------------------------------|
-| `PrimeUtils` | `PrimeUtils`は、テーブルを保持せず、一回限りの素数判定・個数計算・列挙を行う静的ユーティリティである。 | [PrimeUtilsGuide](./PrimeUtilsGuide.md) | [PrimeUtils](../../../src/lib/math/PrimeUtils.java) | [Example](../../../test/example/math/PrimeUtilsExample.java) | [Unit](../../../test/unit/math/PrimeUtilsTest.java) |
+| `PrimeUtils` | `PrimeUtils`は、テーブルを保持せず、一回限りの素数判定・個数計算・列挙を行う静的ユーティリティです。   | [PrimeUtilsGuide](./PrimeUtilsGuide.md) | [PrimeUtils](../../../src/lib/math/PrimeUtils.java) | [Example](../../../test/example/math/PrimeUtilsExample.java) | [Unit](../../../test/unit/math/PrimeUtilsTest.java) |

@@ -1,6 +1,6 @@
 # Connectivity 利用ガイド
 
-> [`Connectivity`](../../../src/lib/graph/Connectivity.java)は、無向グラフのlow-link値を計算し、橋と関節点を検出するユーティリティクラスである。
+> [`Connectivity`](../../../src/lib/graph/Connectivity.java)は、無向グラフのlow-link値を計算し、橋と関節点を検出するユーティリティクラスです。
 
 [← README: Connectivity（🚧 一部実装）](./README.md) · ソース: [Connectivity.java](../../../src/lib/graph/Connectivity.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-DFSを明示的なスタックで実行するため、深いグラフでもJavaの再帰スタックを消費しない。
+DFSを明示的なスタックで実行するため、深いグラフでもJavaの再帰スタックを消費しません。
 
 ## 特徴
 
@@ -50,11 +50,11 @@ DFSを明示的なスタックで実行するため、深いグラフでもJava�
 
 ## 制約・注意事項
 
-- 入力は自己ループを含まない`UndirectedGraph`を想定する。
-- 頂点番号と辺IDは0-indexedである。`bridge.length`は論理辺数、`articulation.length`は頂点数である。
-- `ord`は各連結成分の探索開始時点からではなく、グラフ全体で増加する1始まりの訪問順である。
-- `Result`の配列はコピーされずに公開される。呼び出し側で書き換えると結果も変化する。
-- 橋・関節点の判定結果は、`Result`を生成した時点のグラフに対するものである。
+- 入力は自己ループを含まない`UndirectedGraph`を想定します。
+- 頂点番号と辺IDは0-indexedです。`bridge.length`は論理辺数、`articulation.length`は頂点数です。
+- `ord`は各連結成分の探索開始時点からではなく、グラフ全体で増加する1始まりの訪問順です。
+- `Result`の配列はコピーされずに公開されます。呼び出し側で書き換えると結果も変化します。
+- 橋・関節点の判定結果は、`Result`を生成した時点のグラフに対するものです。
 
 ## 性能特性
 

@@ -1,6 +1,6 @@
 # Dijkstra 利用ガイド
 
-> `Dijkstra`は、非負重み付き`Graph`に対して単一始点または複数始点の最短経路を計算する静的ユーティリティクラスである。
+> `Dijkstra`は、非負重み付き`Graph`に対して単一始点または複数始点の最短経路を計算する静的ユーティリティクラスです。
 
 [← README: Shortest Path](./README.md) · ソース: [Dijkstra.java](../../../src/lib/graph/Dijkstra.java)
 
@@ -10,7 +10,7 @@
 
 ## 概要
 
-`Dijkstra`は、非負重み付き`Graph`に対して単一始点または複数始点の最短経路を計算する静的ユーティリティクラスである。
+`Dijkstra`は、非負重み付き`Graph`に対して単一始点または複数始点の最短経路を計算する静的ユーティリティクラスです。
 
 ## 特徴
 
@@ -30,14 +30,14 @@
 
 ### 1. 計算
 
-| メソッド                          | 戻り値の型   | 説明                                           |
-|-----------------------------------|--------------|------------------------------------------------|
-| `solve(Graph graph, int s)`       | `PathResult` | 始点`s`から全頂点への距離と親を計算            |
-| `solve(Graph graph, int... s)`    | `PathResult` | 複数始点のいずれかから全頂点への距離と親を計算 |
-| `dist(Graph graph, int s)`        | `long[]`     | 始点`s`から全頂点への距離を返す                |
-| `dist(Graph graph, int... s)`     | `long[]`     | 複数始点のいずれかから全頂点への距離を返す     |
-| `dist(Graph graph, int s, int g)` | `long`       | 始点`s`から終点`g`への距離を返す               |
-| `path(Graph graph, int s, int g)` | `int[]`      | 始点`s`から終点`g`への経路を返す               |
+| メソッド                          | 戻り値の型   | 説明                                             |
+|-----------------------------------|--------------|--------------------------------------------------|
+| `solve(Graph graph, int s)`       | `PathResult` | 始点`s`から全頂点への距離と親を計算              |
+| `solve(Graph graph, int... s)`    | `PathResult` | 複数始点のいずれかから全頂点への距離と親を計算   |
+| `dist(Graph graph, int s)`        | `long[]`     | 始点`s`から全頂点への距離を返します。            |
+| `dist(Graph graph, int... s)`     | `long[]`     | 複数始点のいずれかから全頂点への距離を返します。 |
+| `dist(Graph graph, int s, int g)` | `long`       | 始点`s`から終点`g`への距離を返します。           |
+| `path(Graph graph, int s, int g)` | `int[]`      | 始点`s`から終点`g`への経路を返します。           |
 
 ### 2. `PathResult`
 
@@ -48,7 +48,7 @@
 | `parent(int v)`    | `int`      | 最短経路木上の親。始点は自身、到達不能は`-1` |
 | `pathTo(int v)`    | `int[]`    | 始点から`v`までの頂点列。到達不能は`null`    |
 
-`PathResult`からは始点配列`s`、`hasNegCycle`、距離配列`dist`、親配列`parent`も直接参照できる。詳細は[PathResultGuide.md](PathResultGuide.md)を参照すること。
+`PathResult`からは始点配列`s`、`hasNegCycle`、距離配列`dist`、親配列`parent`も直接参照できます。詳細は[PathResultGuide.md](PathResultGuide.md)を参照してください。
 
 ## 利用例
 
@@ -56,11 +56,11 @@
 
 ## 制約・注意事項
 
-- すべての辺の重みが非負であることを前提とする。
-- 到達不能な距離は`Long.MAX_VALUE`である。
-- `path`と`pathTo`は始点と終点を含む頂点列を返す。
-- 複数始点版では、各始点の距離を0として同時に探索する。
-- 計算結果は呼び出しごとに生成され、グラフ内にはキャッシュされない。
+- すべての辺の重みが非負であることを前提とします。
+- 到達不能な距離は`Long.MAX_VALUE`です。
+- `path`と`pathTo`は始点と終点を含む頂点列を返します。
+- 複数始点版では、各始点の距離を0として同時に探索します。
+- 計算結果は呼び出しごとに生成され、グラフ内にはキャッシュされません。
 
 ## 性能特性
 
