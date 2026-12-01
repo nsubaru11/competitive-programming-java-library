@@ -7,6 +7,14 @@ repositories {
 	mavenCentral()
 }
 
+// Gradle を動かす JDK（JAVA_HOME）に関わらず、コンパイルとテストは JDK 24 で行う。
+// JDK 24 が見つからなければ、ビルドは失敗する（自動のダウンロードはしない）。
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(24)
+	}
+}
+
 sourceSets {
 	main {
 		java.setSrcDirs(listOf("src"))
