@@ -24,10 +24,10 @@ public class Fibonacci {
 		return memo[n];
 	}
 
-//	private static double fibonacci(int n) {
-//		double rt5 = sqrt(5);
-//		return (pow((1 + rt5) / 2, n) - pow((1 - rt5) / 2, n)) / rt5;
-//	}
+	//	private static double fibonacci(int n) {
+	//		double rt5 = sqrt(5);
+	//		return (pow((1 + rt5) / 2, n) - pow((1 - rt5) / 2, n)) / rt5;
+	//	}
 
 	private static double fibonacci(int n) {
 		if (n == 0 || n == 1)

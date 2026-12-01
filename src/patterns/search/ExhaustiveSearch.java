@@ -6,7 +6,7 @@ public class ExhaustiveSearch {
 
 	public static void main(String[] args) {
 		double t0 = System.nanoTime();
-//		test();
+		// test();
 		time();
 		System.out.printf("総時間: %.1fms\n", (System.nanoTime() - t0) / 1_000_000);
 	}
@@ -86,7 +86,7 @@ public class ExhaustiveSearch {
 				dp[j] |= dp[j - arr[i]];
 			}
 		}
-//		System.out.println(Arrays.toString(dp));
+		// System.out.println(Arrays.toString(dp));
 		return dp[k];
 	}
 
@@ -99,8 +99,8 @@ public class ExhaustiveSearch {
 				}
 			}
 			if (sum == k) {
-//				String s = Integer.toBinaryString(i);
-//				System.out.println(new StringBuilder(s).reverse());
+				// String s = Integer.toBinaryString(i);
+				// System.out.println(new StringBuilder(s).reverse());
 			}
 		}
 	}
@@ -108,8 +108,8 @@ public class ExhaustiveSearch {
 	private static final boolean reclusiveSearch(int[] arr, int n, int k, int sum, int flag) {
 		if (n == 0) {
 			if (sum == k) {
-//				String s = Integer.toBinaryString(flag);
-//				System.out.println(new StringBuilder(s).reverse());
+				// String s = Integer.toBinaryString(flag);
+				// System.out.println(new StringBuilder(s).reverse());
 			}
 			return sum == k;
 		}
@@ -128,8 +128,8 @@ public class ExhaustiveSearch {
 			int flag = current[1];
 			int sum = current[2];
 			if (sum == k) {
-//				String s = Integer.toBinaryString(flag);
-//				System.out.println(new StringBuilder(s).reverse());
+				// String s = Integer.toBinaryString(flag);
+				// System.out.println(new StringBuilder(s).reverse());
 			}
 			if (index == n - 1)
 				continue;
