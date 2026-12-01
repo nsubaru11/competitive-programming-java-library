@@ -11,8 +11,12 @@
 .idea/
 *.iml
 
-# ローカルAIアシスタント設定
-.claude/
+# ローカルAIアシスタントの個人設定（共有する設定は .claude/ に置く）
+.claude/local/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.claude/worktrees/
+CLAUDE.local.md
 
 # ビルド成果物
 out/
