@@ -41,7 +41,7 @@ setlib competitive-programming-java-library/src/lib
 ```
 
 - `src/patterns`は読んで写すための雛形です。importして使う対象ではないので、`setlib`には`src/lib`を指定します。
-- 展開の規則と、展開できない書き方（`import static`、完全修飾の参照）は、[Javaのライブラリを使う](https://github.com/nsubaru11/competitive-programming-tools/blob/main/local-runner/README.md#ライブラリを使う)を参照してください。
+- 展開の規則と、展開できない書き方（`import static`、完全修飾の参照）は、[Javaのライブラリを使う](https://github.com/nsubaru11/competitive-programming-tools/blob/main/local-runner/README.md#java-のライブラリを使う)を参照してください。
 - IDEで補完を使うには、`src`をソースルートに追加します。
 
 ## 実装環境
