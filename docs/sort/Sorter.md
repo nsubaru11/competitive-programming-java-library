@@ -1,0 +1,75 @@
+# Sorter 利用ガイド
+
+> [`Sorter`](../../src/lib/sort/Sorter.java) は、整列と、整列に関する操作をまとめる static utility クラスです。現在実装しているのは、降順ソートと整列済みの判定です。
+
+[← README: Sort](./README.md) · ソース: [Sorter.java](../../src/lib/sort/Sorter.java)
+
+**目次**　[概要](#概要) · [特徴](#特徴) · [依存関係](#依存関係) · [API](#api) · [利用例](#利用例) · [制約・注意事項](#制約注意事項) · [性能特性](#性能特性) · [実装履歴](#実装履歴)
+
+---
+
+## 概要
+
+単一配列の整列、複数の配列を連動させる整列、添字順、重複の除去、転倒数などを扱います。一部のメソッドは未実装です。
+
+## 特徴
+
+- 降順ソートは `char[]` / `int[]` / `long[]` に対応
+- 整列済みの判定は `char[]` / `int[]` / `long[]` / `IntArray` / `LongArray` に対応
+
+## 依存関係
+
+- `java.util.Arrays`
+- [`lib.util.ArrayUtils`](../ds/arrays/ArrayUtilsGuide.md)
+- [`lib.ds.arrays.IntArray`](../../src/lib/ds/arrays/IntArray.java)
+- [`lib.ds.arrays.LongArray`](../../src/lib/ds/arrays/LongArray.java)
+
+## API
+
+### 実装済み
+
+| 種別   | シグネチャ                                                                          | 戻り値    | 説明                   |
+|--------|-------------------------------------------------------------------------------------|-----------|------------------------|
+| Method | `descendingSort(char[] a)` / `descendingSort(int[] a)` / `descendingSort(long[] a)` | `void`    | 配列を降順に並べ替える |
+| Method | `isSorted(char[] a)` / `isSorted(int[] a)` / `isSorted(long[] a)`                   | `boolean` | 広義昇順かを判定する   |
+| Method | `isSorted(IntArray a)` / `isSorted(LongArray a)`                                    | `boolean` | 配列インターフェース版 |
+
+### 未実装
+
+呼び出すと `UnsupportedOperationException` を投げます。
+
+| 種別   | シグネチャ                                                         | 戻り値             | 説明                         |
+|--------|--------------------------------------------------------------------|--------------------|------------------------------|
+| Method | `sort(int[] a)` / `sort(int[] a, int fromIndex, int toIndex)`      | `void`             | 全体・半開区間を昇順にする   |
+| Method | `sort(long[] a)` / `sort(long[] a, int fromIndex, int toIndex)`    | `void`             | long 配列版                  |
+| Method | `sort(int[] x, int[] y)` / `sort(long[] x, long[] y)`              | `void`             | 2配列の列を辞書順にする      |
+| Method | `sort(int[][] a)` / `sort(long[][] a)`                             | `void`             | 全行の列を辞書順にする       |
+| Method | `argsort(int[] a)` / `argsort(long[] a)`                           | `int[]`            | 値が昇順になる安定な添字順   |
+| Method | `permute(int[] a, int[] order)` / `permute(long[] a, int[] order)` | `int[]` / `long[]` | 添字順に並べ替えた新しい配列 |
+| Method | `sortedDistinct(int[] a)` / `sortedDistinct(long[] a)`             | `int[]` / `long[]` | 昇順で重複のない新しい配列   |
+| Method | `inversionCount(int[] a)` / `inversionCount(long[] a)`             | `long`             | 転倒数                       |
+| Method | `minSwapCount(int[] a)` / `minSwapCount(long[] a)`                 | `int`              | 任意の2要素の交換の最小回数  |
+
+## 利用例
+
+[SorterExample.java](../../test/example/sort/SorterExample.java)
+
+## 制約・注意事項
+
+- `descendingSort` は入力配列を直接変更します。昇順ソート後に反転します。
+- `isSorted` は入力配列を変更しません。
+
+## 性能特性
+
+`n` は配列の長さです。
+
+| 操作             | 時間計算量              | 補足                          |
+|------------------|-------------------------|-------------------------------|
+| `descendingSort` | $\mathcal{O}(n \log n)$ | `Arrays.sort` と反転          |
+| `isSorted`       | $\mathcal{O}(n)$        | 追加メモリは $\mathcal{O}(1)$ |
+
+## 実装履歴
+
+| バージョン         | 日付       | 対象クラス・変更内容                                                       |
+|--------------------|------------|----------------------------------------------------------------------------|
+| **バージョン 1.0** | 2026-12-06 | `ArrayUtils` から `descendingSort`・`isSorted` を移し、`Sorter` を新規追加 |

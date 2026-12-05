@@ -64,11 +64,6 @@ final class ArrayUtilsTest {
 		return -1;
 	}
 
-	private static boolean isSorted(final long[] a) {
-		for (int i = 1; i < a.length; i++) if (a[i - 1] > a[i]) return false;
-		return true;
-	}
-
 	private static int maxRun(final long[] a) {
 		int best = 0;
 		for (int i = 0; i < a.length; ) {
@@ -121,7 +116,6 @@ final class ArrayUtilsTest {
 			expect(at, 0L, call(Long.class, "count", arr, w));
 			expect(at, (long) indexOf(a, v), call(Long.class, "indexOf", arr, v));
 			expect(at, (long) lastIndexOf(a, v), call(Long.class, "lastIndexOf", arr, v));
-			expect(at, isSorted(a), call(Boolean.class, "isSorted", arr));
 			expect(at, Arrays.stream(a).distinct().count() == 1, call(Boolean.class, "allEqual", arr));
 			final long threshold = kind.offset + 2;
 			final boolean all = Arrays.stream(a).allMatch(x -> x >= threshold), any = Arrays.stream(a).anyMatch(x -> x >= threshold);
@@ -201,9 +195,6 @@ final class ArrayUtilsTest {
 			swapped[i] = a[j];
 			swapped[j] = a[i];
 			assertArrayEquals(swapped, back(s), at);
-			final Object d = kind.array.apply(a);
-			Adapter.callStatic(Void.class, ArrayUtils.class, "descendingSort", d);
-			assertArrayEquals(Arrays.stream(a).boxed().sorted(Comparator.reverseOrder()).mapToLong(Long::longValue).toArray(), back(d), at);
 			// 2次元配列は行単位で反転・交換する
 			final long[][] grid = new long[a.length][];
 			for (int k = 0; k < a.length; k++) grid[k] = new long[]{a[k], k + kind.offset};

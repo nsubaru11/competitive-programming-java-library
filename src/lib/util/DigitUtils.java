@@ -2,6 +2,8 @@ package lib.util;
 
 import java.util.*;
 
+import lib.sort.*;
+
 /**
  * 十進表現を対象とする桁操作を提供するユーティリティです。
  *
@@ -134,7 +136,7 @@ public final class DigitUtils {
 	 */
 	public static String descendingSort(final String s) {
 		final char[] chars = s.toCharArray();
-		ArrayUtils.descendingSort(chars);
+		Sorter.descendingSort(chars);
 		return new String(chars);
 	}
 

@@ -23,7 +23,7 @@
 - monotonic deque による窓最大・最小担当位置の $\mathcal{O}(n)$ 解析
 - 二分探索による LIS 系4種類を $\mathcal{O}(n \log n)$ で計算
 - 半分全列挙、HashMap DP、個数指定再帰の3種類の部分集合数え上げを提供
-- `reverse` / `swap` / `swapRow` / `descendingSort` は入力配列を直接変更
+- `reverse` / `swap` / `swapRow` は入力配列を直接変更
 
 ## 依存関係
 
@@ -64,7 +64,6 @@
 | Method | `reverse(char[][] a)` / `reverse(char[][] a, int fromIdx, int toIdx)`                                                             | `void`         | char配列版                                  |
 | Method | `swap(char[] a, int i, int j)` / `swap(int[] a, int i, int j)` / `swap(long[] a, int i, int j)`                                   | `void`         | `i`, `j` の要素を交換                       |
 | Method | `swapRow(char[][] a, int i, int j)` / `swapRow(int[][] a, int i, int j)` / `swapRow(long[][] a, int i, int j)`                    | `void`         | `i`, `j` の行を交換                         |
-| Method | `descendingSort(char[] arr)` / `descendingSort(int[] arr)` / `descendingSort(long[] arr)`                                         | `void`         | 配列を降順にソート                          |
 | Method | `uniqueSize(char[] a)` / `uniqueSize(int[] a)` / `uniqueSize(long[] a)`                                                           | `int`          | 異なる値の個数                              |
 | Method | `uniqueSize(IntArray a)` / `uniqueSize(LongArray a)`                                                                              | `int`          | 配列インターフェース版                      |
 | Method | `freq(int[] a, int size)` / `freq(long[] a, int size)`                                                                            | `int[]`        | `[0, size)` の各値の出現回数                |
@@ -73,8 +72,6 @@
 | Method | `mexLower(char[] a)` / `mexUpper(char[] a)`                                                                                       | `char`         | 含まれない最小の英小文字／英大文字          |
 | Method | `mex(int[] a)` / `mex(long[] a)`                                                                                                  | `int`          | 含まれない最小の非負整数                    |
 | Method | `mex(IntArray a)` / `mex(LongArray a)`                                                                                            | `int`          | 配列インターフェース版                      |
-| Method | `isSorted(char[] a)` / `isSorted(int[] a)` / `isSorted(long[] a)`                                                                 | `boolean`      | 広義昇順かを判定                            |
-| Method | `isSorted(IntArray a)` / `isSorted(LongArray a)`                                                                                  | `boolean`      | 配列インターフェース版                      |
 | Method | `allEqual(char[] a)` / `allEqual(int[] a)` / `allEqual(long[] a)`                                                                 | `boolean`      | 全要素が等しいかを判定                      |
 | Method | `allEqual(IntArray a)` / `allEqual(LongArray a)`                                                                                  | `boolean`      | 配列インターフェース版                      |
 | Method | `allMatch(char[] a, IntPredicate tester)` / `allMatch(int[] a, IntPredicate tester)` / `allMatch(long[] a, LongPredicate tester)` | `boolean`      | 全要素が条件を満たすかを判定                |
@@ -172,7 +169,8 @@
 - `min` / `max` / `argMin` / `argMax` は空でない配列を前提とします。
 - 数値版の `freq` は全要素が `[0, size)` に含まれることを前提とします。`freqLower` / `mexLower`は英小文字、`freqUpper` / `mexUpper`は英大文字だけを受け取ります。
 - `mexLower` / `mexUpper`は26文字を全て含む場合にNUL文字を返します。
-- `reverse` / `swap` / `swapRow` / `descendingSort` は入力配列を直接変更します。`descendingSort` は昇順ソート後に反転します。
+- `reverse` / `swap` / `swapRow` は入力配列を直接変更します。
+- 整列の判定と降順ソートは [`Sorter`](../../sort/Sorter.md) にあります。
 - 範囲指定 `reverse` は `[fromIdx, toIdx)` を対象とします。2次元版は各行の内容ではなく、行の並びを反転します。
 - 固定幅窓は問題の定義に合う `k` で使用します。
 - `winMaxLen` / `winMinLen` の戻り値は値ではなく、元配列の添字と継続窓数です。
@@ -185,7 +183,7 @@
 
 `n` は処理対象の要素数とします。`len` 指定時は `n = len`、2次元配列の行操作では対象の行数です。
 
-- `sum`, `min`, `max`, `argMin`, `argMax`, `count`, `indexOf`, `lastIndexOf`, `reverse`, `isSorted`, `allEqual`, `allMatch`, `anyMatch`: 時間 $\mathcal{O}(n)$、追加メモリ $\mathcal{O}(1)$
+- `sum`, `min`, `max`, `argMin`, `argMax`, `count`, `indexOf`, `lastIndexOf`, `reverse`, `allEqual`, `allMatch`, `anyMatch`: 時間 $\mathcal{O}(n)$、追加メモリ $\mathcal{O}(1)$
 - `swap`: 時間 $\mathcal{O}(1)$、追加メモリ $\mathcal{O}(1)$
 - `uniqueSize`: 時間 $\mathcal{O}(n \log n)$、追加メモリ $\mathcal{O}(n)$
 - `freq`: 時間 $\mathcal{O}(n + size)$、追加メモリ $\mathcal{O}(size)$
@@ -206,3 +204,4 @@
 | **バージョン 3.0** | 2026-07-31 | 最長連長とLIS系を追加し、内部二分探索を標準APIおよび `ArrayBinarySearch` へ委譲                                       |
 | **バージョン 4.0** | 2026-08-01 | 基本処理・局所値・連長・LIS系へ`char[]`版を追加し、英字頻度・MEXと降順ソートを追加                                    |
 | **バージョン 4.1** | 2026-10-27 | `IntMutableArray` / `LongMutableArray` 向けの `reverse`・`swap` を削除し、各インターフェースの既定メソッドへ移行      |
+| **バージョン 4.2** | 2026-12-06 | `isSorted`・`descendingSort` を `lib.sort.Sorter` へ移動                                                              |

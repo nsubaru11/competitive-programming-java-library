@@ -19,7 +19,6 @@ public final class ArrayUtilsExample {
 		System.out.println();
 
 		// 判定
-		System.out.println(ArrayUtils.isSorted(a));
 		System.out.println(ArrayUtils.allEqual(a));
 		System.out.println(ArrayUtils.anyMatch(a, x -> x > 8));
 		System.out.println();

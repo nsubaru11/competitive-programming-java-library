@@ -575,30 +575,6 @@ public final class ArrayUtils {
 		a[i] = a[j];
 		a[j] = row;
 	}
-
-	/**
-	 * char[] 降順でソート
-	 */
-	public static void descendingSort(final char[] arr) {
-		sort(arr);
-		reverse(arr);
-	}
-
-	/**
-	 * int[] 降順ソート
-	 */
-	public static void descendingSort(final int[] arr) {
-		sort(arr);
-		reverse(arr);
-	}
-
-	/**
-	 * long[] 降順ソート
-	 */
-	public static void descendingSort(final long[] arr) {
-		sort(arr);
-		reverse(arr);
-	}
 	// endregion
 
 	// region < distribution >
@@ -789,46 +765,6 @@ public final class ArrayUtils {
 	// endregion
 
 	// region < predicates >
-
-	/**
-	 * 配列が広義昇順ならtrueを返します。
-	 */
-	public static boolean isSorted(final char[] a) {
-		for (int i = 1; i < a.length; i++) if (a[i - 1] > a[i]) return false;
-		return true;
-	}
-
-	/**
-	 * 配列が広義昇順ならtrueを返します。
-	 */
-	public static boolean isSorted(final int[] a) {
-		for (int i = 1; i < a.length; i++) if (a[i - 1] > a[i]) return false;
-		return true;
-	}
-
-	/**
-	 * 配列が広義昇順ならtrueを返します。
-	 */
-	public static boolean isSorted(final long[] a) {
-		for (int i = 1; i < a.length; i++) if (a[i - 1] > a[i]) return false;
-		return true;
-	}
-
-	/**
-	 * 配列が広義昇順ならtrueを返します。
-	 */
-	public static boolean isSorted(final IntArray a) {
-		for (int i = 1; i < a.size(); i++) if (a.get(i - 1) > a.get(i)) return false;
-		return true;
-	}
-
-	/**
-	 * 配列が広義昇順ならtrueを返します。
-	 */
-	public static boolean isSorted(final LongArray a) {
-		for (int i = 1; i < a.size(); i++) if (a.get(i - 1) > a.get(i)) return false;
-		return true;
-	}
 
 	/**
 	 * 全要素が等しければtrueを返します。
