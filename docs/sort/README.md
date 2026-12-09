@@ -47,6 +47,7 @@
     - 小さな配列や、ほぼソート済みの配列に効率的
     - オンラインアルゴリズム（データが逐次的に到着する場合に適している）
     - 安定ソート
+    - 並べ替えながら転倒数を数える`inversionCount`がある
 - **時間計算量**: $\mathcal{O}(n^2)$（最悪）、$\mathcal{O}(n)$（ほぼソート済みの場合）
 - **空間計算量**: $\mathcal{O}(1)$
 - **利用例**: [InsertionSortExample.java](../../test/example/sort/InsertionSortExample.java)

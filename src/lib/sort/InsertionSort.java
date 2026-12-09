@@ -1,21 +1,81 @@
 package lib.sort;
 
+import java.util.*;
+
 @SuppressWarnings("unused")
 public class InsertionSort {
 
-	public static void insertionSort(int[] arr) {
-		for (int i = 1; i < arr.length; i++) {
+	public static void sort(final int[] a) {
+		sort(a, 0, a.length);
+	}
+
+	public static void sort(final int[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		for (int i = l + 1; i < r; i++) {
 			int j = i;
-			while (j >= 1 && arr[j - 1] > arr[j]) {
-				swap(arr, j - 1, j);
+			final int v = a[j];
+			while (j > l && a[j - 1] > v) {
+				a[j] = a[j - 1];
 				j--;
 			}
+			a[j] = v;
 		}
 	}
 
-	private static void swap(int[] arr, int i, int j) {
-		int temp = arr[i];
-		arr[i] = arr[j];
-		arr[j] = temp;
+	public static void sort(final long[] a) {
+		sort(a, 0, a.length);
+	}
+
+	public static void sort(final long[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		for (int i = l + 1; i < r; i++) {
+			int j = i;
+			final long v = a[j];
+			while (j > l && a[j - 1] > v) {
+				a[j] = a[j - 1];
+				j--;
+			}
+			a[j] = v;
+		}
+	}
+
+	public static long inversionCount(final int[] a) {
+		return inversionCount(a, 0, a.length);
+	}
+
+	public static long inversionCount(final int[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		long cnt = 0;
+		for (int i = l + 1; i < r; i++) {
+			int j = i;
+			final int v = a[j];
+			while (j > l && a[j - 1] > v) {
+				a[j] = a[j - 1];
+				j--;
+			}
+			a[j] = v;
+			cnt += i - j;
+		}
+		return cnt;
+	}
+
+	public static long inversionCount(final long[] a) {
+		return inversionCount(a, 0, a.length);
+	}
+
+	public static long inversionCount(final long[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		long cnt = 0;
+		for (int i = l + 1; i < r; i++) {
+			int j = i;
+			final long v = a[j];
+			while (j > l && a[j - 1] > v) {
+				a[j] = a[j - 1];
+				j--;
+			}
+			a[j] = v;
+			cnt += i - j;
+		}
+		return cnt;
 	}
 }

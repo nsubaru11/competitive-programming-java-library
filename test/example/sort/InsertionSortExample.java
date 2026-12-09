@@ -14,7 +14,7 @@ public final class InsertionSortExample {
 
 		// 整列
 		int[] b = a.clone();
-		InsertionSort.insertionSort(b);
+		InsertionSort.sort(b);
 		System.out.println(Arrays.toString(b));
 	}
 }
