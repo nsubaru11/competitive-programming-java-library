@@ -26,9 +26,9 @@ public final class Sorter {
 	}
 
 	/**
-	 * 半開区間 {@code [fromIndex, toIndex)} を昇順に並べ替えます。
+	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。
 	 */
-	public static void sort(final int[] a, final int fromIndex, final int toIndex) {
+	public static void sort(final int[] a, final int l, final int r) {
 		// TODO: sort(int[]) の範囲指定版を実装する
 		throw new UnsupportedOperationException("TODO");
 	}
@@ -42,9 +42,9 @@ public final class Sorter {
 	}
 
 	/**
-	 * 半開区間 {@code [fromIndex, toIndex)} を昇順に並べ替えます。
+	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。
 	 */
-	public static void sort(final long[] a, final int fromIndex, final int toIndex) {
+	public static void sort(final long[] a, final int l, final int r) {
 		// TODO: sort(long[]) の範囲指定版を実装する
 		throw new UnsupportedOperationException("TODO");
 	}

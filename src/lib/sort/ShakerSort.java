@@ -1,43 +1,50 @@
 package lib.sort;
 
+/**
+ * シェイカーソート（双方向のバブルソート）で配列を昇順に並べ替えます。安定ソートです。
+ */
 @SuppressWarnings("unused")
-public class ShakerSort {
+public final class ShakerSort {
+	private ShakerSort() {}
 
-	public static void shakerSort(int[] arr) {
-		int left = 0, right = arr.length;// sort済みのidxを覚える
-		for (int i = 0; i < arr.length; i++) {
-
+	/**
+	 * 配列全体を昇順に並べ替えます。
+	 */
+	public static void sort(final int[] a) {
+		final int n = a.length;
+		int l = 0, r = n; // 位置が確定していない範囲 [l, r)
+		for (int i = 0; i < n; i++) {
 			// 正順
-			boolean flag = true; // swapの有無
-			int r = 0;
-			for (int j = left + 1; j < right; j++) {
-				if (arr[j - 1] > arr[j]) {
-					r = j;
-					swap(arr, j - 1, j);
-					flag = false;
+			boolean sorted = true;
+			int last = 0;
+			for (int j = l + 1; j < r; j++) {
+				if (a[j - 1] > a[j]) {
+					last = j;
+					swap(a, j - 1, j);
+					sorted = false;
 				}
 			}
-			if (flag) break;
+			if (sorted) break;
 
 			// 逆順
-			flag = true;
-			right = r;
-			int l = 0;
-			for (int j = right - 1; j > left; j--) {
-				if (arr[j - 1] > arr[j]) {
-					l = j;
-					swap(arr, j - 1, j);
-					flag = false;
+			sorted = true;
+			r = last;
+			last = 0;
+			for (int j = r - 1; j > l; j--) {
+				if (a[j - 1] > a[j]) {
+					last = j;
+					swap(a, j - 1, j);
+					sorted = false;
 				}
 			}
-			if (flag) break;
-			left = l;
+			if (sorted) break;
+			l = last;
 		}
 	}
 
-	private static void swap(int[] arr, int i, int j) {
-		int temp = arr[i];
-		arr[i] = arr[j];
-		arr[j] = temp;
+	private static void swap(final int[] a, final int i, final int j) {
+		final int tmp = a[i];
+		a[i] = a[j];
+		a[j] = tmp;
 	}
 }

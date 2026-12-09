@@ -9,8 +9,8 @@ final class CombSortTest extends SortContract {
 
 	Map<String, Consumer<int[]>> sorters() {
 		return Map.ofEntries(
-				Map.entry("standardCombSort", (Consumer<int[]>) CombSort::standardCombSort),
-				Map.entry("optimizedCombSort", (Consumer<int[]>) CombSort::optimizedCombSort)
+				Map.entry("sort", (Consumer<int[]>) CombSort::sort),
+				Map.entry("basicSort", (Consumer<int[]>) CombSort::basicSort)
 		);
 	}
 }

@@ -12,15 +12,15 @@ public final class CombSortExample {
 		System.out.println(Arrays.toString(a));
 		System.out.println();
 
-		// 標準形
+		// 間隔の調整あり
 		int[] b = a.clone();
-		CombSort.standardCombSort(b);
+		CombSort.sort(b);
 		System.out.println(Arrays.toString(b));
 		System.out.println();
 
-		// 改良版
+		// 調整なし
 		b = a.clone();
-		CombSort.optimizedCombSort(b);
+		CombSort.basicSort(b);
 		System.out.println(Arrays.toString(b));
 	}
 }

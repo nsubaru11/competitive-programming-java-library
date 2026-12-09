@@ -12,15 +12,15 @@ public final class GnomeSortExample {
 		System.out.println(Arrays.toString(a));
 		System.out.println();
 
-		// 基本形
+		// 改良版
 		int[] b = a.clone();
-		GnomeSort.basicGnomeSort(b);
+		GnomeSort.sort(b);
 		System.out.println(Arrays.toString(b));
 		System.out.println();
 
-		// 改良版
+		// 基本形
 		b = a.clone();
-		GnomeSort.gnomeSort(b);
+		GnomeSort.basicSort(b);
 		System.out.println(Arrays.toString(b));
 	}
 }

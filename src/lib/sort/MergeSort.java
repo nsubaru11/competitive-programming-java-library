@@ -2,48 +2,64 @@ package lib.sort;
 
 import java.util.*;
 
+/**
+ * マージソートで配列を昇順に並べ替えます。安定ソートです。転倒数も数えられます。
+ */
 @SuppressWarnings("unused")
-public class MergeSort {
+public final class MergeSort {
+	private MergeSort() {}
 
+	/**
+	 * 配列全体を昇順に並べ替えます。
+	 */
 	public static void sort(final int[] a) {
 		sort(a, 0, a.length);
 	}
 
-	public static void sort(final int[] a, int left, int right) {
-		Objects.checkFromToIndex(left, right, a.length);
-		final int n = right - left;
-		for (int i = left; i < right; i += 16) InsertionSort.sort(a, i, Math.min(i + 16, right));
+	/**
+	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。
+	 */
+	public static void sort(final int[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		final int n = r - l;
+		for (int i = l; i < r; i += 16) InsertionSort.sort(a, i, Math.min(i + 16, r));
 		if (n <= 16) return;
 		final int[] tmp = new int[n];
 		for (int len = 16; len < n; len <<= 1) {
-			for (int l = left; l + len < right; l += len << 1) {
-				final int m = l + len, r = Math.min(m + len, right);
-				if (a[m - 1] <= a[m]) continue;
-				System.arraycopy(a, l, tmp, 0, len);
-				int i = 0, j = m, k = l;
-				while (i < len && j < r) a[k++] = a[j] < tmp[i] ? a[j++] : tmp[i++];
+			for (int lo = l; lo + len < r; lo += len << 1) {
+				final int mid = lo + len, hi = Math.min(mid + len, r);
+				if (a[mid - 1] <= a[mid]) continue;
+				System.arraycopy(a, lo, tmp, 0, len);
+				int i = 0, j = mid, k = lo;
+				while (i < len && j < hi) a[k++] = a[j] < tmp[i] ? a[j++] : tmp[i++];
 				while (i < len) a[k++] = tmp[i++];
 			}
 		}
 	}
 
+	/**
+	 * 配列全体を昇順に並べ替えます。
+	 */
 	public static void sort(final long[] a) {
 		sort(a, 0, a.length);
 	}
 
-	public static void sort(final long[] a, int left, int right) {
-		Objects.checkFromToIndex(left, right, a.length);
-		final int n = right - left;
-		for (int i = left; i < right; i += 16) InsertionSort.sort(a, i, Math.min(i + 16, right));
+	/**
+	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。
+	 */
+	public static void sort(final long[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		final int n = r - l;
+		for (int i = l; i < r; i += 16) InsertionSort.sort(a, i, Math.min(i + 16, r));
 		if (n <= 16) return;
 		final long[] tmp = new long[n];
 		for (int len = 16; len < n; len <<= 1) {
-			for (int l = left; l + len < right; l += len << 1) {
-				final int m = l + len, r = Math.min(m + len, right);
-				if (a[m - 1] <= a[m]) continue;
-				System.arraycopy(a, l, tmp, 0, len);
-				int i = 0, j = m, k = l;
-				while (i < len && j < r) a[k++] = a[j] < tmp[i] ? a[j++] : tmp[i++];
+			for (int lo = l; lo + len < r; lo += len << 1) {
+				final int mid = lo + len, hi = Math.min(mid + len, r);
+				if (a[mid - 1] <= a[mid]) continue;
+				System.arraycopy(a, lo, tmp, 0, len);
+				int i = 0, j = mid, k = lo;
+				while (i < len && j < hi) a[k++] = a[j] < tmp[i] ? a[j++] : tmp[i++];
 				while (i < len) a[k++] = tmp[i++];
 			}
 		}
@@ -57,11 +73,11 @@ public class MergeSort {
 	}
 
 	/**
-	 * 半開区間 [left, right) の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
+	 * 半開区間 {@code [l, r)} の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
 	 */
-	public static long inversionCount(final int[] a, final int left, final int right) {
-		Objects.checkFromToIndex(left, right, a.length);
-		return sortAndCount(Arrays.copyOfRange(a, left, right));
+	public static long inversionCount(final int[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		return sortAndCount(Arrays.copyOfRange(a, l, r));
 	}
 
 	/**
@@ -72,11 +88,11 @@ public class MergeSort {
 	}
 
 	/**
-	 * 半開区間 [left, right) の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
+	 * 半開区間 {@code [l, r)} の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
 	 */
-	public static long inversionCount(final long[] a, final int left, final int right) {
-		Objects.checkFromToIndex(left, right, a.length);
-		return sortAndCount(Arrays.copyOfRange(a, left, right));
+	public static long inversionCount(final long[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		return sortAndCount(Arrays.copyOfRange(a, l, r));
 	}
 
 	/**
@@ -87,22 +103,22 @@ public class MergeSort {
 	}
 
 	/**
-	 * 半開区間 [left, right) を昇順に並べ替え、並べ替え前の転倒数を返します。
+	 * 半開区間 {@code [l, r)} を昇順に並べ替え、並べ替え前の転倒数を返します。
 	 */
-	public static long sortAndCount(final int[] a, final int left, final int right) {
-		Objects.checkFromToIndex(left, right, a.length);
-		final int n = right - left;
+	public static long sortAndCount(final int[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		final int n = r - l;
 		long cnt = 0;
-		for (int i = left; i < right; i += 16) cnt += InsertionSort.sortAndCount(a, i, Math.min(i + 16, right));
+		for (int i = l; i < r; i += 16) cnt += InsertionSort.sortAndCount(a, i, Math.min(i + 16, r));
 		if (n <= 16) return cnt;
 		final int[] tmp = new int[n];
 		for (int len = 16; len < n; len <<= 1) {
-			for (int l = left; l + len < right; l += len << 1) {
-				final int m = l + len, r = Math.min(m + len, right);
-				if (a[m - 1] <= a[m]) continue;
-				System.arraycopy(a, l, tmp, 0, len);
-				int i = 0, j = m, k = l;
-				while (i < len && j < r) {
+			for (int lo = l; lo + len < r; lo += len << 1) {
+				final int mid = lo + len, hi = Math.min(mid + len, r);
+				if (a[mid - 1] <= a[mid]) continue;
+				System.arraycopy(a, lo, tmp, 0, len);
+				int i = 0, j = mid, k = lo;
+				while (i < len && j < hi) {
 					if (a[j] < tmp[i]) {
 						cnt += len - i;
 						a[k++] = a[j++];
@@ -124,22 +140,22 @@ public class MergeSort {
 	}
 
 	/**
-	 * 半開区間 [left, right) を昇順に並べ替え、並べ替え前の転倒数を返します。
+	 * 半開区間 {@code [l, r)} を昇順に並べ替え、並べ替え前の転倒数を返します。
 	 */
-	public static long sortAndCount(final long[] a, final int left, final int right) {
-		Objects.checkFromToIndex(left, right, a.length);
-		final int n = right - left;
+	public static long sortAndCount(final long[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		final int n = r - l;
 		long cnt = 0;
-		for (int i = left; i < right; i += 16) cnt += InsertionSort.sortAndCount(a, i, Math.min(i + 16, right));
+		for (int i = l; i < r; i += 16) cnt += InsertionSort.sortAndCount(a, i, Math.min(i + 16, r));
 		if (n <= 16) return cnt;
 		final long[] tmp = new long[n];
 		for (int len = 16; len < n; len <<= 1) {
-			for (int l = left; l + len < right; l += len << 1) {
-				final int m = l + len, r = Math.min(m + len, right);
-				if (a[m - 1] <= a[m]) continue;
-				System.arraycopy(a, l, tmp, 0, len);
-				int i = 0, j = m, k = l;
-				while (i < len && j < r) {
+			for (int lo = l; lo + len < r; lo += len << 1) {
+				final int mid = lo + len, hi = Math.min(mid + len, r);
+				if (a[mid - 1] <= a[mid]) continue;
+				System.arraycopy(a, lo, tmp, 0, len);
+				int i = 0, j = mid, k = lo;
+				while (i < len && j < hi) {
 					if (a[j] < tmp[i]) {
 						cnt += len - i;
 						a[k++] = a[j++];

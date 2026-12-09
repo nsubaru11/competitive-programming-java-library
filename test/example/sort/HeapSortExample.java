@@ -14,7 +14,7 @@ public final class HeapSortExample {
 
 		// 整列
 		int[] b = a.clone();
-		HeapSort.heapSort(b);
+		HeapSort.sort(b);
 		System.out.println(Arrays.toString(b));
 	}
 }

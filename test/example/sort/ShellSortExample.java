@@ -14,7 +14,7 @@ public final class ShellSortExample {
 
 		// 整列
 		int[] b = a.clone();
-		ShellSort.shellSort(b);
+		ShellSort.sort(b);
 		System.out.println(Arrays.toString(b));
 	}
 }

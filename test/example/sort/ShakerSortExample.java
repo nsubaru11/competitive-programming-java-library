@@ -14,7 +14,7 @@ public final class ShakerSortExample {
 
 		// 整列
 		int[] b = a.clone();
-		ShakerSort.shakerSort(b);
+		ShakerSort.sort(b);
 		System.out.println(Arrays.toString(b));
 	}
 }

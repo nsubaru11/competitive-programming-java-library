@@ -1,57 +1,68 @@
 package lib.sort;
 
+/**
+ * 選択ソートで配列を昇順に並べ替えます。安定ソートではありません。
+ */
 @SuppressWarnings("unused")
-public class SelectionSort {
+public final class SelectionSort {
+	private SelectionSort() {}
 
-	public static void selectionSort(int[] arr) {
-		for (int i = 0; i < arr.length; i++) {
-			int min = arr[i];
+	/**
+	 * 配列全体を昇順に並べ替えます。残りの最小値を、先頭から順に置きます。
+	 */
+	public static void sort(final int[] a) {
+		final int n = a.length;
+		for (int i = 0; i < n; i++) {
+			int min = a[i];
 			int minIdx = i;
-			for (int j = i + 1; j < arr.length; j++) {
-				if (min > arr[j]) {
-					min = arr[j];
+			for (int j = i + 1; j < n; j++) {
+				if (min > a[j]) {
+					min = a[j];
 					minIdx = j;
 				}
 			}
-			swap(arr, i, minIdx);
+			swap(a, i, minIdx);
 		}
 	}
 
-	public static void doubleSelectionSort(int[] arr) {
-		int left = 0;
-		int right = arr.length;
-		while (left < right) {
-			int min = arr[left];
-			int minIdx = left;
-			int max = arr[left];
-			int maxIdx = left;
-			for (int i = left + 1; i < right; i++) {
-				if (arr[i] < min) {
-					min = arr[i];
+	/**
+	 * 配列全体を昇順に並べ替えます。残りの最小値と最大値を、両端に同時に置きます。
+	 */
+	public static void doubleEndedSort(final int[] a) {
+		int l = 0;
+		int r = a.length;
+		while (l < r) {
+			int min = a[l];
+			int minIdx = l;
+			int max = a[l];
+			int maxIdx = l;
+			for (int i = l + 1; i < r; i++) {
+				if (a[i] < min) {
+					min = a[i];
 					minIdx = i;
 				}
-				if (arr[i] > max) {
-					max = arr[i];
+				if (a[i] > max) {
+					max = a[i];
 					maxIdx = i;
 				}
 			}
-			if (left == maxIdx && right - 1 == minIdx) {
-				swap(arr, left, right - 1);
-			} else if (left == maxIdx) {
-				swap(arr, right - 1, maxIdx);
-				swap(arr, left, minIdx);
+			if (l == maxIdx && r - 1 == minIdx) {
+				swap(a, l, r - 1);
+			} else if (l == maxIdx) {
+				swap(a, r - 1, maxIdx);
+				swap(a, l, minIdx);
 			} else {
-				swap(arr, left, minIdx);
-				swap(arr, right - 1, maxIdx);
+				swap(a, l, minIdx);
+				swap(a, r - 1, maxIdx);
 			}
-			left++;
-			right--;
+			l++;
+			r--;
 		}
 	}
 
-	private static void swap(int[] arr, int i, int j) {
-		int temp = arr[i];
-		arr[i] = arr[j];
-		arr[j] = temp;
+	private static void swap(final int[] a, final int i, final int j) {
+		final int tmp = a[i];
+		a[i] = a[j];
+		a[j] = tmp;
 	}
 }

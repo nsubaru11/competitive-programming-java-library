@@ -12,15 +12,15 @@ public final class SelectionSortExample {
 		System.out.println(Arrays.toString(a));
 		System.out.println();
 
-		// 片側から選択
+		// 最小値を選ぶ
 		int[] b = a.clone();
-		SelectionSort.selectionSort(b);
+		SelectionSort.sort(b);
 		System.out.println(Arrays.toString(b));
 		System.out.println();
 
-		// 両側から選択
+		// 最小値と最大値を選ぶ
 		b = a.clone();
-		SelectionSort.doubleSelectionSort(b);
+		SelectionSort.doubleEndedSort(b);
 		System.out.println(Arrays.toString(b));
 	}
 }

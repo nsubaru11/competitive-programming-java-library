@@ -9,7 +9,7 @@ final class ShellSortTest extends SortContract {
 
 	Map<String, Consumer<int[]>> sorters() {
 		return Map.ofEntries(
-				Map.entry("shellSort", (Consumer<int[]>) ShellSort::shellSort)
+				Map.entry("sort", (Consumer<int[]>) ShellSort::sort)
 		);
 	}
 }

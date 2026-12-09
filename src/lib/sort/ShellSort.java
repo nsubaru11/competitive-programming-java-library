@@ -1,10 +1,17 @@
 package lib.sort;
 
+/**
+ * シェルソートで配列を昇順に並べ替えます。間隔は {@code 4^k + 3 * 2^(k - 1) + 1} と1です。安定ソートではありません。
+ */
 @SuppressWarnings("unused")
-public class ShellSort {
+public final class ShellSort {
+	private ShellSort() {}
 
-	public static void shellSort(int[] arr) {
-		int n = arr.length;
+	/**
+	 * 配列全体を昇順に並べ替えます。
+	 */
+	public static void sort(final int[] a) {
+		final int n = a.length;
 		int h = 1;
 		int k = 1;
 		while (n > h) {
@@ -21,8 +28,8 @@ public class ShellSort {
 			for (int i = 0; i < h; i++) {
 				for (int j = i + h - 1; j < n; j += h) {
 					int idx = j;
-					while (idx >= h && arr[idx - h] > arr[idx]) {
-						swap(arr, idx - h, idx);
+					while (idx >= h && a[idx - h] > a[idx]) {
+						swap(a, idx - h, idx);
 						idx -= h;
 					}
 				}
@@ -31,9 +38,9 @@ public class ShellSort {
 		}
 	}
 
-	private static void swap(int[] arr, int i, int j) {
-		int temp = arr[i];
-		arr[i] = arr[j];
-		arr[j] = temp;
+	private static void swap(final int[] a, final int i, final int j) {
+		final int tmp = a[i];
+		a[i] = a[j];
+		a[j] = tmp;
 	}
 }

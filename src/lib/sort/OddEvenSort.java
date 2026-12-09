@@ -1,32 +1,38 @@
 package lib.sort;
 
+/**
+ * 奇偶ソートで配列を昇順に並べ替えます。安定ソートです。
+ */
 @SuppressWarnings("unused")
-public class OddEvenSort {
+public final class OddEvenSort {
+	private OddEvenSort() {}
 
-	public static void oddEvenSort(int[] arr) {
-		int n = arr.length;
-		boolean flag = true;
-		while (flag) {
-			flag = false;
+	/**
+	 * 配列全体を昇順に並べ替えます。
+	 */
+	public static void sort(final int[] a) {
+		final int n = a.length;
+		boolean swapped = true;
+		while (swapped) {
+			swapped = false;
 			for (int i = 0; i < n - 1; i += 2) {
-				if (arr[i] > arr[i + 1]) {
-					swap(arr, i, i + 1);
-					flag = true;
+				if (a[i] > a[i + 1]) {
+					swap(a, i, i + 1);
+					swapped = true;
 				}
 			}
 			for (int i = 1; i < n - 1; i += 2) {
-				if (arr[i] > arr[i + 1]) {
-					swap(arr, i, i + 1);
-					flag = true;
+				if (a[i] > a[i + 1]) {
+					swap(a, i, i + 1);
+					swapped = true;
 				}
 			}
 		}
 	}
 
-	private static void swap(int[] arr, int i, int j) {
-		int temp = arr[i];
-		arr[i] = arr[j];
-		arr[j] = temp;
+	private static void swap(final int[] a, final int i, final int j) {
+		final int tmp = a[i];
+		a[i] = a[j];
+		a[j] = tmp;
 	}
-
 }

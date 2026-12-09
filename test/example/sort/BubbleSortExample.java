@@ -12,15 +12,15 @@ public final class BubbleSortExample {
 		System.out.println(Arrays.toString(a));
 		System.out.println();
 
-		// 基本形
+		// 改良版
 		int[] b = a.clone();
-		BubbleSort.basicBubbleSort(b);
+		BubbleSort.sort(b);
 		System.out.println(Arrays.toString(b));
 		System.out.println();
 
-		// 改良版
+		// 基本形
 		b = a.clone();
-		BubbleSort.bubbleSort(b);
+		BubbleSort.basicSort(b);
 		System.out.println(Arrays.toString(b));
 	}
 }

@@ -13,14 +13,21 @@ final class QuickSortTest extends SortContract {
 
 	Map<String, Consumer<int[]>> sorters() {
 		return Map.ofEntries(
-				Map.entry("quickSort", (Consumer<int[]>) a -> QuickSort.quickSort(a, 0, a.length - 1))
+				Map.entry("sort(int[])", (Consumer<int[]>) QuickSort::sort),
+				Map.entry("sort(int[], l, r)", (Consumer<int[]>) a -> QuickSort.sort(a, 0, a.length))
 		);
 	}
 
-	@Test
-	void sortsOnlyClosedRange() {
-		final int[] a = {9, 3, 1, 2, 0};
-		QuickSort.quickSort(a, 1, 3);
-		assertArrayEquals(new int[]{9, 1, 2, 3, 0}, a);
+	@RepeatedTest(100)
+	void sortsOnlyTheRange(final RepetitionInfo info) {
+		final Random random = new Random(info.getCurrentRepetition());
+		final int n = random.nextInt(40), l = random.nextInt(n + 1), r = l + random.nextInt(n - l + 1);
+		final int[] a = random.ints(n, -20, 20).toArray();
+
+		final int[] expected = a.clone();
+		Arrays.sort(expected, l, r);
+		final int[] actual = a.clone();
+		QuickSort.sort(actual, l, r);
+		assertArrayEquals(expected, actual, Arrays.toString(a) + " [" + l + ", " + r + ")");
 	}
 }

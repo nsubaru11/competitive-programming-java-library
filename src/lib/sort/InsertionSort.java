@@ -2,13 +2,23 @@ package lib.sort;
 
 import java.util.*;
 
+/**
+ * 挿入ソートで配列を昇順に並べ替えます。安定ソートです。転倒数も数えられます。
+ */
 @SuppressWarnings("unused")
-public class InsertionSort {
+public final class InsertionSort {
+	private InsertionSort() {}
 
+	/**
+	 * 配列全体を昇順に並べ替えます。
+	 */
 	public static void sort(final int[] a) {
 		sort(a, 0, a.length);
 	}
 
+	/**
+	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。
+	 */
 	public static void sort(final int[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
 		for (int i = l + 1; i < r; i++) {
@@ -22,10 +32,16 @@ public class InsertionSort {
 		}
 	}
 
+	/**
+	 * 配列全体を昇順に並べ替えます。
+	 */
 	public static void sort(final long[] a) {
 		sort(a, 0, a.length);
 	}
 
+	/**
+	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。
+	 */
 	public static void sort(final long[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
 		for (int i = l + 1; i < r; i++) {
@@ -47,7 +63,7 @@ public class InsertionSort {
 	}
 
 	/**
-	 * 半開区間 [l, r) の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
+	 * 半開区間 {@code [l, r)} の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
 	 */
 	public static long inversionCount(final int[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
@@ -62,7 +78,7 @@ public class InsertionSort {
 	}
 
 	/**
-	 * 半開区間 [l, r) の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
+	 * 半開区間 {@code [l, r)} の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
 	 */
 	public static long inversionCount(final long[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
@@ -77,7 +93,7 @@ public class InsertionSort {
 	}
 
 	/**
-	 * 半開区間 [l, r) を昇順に並べ替え、並べ替え前の転倒数を返します。
+	 * 半開区間 {@code [l, r)} を昇順に並べ替え、並べ替え前の転倒数を返します。
 	 */
 	public static long sortAndCount(final int[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
@@ -103,7 +119,7 @@ public class InsertionSort {
 	}
 
 	/**
-	 * 半開区間 [l, r) を昇順に並べ替え、並べ替え前の転倒数を返します。
+	 * 半開区間 {@code [l, r)} を昇順に並べ替え、並べ替え前の転倒数を返します。
 	 */
 	public static long sortAndCount(final long[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);

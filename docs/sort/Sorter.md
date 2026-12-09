@@ -43,8 +43,8 @@
 
 | 種別   | シグネチャ                                                         | 戻り値             | 説明                         |
 |--------|--------------------------------------------------------------------|--------------------|------------------------------|
-| Method | `sort(int[] a)` / `sort(int[] a, int fromIndex, int toIndex)`      | `void`             | 全体・半開区間を昇順にする   |
-| Method | `sort(long[] a)` / `sort(long[] a, int fromIndex, int toIndex)`    | `void`             | long 配列版                  |
+| Method | `sort(int[] a)` / `sort(int[] a, int l, int r)`                    | `void`             | 全体・半開区間を昇順にする   |
+| Method | `sort(long[] a)` / `sort(long[] a, int l, int r)`                  | `void`             | long 配列版                  |
 | Method | `sort(int[] x, int[] y)` / `sort(long[] x, long[] y)`              | `void`             | 2配列の列を辞書順にする      |
 | Method | `sort(int[][] a)` / `sort(long[][] a)`                             | `void`             | 全行の列を辞書順にする       |
 | Method | `argsort(int[] a)` / `argsort(long[] a)`                           | `int[]`            | 値が昇順になる安定な添字順   |

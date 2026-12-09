@@ -16,5 +16,21 @@ public final class MergeSortExample {
 		int[] b = a.clone();
 		MergeSort.sort(b);
 		System.out.println(Arrays.toString(b));
+		System.out.println();
+
+		// 半開区間 [2, 6) だけ整列
+		b = a.clone();
+		MergeSort.sort(b, 2, 6);
+		System.out.println(Arrays.toString(b));
+		System.out.println();
+
+		// 転倒数（配列は変更しない）
+		System.out.println(MergeSort.inversionCount(a));
+		System.out.println();
+
+		// 整列しながら転倒数を数える
+		b = a.clone();
+		System.out.println(MergeSort.sortAndCount(b));
+		System.out.println(Arrays.toString(b));
 	}
 }

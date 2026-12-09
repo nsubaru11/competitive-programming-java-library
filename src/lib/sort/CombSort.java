@@ -1,32 +1,30 @@
 package lib.sort;
 
 /**
- * 整数配列を昇順にソートするコムソート（Comb Sort）アルゴリズムを提供するクラスです。
- * コムソートはバブルソートを改良したアルゴリズムであり、要素を比較する間隔（gap）を徐々に縮めることで効率を向上させます。
- * 主に大規模な配列のソートで効果的に使用できます。
+ * コムソートで配列を昇順に並べ替えます。比べる間隔を約1.3分の1ずつ縮めます。安定ソートではありません。
  */
 @SuppressWarnings("unused")
-public class CombSort {
+public final class CombSort {
 	private static final double SHRINK_FACTOR = 1.3;
 
+	private CombSort() {}
+
 	/**
-	 * 標準的なコムソートアルゴリズムにより配列を昇順にソートします。<br>
-	 * ギャップは固定比率（約1.3倍）で徐々に縮小されていき、最後のギャップが1の場合は単純なバブルソートとなります。
-	 *
-	 * @param arr ソート対象の整数配列
+	 * 配列全体を昇順に並べ替えます。間隔が9か10になるときは、11にします。
 	 */
-	public static void standardCombSort(int[] arr) {
-		int len = arr.length;
-		int gap = len;
+	public static void sort(final int[] a) {
+		final int n = a.length;
+		int gap = n;
 		boolean sorted = false;
 		while (gap > 1 || !sorted) {
 			gap = (int) (gap / SHRINK_FACTOR);
+			if (gap == 9 || gap == 10) gap = 11; // 9と10は性能が落ちるため11にする
 			if (gap < 1) gap = 1;
 
 			sorted = true;
-			for (int i = 0; i + gap < len; i++) {
-				if (arr[i] > arr[i + gap]) {
-					swap(arr, i, i + gap);
+			for (int i = 0; i + gap < n; i++) {
+				if (a[i] > a[i + gap]) {
+					swap(a, i, i + gap);
 					sorted = false;
 				}
 			}
@@ -34,36 +32,29 @@ public class CombSort {
 	}
 
 	/**
-	 * 改良型コムソートアルゴリズムを使用して配列を昇順にソートします。<br>
-	 * 基本型に対して特定のギャップ数値（9,10）で性能の低下が起こることがあるため、
-	 * 処理時間を短縮するためにそれらをスキップして調整しています。
-	 *
-	 * @param arr ソート対象の整数配列
+	 * 配列全体を昇順に並べ替えます。間隔を調整しない版です。
 	 */
-	public static void optimizedCombSort(int[] arr) {
-		int len = arr.length;
-		int gap = len;
+	public static void basicSort(final int[] a) {
+		final int n = a.length;
+		int gap = n;
 		boolean sorted = false;
 		while (gap > 1 || !sorted) {
 			gap = (int) (gap / SHRINK_FACTOR);
-			if (gap == 9 || gap == 10) {
-				gap = 11; // gapが9,10の場合は性能劣化を防ぐため11に強制調整
-			}
 			if (gap < 1) gap = 1;
 
 			sorted = true;
-			for (int i = 0; i + gap < len; i++) {
-				if (arr[i] > arr[i + gap]) {
-					swap(arr, i, i + gap);
+			for (int i = 0; i + gap < n; i++) {
+				if (a[i] > a[i + gap]) {
+					swap(a, i, i + gap);
 					sorted = false;
 				}
 			}
 		}
 	}
 
-	private static void swap(int[] arr, int i, int j) {
-		int temp = arr[i];
-		arr[i] = arr[j];
-		arr[j] = temp;
+	private static void swap(final int[] a, final int i, final int j) {
+		final int tmp = a[i];
+		a[i] = a[j];
+		a[j] = tmp;
 	}
 }

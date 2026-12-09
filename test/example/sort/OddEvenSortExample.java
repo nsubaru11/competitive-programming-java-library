@@ -14,7 +14,7 @@ public final class OddEvenSortExample {
 
 		// 整列
 		int[] b = a.clone();
-		OddEvenSort.oddEvenSort(b);
+		OddEvenSort.sort(b);
 		System.out.println(Arrays.toString(b));
 	}
 }

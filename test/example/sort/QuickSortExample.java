@@ -12,15 +12,15 @@ public final class QuickSortExample {
 		System.out.println(Arrays.toString(a));
 		System.out.println();
 
-		// 整列 [left, right]
+		// 整列
 		int[] b = a.clone();
-		QuickSort.quickSort(b, 0, b.length - 1);
+		QuickSort.sort(b);
 		System.out.println(Arrays.toString(b));
 		System.out.println();
 
-		// 一部だけ整列
+		// 半開区間 [2, 6) だけ整列
 		b = a.clone();
-		QuickSort.quickSort(b, 2, 5);
+		QuickSort.sort(b, 2, 6);
 		System.out.println(Arrays.toString(b));
 	}
 }
