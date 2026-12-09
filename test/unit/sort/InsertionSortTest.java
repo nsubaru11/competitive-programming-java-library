@@ -45,7 +45,7 @@ final class InsertionSortTest extends SortContract {
 	@RepeatedTest(100)
 	void countsMatchNaive(final RepetitionInfo info) {
 		final Random random = new Random(3000 + info.getCurrentRepetition());
-		final int n = random.nextInt(1, 40), l = random.nextInt(n + 1), r = l + random.nextInt(n - l + 1);
+		final int n = random.nextInt(40), l = random.nextInt(n + 1), r = l + random.nextInt(n - l + 1);
 		final long[] a = random.longs(n, -20, 20).toArray();
 		final int[] ia = Arrays.stream(a).mapToInt(Math::toIntExact).toArray();
 		final String at = Arrays.toString(a) + " [" + l + ", " + r + ")";
@@ -67,6 +67,13 @@ final class InsertionSortTest extends SortContract {
 		assertArrayEquals(ia, ib, at);
 		assertEquals(expected, InsertionSort.sortAndCount(ib, l, r), at);
 		assertArrayEquals(isorted, ib, at);
+
+		long all = 0;
+		for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (a[i] > a[j]) all++;
+		assertEquals(all, InsertionSort.inversionCount(a), at);
+		assertEquals(all, InsertionSort.inversionCount(ia), at);
+		assertEquals(all, InsertionSort.sortAndCount(a.clone()), at);
+		assertEquals(all, InsertionSort.sortAndCount(ia.clone()), at);
 	}
 
 	@Test
