@@ -33,7 +33,7 @@
 | [`Convolution`](../src/lib/math/polynomial/Convolution.java) | FFTが未実装。NTT、任意mod、AND / OR / XOR / GCD / LCM畳み込みと各種変換は利用可能 | `convolveFft`は正しい畳み込み結果を返しません。               |
 | [`DivideConquer`](../src/lib/util/DivideConquer.java)        | `inversionCount`のループ本体が空                                                  | 入力にかかわらず`0`を返します。                               |
 | [`IntTreap`](../src/lib/ds/set/IntTreap.java)                | `split*`は例外、`merge`はキー範囲が交差するとBST性を壊します。                    | 一般のsplit/merge用途には利用不可                             |
-| [`Sorter`](../src/lib/sort/Sorter.java)                      | `descendingSort`と`isSorted`以外が未実装                                          | 未実装のメソッドは`UnsupportedOperationException`を投げます。 |
+| [`Sorter`](../src/lib/sort/Sorter.java)                      | `descendingSort`・`isSorted`・`inversionCount`以外が未実装                       | 未実装のメソッドは`UnsupportedOperationException`を投げます。 |
 
 TODOのみのクラスは公開メソッドを持たない雛形であり、APIとしては利用できません。
 雛形がコンパイルに成功することとアルゴリズムが利用可能であることを区別してください。

@@ -49,27 +49,24 @@ final class InsertionSortTest extends SortContract {
 	}
 
 	@RepeatedTest(100)
-	void inversionCountMatchesNaiveAndSorts(final RepetitionInfo info) {
+	void inversionCountMatchesNaiveAndKeepsInput(final RepetitionInfo info) {
 		final Random random = new Random(info.getCurrentRepetition());
 		final long[] a = random.longs(random.nextInt(40), -20, 20).toArray();
 		final String at = Arrays.toString(a);
 		final long expected = naiveInversions(a);
-		final long[] sorted = a.clone();
-		Arrays.sort(sorted);
-
 		final long[] l = a.clone();
 		assertEquals(expected, InsertionSort.inversionCount(l), at);
-		assertArrayEquals(sorted, l, at);
+		assertArrayEquals(a, l, at);
 
 		final int[] i = Arrays.stream(a).mapToInt(Math::toIntExact).toArray();
 		assertEquals(expected, InsertionSort.inversionCount(i), at);
-		assertArrayEquals(sorted, Arrays.stream(i).asLongStream().toArray(), at);
+		assertArrayEquals(a, Arrays.stream(i).asLongStream().toArray(), at);
 	}
 
 	@Test
 	void inversionCountOfRangeCountsOnlyTheRange() {
 		final int[] a = {9, 3, 2, 1, 0};
 		assertEquals(3, InsertionSort.inversionCount(a, 1, 4));
-		assertArrayEquals(new int[]{9, 1, 2, 3, 0}, a);
+		assertArrayEquals(new int[]{9, 3, 2, 1, 0}, a);
 	}
 }

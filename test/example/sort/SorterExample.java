@@ -14,6 +14,10 @@ public final class SorterExample {
 		System.out.println(Sorter.isSorted(a));
 		System.out.println();
 
+		// 転倒数
+		System.out.println(Sorter.inversionCount(a));
+		System.out.println();
+
 		// 降順ソート
 		int[] b = a.clone();
 		Sorter.descendingSort(b);

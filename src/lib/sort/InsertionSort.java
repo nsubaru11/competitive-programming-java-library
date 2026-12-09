@@ -45,6 +45,19 @@ public class InsertionSort {
 
 	public static long inversionCount(final int[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
+		return sortAndCount(Arrays.copyOfRange(a, l, r), 0, r - l);
+	}
+
+	public static long inversionCount(final long[] a) {
+		return inversionCount(a, 0, a.length);
+	}
+
+	public static long inversionCount(final long[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		return sortAndCount(Arrays.copyOfRange(a, l, r), 0, r - l);
+	}
+
+	static long sortAndCount(final int[] a, final int l, final int r) {
 		long cnt = 0;
 		for (int i = l + 1; i < r; i++) {
 			int j = i;
@@ -59,12 +72,7 @@ public class InsertionSort {
 		return cnt;
 	}
 
-	public static long inversionCount(final long[] a) {
-		return inversionCount(a, 0, a.length);
-	}
-
-	public static long inversionCount(final long[] a, final int l, final int r) {
-		Objects.checkFromToIndex(l, r, a.length);
+	static long sortAndCount(final long[] a, final int l, final int r) {
 		long cnt = 0;
 		for (int i = l + 1; i < r; i++) {
 			int j = i;

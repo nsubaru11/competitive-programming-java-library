@@ -10,7 +10,7 @@ import lib.sort.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Sorter の実装済みのメソッド（isSorted・descendingSort）を愚直解と照合する。未実装のメソッドは検査しない。
+ * Sorter の実装済みのメソッド（isSorted・descendingSort・inversionCount）を愚直解と照合する。未実装のメソッドは検査しない。
  */
 final class SorterTest {
 
@@ -74,6 +74,27 @@ final class SorterTest {
 			assertEquals(expected, Sorter.isSorted(c), at);
 			assertEquals(expected, Sorter.isSorted(new LongArrayDeque(a)), at);
 			assertEquals(expected, Sorter.isSorted(new IntArrayDeque(i)), at);
+		}
+	}
+
+	@Nested
+	class InversionCount {
+
+		@RepeatedTest(100)
+		void matchesNaiveAndKeepsInput(final RepetitionInfo info) {
+			final Random random = new Random(2000 + info.getCurrentRepetition());
+			final long[] a = random.longs(random.nextInt(info.getCurrentRepetition() % 10 == 0 ? 300 : 40), -20, 20).toArray();
+			long expected = 0;
+			for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (a[i] > a[j]) expected++;
+			final String at = Arrays.toString(a);
+			final int[] i = Arrays.stream(a).mapToInt(Math::toIntExact).toArray();
+			final long[] aCopy = a.clone();
+			final int[] iCopy = i.clone();
+
+			assertEquals(expected, Sorter.inversionCount(a), at);
+			assertEquals(expected, Sorter.inversionCount(i), at);
+			assertArrayEquals(aCopy, a, at);
+			assertArrayEquals(iCopy, i, at);
 		}
 	}
 }

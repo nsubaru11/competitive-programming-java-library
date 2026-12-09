@@ -10,8 +10,8 @@
 ### [Sorter](../../src/lib/sort/Sorter.java)（一部未実装）
 
 - **用途**: 整列と、整列に関する操作をまとめたユーティリティ
-- **実装済み**: 降順ソート、整列済みの判定
-- **未実装**: 昇順ソート、連動ソート、添字順、重複の除去、転倒数、最小交換回数（TODO）
+- **実装済み**: 降順ソート、整列済みの判定、転倒数
+- **未実装**: 昇順ソート、連動ソート、添字順、重複の除去、最小交換回数（TODO）
 - **詳細ガイド**: [Sorter.md](./Sorter.md)
 - **利用例**: [SorterExample.java](../../test/example/sort/SorterExample.java)
 - **単体テスト**: [SorterTest.java](../../test/unit/sort/SorterTest.java)
@@ -47,9 +47,9 @@
     - 小さな配列や、ほぼソート済みの配列に効率的
     - オンラインアルゴリズム（データが逐次的に到着する場合に適している）
     - 安定ソート
-    - 並べ替えながら転倒数を数える`inversionCount`がある
+    - 入力を変更せずに転倒数を数える`inversionCount`がある
 - **時間計算量**: $\mathcal{O}(n^2)$（最悪）、$\mathcal{O}(n)$（ほぼソート済みの場合）
-- **空間計算量**: $\mathcal{O}(1)$
+- **空間計算量**: $\mathcal{O}(1)$（`inversionCount`はコピーのため$\mathcal{O}(n)$）
 - **利用例**: [InsertionSortExample.java](../../test/example/sort/InsertionSortExample.java)
 - **単体テスト**: [InsertionSortTest.java](../../test/unit/sort/InsertionSortTest.java)
 
@@ -59,8 +59,8 @@
 - **特徴**:
     - 安定ソート
     - 大きな配列に効率的
-    - 予測可能なパフォーマンス（常に$\mathcal{O}(n \log n)$）
-- **時間計算量**: $\mathcal{O}(n \log n)$
+    - 予測可能なパフォーマンス（最悪でも$\mathcal{O}(n \log n)$）
+- **時間計算量**: $\mathcal{O}(n \log n)$（最悪）、$\mathcal{O}(n)$（整列済みの場合）
 - **空間計算量**: $\mathcal{O}(n)$
 - **利用例**: [MergeSortExample.java](../../test/example/sort/MergeSortExample.java)
 - **単体テスト**: [MergeSortTest.java](../../test/unit/sort/MergeSortTest.java)
@@ -168,7 +168,7 @@
 | バブルソート     | ○      | $\mathcal{O}(n)$        | $\mathcal{O}(n^2)$        | $\mathcal{O}(n^2)$      | $\mathcal{O}(1)$      | 教育用、小さな配列                 |
 | 選択ソート       | ×      | $\mathcal{O}(n^2)$      | $\mathcal{O}(n^2)$        | $\mathcal{O}(n^2)$      | $\mathcal{O}(1)$      | 交換回数を最小化したい場合         |
 | 挿入ソート       | ○      | $\mathcal{O}(n)$        | $\mathcal{O}(n^2)$        | $\mathcal{O}(n^2)$      | $\mathcal{O}(1)$      | 小さな配列、ほぼソート済みの配列   |
-| マージソート     | ○      | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n \log n)$   | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n)$      | 安定性が必要な場合、大きな配列     |
+| マージソート     | ○      | $\mathcal{O}(n)$        | $\mathcal{O}(n \log n)$   | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n)$      | 安定性が必要な場合、大きな配列     |
 | クイックソート   | ×      | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n \log n)$   | $\mathcal{O}(n^2)$      | $\mathcal{O}(\log n)$ | 一般的な用途、平均的に高速         |
 | ヒープソート     | ×      | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n \log n)$   | $\mathcal{O}(n \log n)$ | $\mathcal{O}(1)$      | 最悪の場合の保証が必要な場合       |
 | シェルソート     | ×      | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n \log^2 n)$ | $\mathcal{O}(n^2)$      | $\mathcal{O}(1)$      | 中規模の配列                       |

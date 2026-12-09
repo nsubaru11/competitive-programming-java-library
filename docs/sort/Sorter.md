@@ -1,6 +1,6 @@
 # Sorter 利用ガイド
 
-> [`Sorter`](../../src/lib/sort/Sorter.java) は、整列と、整列に関する操作をまとめる static utility クラスです。現在実装しているのは、降順ソートと整列済みの判定です。
+> [`Sorter`](../../src/lib/sort/Sorter.java) は、整列と、整列に関する操作をまとめる static utility クラスです。現在実装しているのは、降順ソート、整列済みの判定、転倒数です。
 
 [← README: Sort](./README.md) · ソース: [Sorter.java](../../src/lib/sort/Sorter.java)
 
@@ -16,6 +16,7 @@
 
 - 降順ソートは `char[]` / `int[]` / `long[]` に対応
 - 整列済みの判定は `char[]` / `int[]` / `long[]` / `IntArray` / `LongArray` に対応
+- 転倒数は `int[]` / `long[]` に対応し、入力配列を変更しない
 
 ## 依存関係
 
@@ -23,6 +24,7 @@
 - [`lib.util.ArrayUtils`](../ds/arrays/ArrayUtilsGuide.md)
 - [`lib.ds.arrays.IntArray`](../../src/lib/ds/arrays/IntArray.java)
 - [`lib.ds.arrays.LongArray`](../../src/lib/ds/arrays/LongArray.java)
+- [`lib.sort.MergeSort`](./MergeSort.md)
 
 ## API
 
@@ -33,6 +35,7 @@
 | Method | `descendingSort(char[] a)` / `descendingSort(int[] a)` / `descendingSort(long[] a)` | `void`    | 配列を降順に並べ替える |
 | Method | `isSorted(char[] a)` / `isSorted(int[] a)` / `isSorted(long[] a)`                   | `boolean` | 広義昇順かを判定する   |
 | Method | `isSorted(IntArray a)` / `isSorted(LongArray a)`                                    | `boolean` | 配列インターフェース版 |
+| Method | `inversionCount(int[] a)` / `inversionCount(long[] a)`                              | `long`    | 転倒数                 |
 
 ### 未実装
 
@@ -47,7 +50,6 @@
 | Method | `argsort(int[] a)` / `argsort(long[] a)`                           | `int[]`            | 値が昇順になる安定な添字順   |
 | Method | `permute(int[] a, int[] order)` / `permute(long[] a, int[] order)` | `int[]` / `long[]` | 添字順に並べ替えた新しい配列 |
 | Method | `sortedDistinct(int[] a)` / `sortedDistinct(long[] a)`             | `int[]` / `long[]` | 昇順で重複のない新しい配列   |
-| Method | `inversionCount(int[] a)` / `inversionCount(long[] a)`             | `long`             | 転倒数                       |
 | Method | `minSwapCount(int[] a)` / `minSwapCount(long[] a)`                 | `int`              | 任意の2要素の交換の最小回数  |
 
 ## 利用例
@@ -58,6 +60,7 @@
 
 - `descendingSort` は入力配列を直接変更します。昇順ソート後に反転します。
 - `isSorted` は入力配列を変更しません。
+- `inversionCount` は入力配列を変更しません。配列をコピーし、マージソートしながら数えます。
 
 ## 性能特性
 
@@ -67,9 +70,11 @@
 |------------------|-------------------------|-------------------------------|
 | `descendingSort` | $\mathcal{O}(n \log n)$ | `Arrays.sort` と反転          |
 | `isSorted`       | $\mathcal{O}(n)$        | 追加メモリは $\mathcal{O}(1)$ |
+| `inversionCount` | $\mathcal{O}(n \log n)$ | 追加メモリは $\mathcal{O}(n)$ |
 
 ## 実装履歴
 
 | バージョン         | 日付       | 対象クラス・変更内容                                                       |
 |--------------------|------------|----------------------------------------------------------------------------|
 | **バージョン 1.0** | 2026-12-06 | `ArrayUtils` から `descendingSort`・`isSorted` を移し、`Sorter` を新規追加 |
+| **バージョン 2.0** | 2026-12-10 | `inversionCount` を実装                                                    |

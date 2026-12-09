@@ -12,9 +12,9 @@ public final class MergeSortExample {
 		System.out.println(Arrays.toString(a));
 		System.out.println();
 
-		// 整列（新しい配列を返す）
+		// 整列
 		int[] b = a.clone();
-		b = MergeSort.mergeSort(b, b.length);
+		MergeSort.sort(b);
 		System.out.println(Arrays.toString(b));
 	}
 }

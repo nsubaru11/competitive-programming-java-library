@@ -8,7 +8,7 @@ import lib.util.*;
 /**
  * 整列と、整列に関する操作をまとめて提供します。
  *
- * <p>sort・argsort・permute・sortedDistinct・inversionCount・minSwapCount は未実装で、呼び出すと
+ * <p>sort・argsort・permute・sortedDistinct・minSwapCount は未実装で、呼び出すと
  * UnsupportedOperationException を投げます。
  */
 @SuppressWarnings("unused")
@@ -172,16 +172,14 @@ public final class Sorter {
 	 * {@code i < j && a[i] > a[j]} を満たす組の個数（転倒数、隣接要素の交換で昇順にする最小回数）を返します。a は変更しません。
 	 */
 	public static long inversionCount(final int[] a) {
-		// TODO: マージソート、または座標圧縮と Fenwick Tree で O(n log n) で数える
-		throw new UnsupportedOperationException("TODO");
+		return MergeSort.inversionCount(a);
 	}
 
 	/**
 	 * {@code i < j && a[i] > a[j]} を満たす組の個数（転倒数、隣接要素の交換で昇順にする最小回数）を返します。a は変更しません。
 	 */
 	public static long inversionCount(final long[] a) {
-		// TODO: マージソート、または座標圧縮と Fenwick Tree で O(n log n) で数える
-		throw new UnsupportedOperationException("TODO");
+		return MergeSort.inversionCount(a);
 	}
 
 	/**
