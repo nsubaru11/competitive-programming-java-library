@@ -55,4 +55,44 @@ final class MergeSortTest extends SortContract {
 		MergeSort.sort(ia, l, r);
 		assertArrayEquals(iexpected, ia, "n=" + n + " [" + l + ", " + r + ")");
 	}
+
+	@RepeatedTest(100)
+	void countsMatchNaive(final RepetitionInfo info) {
+		final Random random = new Random(3000 + info.getCurrentRepetition());
+		final int n = random.nextInt(1, 300), l = random.nextInt(n + 1), r = l + random.nextInt(n - l + 1);
+		final long[] a = random.longs(n, -20, 20).toArray();
+		final int[] ia = Arrays.stream(a).mapToInt(Math::toIntExact).toArray();
+		final String at = Arrays.toString(a) + " [" + l + ", " + r + ")";
+
+		long expected = 0;
+		for (int i = l; i < r; i++) for (int j = i + 1; j < r; j++) if (a[i] > a[j]) expected++;
+		final long[] sorted = a.clone();
+		Arrays.sort(sorted, l, r);
+		final int[] isorted = Arrays.stream(sorted).mapToInt(Math::toIntExact).toArray();
+
+		final long[] b = a.clone();
+		assertEquals(expected, MergeSort.inversionCount(b, l, r), at);
+		assertArrayEquals(a, b, at);
+		assertEquals(expected, MergeSort.sortAndCount(b, l, r), at);
+		assertArrayEquals(sorted, b, at);
+
+		final int[] ib = ia.clone();
+		assertEquals(expected, MergeSort.inversionCount(ib, l, r), at);
+		assertArrayEquals(ia, ib, at);
+		assertEquals(expected, MergeSort.sortAndCount(ib, l, r), at);
+		assertArrayEquals(isorted, ib, at);
+	}
+
+	@Test
+	void wholeArrayCounts() {
+		final int[] a = {2, 5, 8, 1, 3, 9};
+		assertEquals(5, MergeSort.inversionCount(a));
+		assertEquals(5, MergeSort.sortAndCount(a));
+		assertArrayEquals(new int[]{1, 2, 3, 5, 8, 9}, a);
+
+		final long[] b = {2, 5, 8, 1, 3, 9};
+		assertEquals(5, MergeSort.inversionCount(b));
+		assertEquals(5, MergeSort.sortAndCount(b));
+		assertArrayEquals(new long[]{1, 2, 3, 5, 8, 9}, b);
+	}
 }

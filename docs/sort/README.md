@@ -47,7 +47,7 @@
     - 小さな配列や、ほぼソート済みの配列に効率的
     - オンラインアルゴリズム（データが逐次的に到着する場合に適している）
     - 安定ソート
-    - 入力を変更せずに転倒数を数える`inversionCount`がある
+    - 転倒数を数える`inversionCount`と、並べ替えも行う`sortAndCount`がある
 - **時間計算量**: $\mathcal{O}(n^2)$（最悪）、$\mathcal{O}(n)$（ほぼソート済みの場合）
 - **空間計算量**: $\mathcal{O}(1)$（`inversionCount`はコピーのため$\mathcal{O}(n)$）
 - **利用例**: [InsertionSortExample.java](../../test/example/sort/InsertionSortExample.java)
@@ -60,6 +60,7 @@
     - 安定ソート
     - 大きな配列に効率的
     - 予測可能なパフォーマンス（最悪でも$\mathcal{O}(n \log n)$）
+    - 転倒数を数える`inversionCount`と、並べ替えも行う`sortAndCount`がある
 - **時間計算量**: $\mathcal{O}(n \log n)$（最悪）、$\mathcal{O}(n)$（整列済みの場合）
 - **空間計算量**: $\mathcal{O}(n)$
 - **利用例**: [MergeSortExample.java](../../test/example/sort/MergeSortExample.java)

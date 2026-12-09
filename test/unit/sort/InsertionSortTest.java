@@ -11,12 +11,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 final class InsertionSortTest extends SortContract {
 
-	private static long naiveInversions(final long[] a) {
-		long cnt = 0;
-		for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (a[i] > a[j]) cnt++;
-		return cnt;
-	}
-
 	Map<String, Consumer<int[]>> sorters() {
 		return Map.ofEntries(
 				Map.entry("sort(int[])", (Consumer<int[]>) InsertionSort::sort),
@@ -49,24 +43,42 @@ final class InsertionSortTest extends SortContract {
 	}
 
 	@RepeatedTest(100)
-	void inversionCountMatchesNaiveAndKeepsInput(final RepetitionInfo info) {
-		final Random random = new Random(info.getCurrentRepetition());
-		final long[] a = random.longs(random.nextInt(40), -20, 20).toArray();
-		final String at = Arrays.toString(a);
-		final long expected = naiveInversions(a);
-		final long[] l = a.clone();
-		assertEquals(expected, InsertionSort.inversionCount(l), at);
-		assertArrayEquals(a, l, at);
+	void countsMatchNaive(final RepetitionInfo info) {
+		final Random random = new Random(3000 + info.getCurrentRepetition());
+		final int n = random.nextInt(1, 40), l = random.nextInt(n + 1), r = l + random.nextInt(n - l + 1);
+		final long[] a = random.longs(n, -20, 20).toArray();
+		final int[] ia = Arrays.stream(a).mapToInt(Math::toIntExact).toArray();
+		final String at = Arrays.toString(a) + " [" + l + ", " + r + ")";
 
-		final int[] i = Arrays.stream(a).mapToInt(Math::toIntExact).toArray();
-		assertEquals(expected, InsertionSort.inversionCount(i), at);
-		assertArrayEquals(a, Arrays.stream(i).asLongStream().toArray(), at);
+		long expected = 0;
+		for (int i = l; i < r; i++) for (int j = i + 1; j < r; j++) if (a[i] > a[j]) expected++;
+		final long[] sorted = a.clone();
+		Arrays.sort(sorted, l, r);
+		final int[] isorted = Arrays.stream(sorted).mapToInt(Math::toIntExact).toArray();
+
+		final long[] b = a.clone();
+		assertEquals(expected, InsertionSort.inversionCount(b, l, r), at);
+		assertArrayEquals(a, b, at);
+		assertEquals(expected, InsertionSort.sortAndCount(b, l, r), at);
+		assertArrayEquals(sorted, b, at);
+
+		final int[] ib = ia.clone();
+		assertEquals(expected, InsertionSort.inversionCount(ib, l, r), at);
+		assertArrayEquals(ia, ib, at);
+		assertEquals(expected, InsertionSort.sortAndCount(ib, l, r), at);
+		assertArrayEquals(isorted, ib, at);
 	}
 
 	@Test
-	void inversionCountOfRangeCountsOnlyTheRange() {
-		final int[] a = {9, 3, 2, 1, 0};
-		assertEquals(3, InsertionSort.inversionCount(a, 1, 4));
-		assertArrayEquals(new int[]{9, 3, 2, 1, 0}, a);
+	void wholeArrayCounts() {
+		final int[] a = {2, 5, 8, 1, 3, 9};
+		assertEquals(5, InsertionSort.inversionCount(a));
+		assertEquals(5, InsertionSort.sortAndCount(a));
+		assertArrayEquals(new int[]{1, 2, 3, 5, 8, 9}, a);
+
+		final long[] b = {2, 5, 8, 1, 3, 9};
+		assertEquals(5, InsertionSort.inversionCount(b));
+		assertEquals(5, InsertionSort.sortAndCount(b));
+		assertArrayEquals(new long[]{1, 2, 3, 5, 8, 9}, b);
 	}
 }

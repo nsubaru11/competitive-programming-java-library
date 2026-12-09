@@ -39,25 +39,48 @@ public class InsertionSort {
 		}
 	}
 
+	/**
+	 * 配列全体の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
+	 */
 	public static long inversionCount(final int[] a) {
 		return inversionCount(a, 0, a.length);
 	}
 
+	/**
+	 * 半開区間 [l, r) の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
+	 */
 	public static long inversionCount(final int[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
-		return sortAndCount(Arrays.copyOfRange(a, l, r), 0, r - l);
+		return sortAndCount(Arrays.copyOfRange(a, l, r));
 	}
 
+	/**
+	 * 配列全体の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
+	 */
 	public static long inversionCount(final long[] a) {
 		return inversionCount(a, 0, a.length);
 	}
 
+	/**
+	 * 半開区間 [l, r) の転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返します。a は変更しません。
+	 */
 	public static long inversionCount(final long[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
-		return sortAndCount(Arrays.copyOfRange(a, l, r), 0, r - l);
+		return sortAndCount(Arrays.copyOfRange(a, l, r));
 	}
 
-	static long sortAndCount(final int[] a, final int l, final int r) {
+	/**
+	 * 配列全体を昇順に並べ替え、並べ替え前の転倒数を返します。
+	 */
+	public static long sortAndCount(final int[] a) {
+		return sortAndCount(a, 0, a.length);
+	}
+
+	/**
+	 * 半開区間 [l, r) を昇順に並べ替え、並べ替え前の転倒数を返します。
+	 */
+	public static long sortAndCount(final int[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
 		long cnt = 0;
 		for (int i = l + 1; i < r; i++) {
 			int j = i;
@@ -72,7 +95,18 @@ public class InsertionSort {
 		return cnt;
 	}
 
-	static long sortAndCount(final long[] a, final int l, final int r) {
+	/**
+	 * 配列全体を昇順に並べ替え、並べ替え前の転倒数を返します。
+	 */
+	public static long sortAndCount(final long[] a) {
+		return sortAndCount(a, 0, a.length);
+	}
+
+	/**
+	 * 半開区間 [l, r) を昇順に並べ替え、並べ替え前の転倒数を返します。
+	 */
+	public static long sortAndCount(final long[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
 		long cnt = 0;
 		for (int i = l + 1; i < r; i++) {
 			int j = i;
