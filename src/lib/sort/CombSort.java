@@ -31,27 +31,6 @@ public final class CombSort {
 		}
 	}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。間隔を調整しない版です。
-	 */
-	public static void basicSort(final int[] a) {
-		final int n = a.length;
-		int gap = n;
-		boolean sorted = false;
-		while (gap > 1 || !sorted) {
-			gap = (int) (gap / SHRINK_FACTOR);
-			if (gap < 1) gap = 1;
-
-			sorted = true;
-			for (int i = 0; i + gap < n; i++) {
-				if (a[i] > a[i + gap]) {
-					swap(a, i, i + gap);
-					sorted = false;
-				}
-			}
-		}
-	}
-
 	private static void swap(final int[] a, final int i, final int j) {
 		final int tmp = a[i];
 		a[i] = a[j];

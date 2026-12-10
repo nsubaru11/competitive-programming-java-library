@@ -22,21 +22,6 @@ public final class GnomeSort {
 		}
 	}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。戻ったあとは、1つずつ進みます。
-	 */
-	public static void basicSort(final int[] a) {
-		final int n = a.length;
-		for (int i = 0; i < n - 1; ) {
-			if (a[i] > a[i + 1]) {
-				swap(a, i, i + 1);
-				i = i > 1 ? i - 1 : 0;
-			} else {
-				i++;
-			}
-		}
-	}
-
 	private static void swap(final int[] a, final int i, final int j) {
 		final int tmp = a[i];
 		a[i] = a[j];

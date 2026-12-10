@@ -6,7 +6,7 @@
 
 ## 共通の規則
 
-- メソッド名は `sort` です。同じクラスに別の版があるときは、`basicSort`・`doubleEndedSort` のように区別します。
+- メソッド名は `sort` です。同じクラスに別の版があるときは、`doubleEndedSort` のように区別します。
 - 1つの配列を受け取るメソッドの引数は `a`、範囲の引数は `l`、`r` で、範囲は半開区間 `[l, r)` です。
 - `sort` は入力配列を直接変更します。
 - 範囲指定と `long[]` に対応するのは、`InsertionSort` と `MergeSort` です。`QuickSort` は `int[]` の範囲指定に対応します。ほかの比較用のクラスは、`int[]` の配列全体だけを扱います。
@@ -21,10 +21,10 @@
 | [QuickSort](./QuickSort.md)         | `sort`                                       | 分割による整列の比較           | [QuickSort](../../src/lib/sort/QuickSort.java)         | [Example](../../test/example/sort/QuickSortExample.java)     | [Unit](../../test/unit/sort/QuickSortTest.java)     |
 | [HeapSort](./HeapSort.md)           | `sort`                                       | 追加の配列を使わない整列の比較 | [HeapSort](../../src/lib/sort/HeapSort.java)           | [Example](../../test/example/sort/HeapSortExample.java)      | [Unit](../../test/unit/sort/HeapSortTest.java)      |
 | [ShellSort](./ShellSort.md)         | `sort`                                       | 間隔列による挿入ソートの比較   | [ShellSort](../../src/lib/sort/ShellSort.java)         | [Example](../../test/example/sort/ShellSortExample.java)     | [Unit](../../test/unit/sort/ShellSortTest.java)     |
-| [CombSort](./CombSort.md)           | `sort` `basicSort`                           | 間隔を縮める交換ソート         | [CombSort](../../src/lib/sort/CombSort.java)           | [Example](../../test/example/sort/CombSortExample.java)      | [Unit](../../test/unit/sort/CombSortTest.java)      |
-| [BubbleSort](./BubbleSort.md)       | `sort` `basicSort`                           | 隣り合う要素の交換             | [BubbleSort](../../src/lib/sort/BubbleSort.java)       | [Example](../../test/example/sort/BubbleSortExample.java)    | [Unit](../../test/unit/sort/BubbleSortTest.java)    |
+| [CombSort](./CombSort.md)           | `sort`                                       | 間隔を縮める交換ソート         | [CombSort](../../src/lib/sort/CombSort.java)           | [Example](../../test/example/sort/CombSortExample.java)      | [Unit](../../test/unit/sort/CombSortTest.java)      |
+| [BubbleSort](./BubbleSort.md)       | `sort`                                       | 隣り合う要素の交換             | [BubbleSort](../../src/lib/sort/BubbleSort.java)       | [Example](../../test/example/sort/BubbleSortExample.java)    | [Unit](../../test/unit/sort/BubbleSortTest.java)    |
 | [ShakerSort](./ShakerSort.md)       | `sort`                                       | 双方向の交換                   | [ShakerSort](../../src/lib/sort/ShakerSort.java)       | [Example](../../test/example/sort/ShakerSortExample.java)    | [Unit](../../test/unit/sort/ShakerSortTest.java)    |
-| [GnomeSort](./GnomeSort.md)         | `sort` `basicSort`                           | 1つの位置を前後に動かす整列    | [GnomeSort](../../src/lib/sort/GnomeSort.java)         | [Example](../../test/example/sort/GnomeSortExample.java)     | [Unit](../../test/unit/sort/GnomeSortTest.java)     |
+| [GnomeSort](./GnomeSort.md)         | `sort`                                       | 1つの位置を前後に動かす整列    | [GnomeSort](../../src/lib/sort/GnomeSort.java)         | [Example](../../test/example/sort/GnomeSortExample.java)     | [Unit](../../test/unit/sort/GnomeSortTest.java)     |
 | [SelectionSort](./SelectionSort.md) | `sort` `doubleEndedSort`                     | 交換の回数が少ない整列         | [SelectionSort](../../src/lib/sort/SelectionSort.java) | [Example](../../test/example/sort/SelectionSortExample.java) | [Unit](../../test/unit/sort/SelectionSortTest.java) |
 | [OddEvenSort](./OddEvenSort.md)     | `sort`                                       | 偶数と奇数の組を交互に比較     | [OddEvenSort](../../src/lib/sort/OddEvenSort.java)     | [Example](../../test/example/sort/OddEvenSortExample.java)   | [Unit](../../test/unit/sort/OddEvenSortTest.java)   |
 
