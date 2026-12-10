@@ -12,36 +12,126 @@ public final class HeapSort {
 	 */
 	public static void sort(final int[] a) {
 		final int n = a.length;
-		for (int i = 0; i < n; i++) {
-			int child = i;
-			int parent = (i - 1) >> 1;
-			while (child > 0 && a[parent] < a[child]) {
-				swap(a, child, parent);
-				child = parent;
-				parent = (child - 1) >> 1;
-			}
+		if (n <= 32) {
+			InsertionSort.sort(a);
+			return;
+		}
+		final int quarter = (n + 2) >> 2;
+		for (int i = quarter - 1; i >= 0; i--) {
+			shiftDown(a, i, a[i], n);
 		}
 		for (int i = 0; i < n; i++) {
 			final int end = n - i - 1;
-			swap(a, 0, end);
-			int parent = 0;
-			while (true) {
-				int child = ((parent + 1) << 1) - 1;
-				if (child >= end) break;
-				if (child + 1 < end && a[child] < a[child + 1]) child++;
-				if (a[parent] < a[child]) {
-					swap(a, parent, child);
-					parent = child;
-				} else {
-					break;
-				}
-			}
+			final int v = a[end];
+			a[end] = a[0];
+			shiftDownBottomUp(a, v, end);
 		}
 	}
 
-	private static void swap(final int[] a, final int i, final int j) {
-		final int tmp = a[i];
-		a[i] = a[j];
-		a[j] = tmp;
+	/**
+	 * 配列全体を昇順に並べ替えます。
+	 */
+	public static void sort(final long[] a) {
+		final int n = a.length;
+		if (n <= 32) {
+			InsertionSort.sort(a);
+			return;
+		}
+		final int quarter = (n + 2) >> 2;
+		for (int i = quarter - 1; i >= 0; i--) {
+			shiftDown(a, i, a[i], n);
+		}
+		for (int i = 0; i < n; i++) {
+			final int end = n - i - 1;
+			final long v = a[end];
+			a[end] = a[0];
+			shiftDownBottomUp(a, v, end);
+		}
+	}
+
+	private static void shiftDown(final int[] a, int p, final int v, final int n) {
+		final int quarter = (n + 2) >> 2;
+		while (p < quarter) {
+			final int j = maxIdx(a, p << 2 | 1, n);
+			if (v >= a[j]) break;
+			a[p] = a[j];
+			p = j;
+		}
+		a[p] = v;
+	}
+
+	private static void shiftDown(final long[] a, int p, final long v, final int n) {
+		final int quarter = (n + 2) >> 2;
+		while (p < quarter) {
+			final int j = maxIdx(a, p << 2 | 1, n);
+			if (v >= a[j]) break;
+			a[p] = a[j];
+			p = j;
+		}
+		a[p] = v;
+	}
+
+	private static void shiftDownBottomUp(final int[] a, final int v, final int n) {
+		int p = 0;
+		final int quarter = (n + 2) >> 2;
+		while (p < quarter) {
+			final int j = maxIdx(a, p << 2 | 1, n);
+			a[p] = a[j];
+			p = j;
+		}
+		while (p > 0) {
+			final int parent = (p - 1) >> 2;
+			if (a[parent] >= v) break;
+			a[p] = a[parent];
+			p = parent;
+		}
+		a[p] = v;
+	}
+
+	private static void shiftDownBottomUp(final long[] a, final long v, final int n) {
+		int p = 0;
+		final int quarter = (n + 2) >> 2;
+		while (p < quarter) {
+			final int j = maxIdx(a, p << 2 | 1, n);
+			a[p] = a[j];
+			p = j;
+		}
+		while (p > 0) {
+			final int parent = (p - 1) >> 2;
+			if (a[parent] >= v) break;
+			a[p] = a[parent];
+			p = parent;
+		}
+		a[p] = v;
+	}
+
+	private static int maxIdx(final int[] a, final int i, final int n) {
+		int maxIdx = i;
+		if (i + 3 < n) {
+			if (a[maxIdx] < a[i + 1]) maxIdx = i + 1;
+			if (a[maxIdx] < a[i + 2]) maxIdx = i + 2;
+			if (a[maxIdx] < a[i + 3]) maxIdx = i + 3;
+		} else if (i + 2 < n) {
+			if (a[maxIdx] < a[i + 1]) maxIdx = i + 1;
+			if (a[maxIdx] < a[i + 2]) maxIdx = i + 2;
+		} else if (i + 1 < n) {
+			if (a[maxIdx] < a[i + 1]) maxIdx = i + 1;
+		}
+		return maxIdx;
+	}
+
+	private static int maxIdx(final long[] a, final int i, final int n) {
+		int maxIdx = i;
+		if (i + 3 < n) {
+			if (a[maxIdx] < a[i + 1]) maxIdx = i + 1;
+			if (a[maxIdx] < a[i + 2]) maxIdx = i + 2;
+			if (a[maxIdx] < a[i + 3]) maxIdx = i + 3;
+		} else if (i + 2 < n) {
+			if (a[maxIdx] < a[i + 1]) maxIdx = i + 1;
+			if (a[maxIdx] < a[i + 2]) maxIdx = i + 2;
+		} else if (i + 1 < n) {
+			if (a[maxIdx] < a[i + 1]) maxIdx = i + 1;
+		}
+		return maxIdx;
 	}
 }
