@@ -24,9 +24,9 @@ final class HeapSortTest extends SortContract {
 
 	@Test
 	void everySizeAroundTheHeapPath() {
-		// 32要素以下は挿入ソートになるので、ヒープを作る大きさを1つずつ検査する
+		// 256要素以下は挿入ソートになるので、ヒープを作る大きさを1つずつ検査する
 		final Random random = new Random(1);
-		for (int n = 30; n <= 200; n++) {
+		for (int n = 250; n <= 420; n++) {
 			final long[] a = random.longs(n, -50, 50).toArray();
 			final int[] b = Arrays.stream(a).mapToInt(Math::toIntExact).toArray();
 			final String at = Arrays.toString(a);
