@@ -17,13 +17,21 @@ abstract class IndexedPriorityQueueContract {
 	static final Comparator<Long> CUSTOM = PriorityQueueContract.CUSTOM;
 
 	/**
+	 * コストと添字の両方を見る比較関数。コストを3で割った余りの小さい方が先で、同じなら添字の大きい方が先。
+	 */
+	static final Order INDEXED = (a, i, b, j) -> {
+		final int c = Long.compare(Math.floorMod(a, 3), Math.floorMod(b, 3));
+		return c != 0 ? c : Integer.compare(j, i);
+	};
+
+	/**
 	 * キュー内の添字のうち、except を除いて最も優先されるものを返す。コストが同順位なら添字の小さい方。なければ -1。
 	 */
-	private static int best(final int[] state, final long[] cost, final Comparator<Long> order, final int except) {
+	private static int best(final int[] state, final long[] cost, final Order order, final int except) {
 		int res = -1;
 		for (int i = 0; i < state.length; i++) {
 			if (state[i] != 1 || i == except) continue;
-			if (res < 0 || order.compare(cost[i], cost[res]) < 0) res = i;
+			if (res < 0 || order.compare(cost[i], i, cost[res], res) < 0) res = i;
 		}
 		return res;
 	}
@@ -42,6 +50,11 @@ abstract class IndexedPriorityQueueContract {
 	 */
 	abstract Target createWithComparator(int n);
 
+	/**
+	 * 比較順を {@link #INDEXED} とする。
+	 */
+	abstract Target createWithIndexedComparator(int n);
+
 	abstract Target create(long[] costs, boolean descending);
 
 	abstract Target createWithComparator(long[] costs);
@@ -52,9 +65,15 @@ abstract class IndexedPriorityQueueContract {
 	void matchesNaive(final RepetitionInfo info) {
 		final long seed = info.getCurrentRepetition();
 		final Random random = new Random(seed);
-		final int n = 1 + random.nextInt(12), kind = random.nextInt(3);
-		final Comparator<Long> order = kind == 0 ? Comparator.naturalOrder() : kind == 1 ? Comparator.reverseOrder() : CUSTOM;
-		final Target q = kind == 2 ? createWithComparator(n) : create(n, kind == 1);
+		final boolean large = seed % 4 == 0;
+		final int n = 1 + random.nextInt(large ? 150 : 12), kind = random.nextInt(4);
+		final Order order = switch (kind) {
+			case 0 -> (a, i, b, j) -> Long.compare(a, b);
+			case 1 -> (a, i, b, j) -> Long.compare(b, a);
+			case 2 -> (a, i, b, j) -> CUSTOM.compare(a, b);
+			default -> INDEXED;
+		};
+		final Target q = kind == 2 ? createWithComparator(n) : kind == 3 ? createWithIndexedComparator(n) : create(n, kind == 1);
 		// 0: 未追加、1: キュー内、2: 取り出し済み
 		final int[] state = new int[n];
 		final long[] cost = new long[n];
@@ -76,7 +95,7 @@ abstract class IndexedPriorityQueueContract {
 				.add("relax", 2, (r, at) -> {
 					final int i = r.nextInt(n);
 					final long c = r.nextInt(-20, 20);
-					final boolean expected = state[i] == 0 || state[i] == 1 && order.compare(c, cost[i]) < 0;
+					final boolean expected = state[i] == 0 || state[i] == 1 && order.compare(c, i, cost[i], i) < 0;
 					assertEquals(expected, q.relax(i, c), at);
 					if (expected) {
 						state[i] = 1;
@@ -87,6 +106,16 @@ abstract class IndexedPriorityQueueContract {
 					final int best = best(state, cost, order, -1);
 					assertEquals(best, q.pollIndexOrDefault(-1), at);
 					if (best >= 0) state[best] = 2;
+				})
+				.add("replaceTop", (r, at) -> {
+					final int best = best(state, cost, order, -1);
+					final long c = r.nextInt(-20, 20);
+					if (best < 0) {
+						assertThrows(NoSuchElementException.class, () -> q.replaceTop(c), at);
+						return;
+					}
+					assertEquals(cost[best], q.replaceTop(c), at);
+					cost[best] = c;
 				})
 				.add("remove", (r, at) -> {
 					final int i = r.nextInt(n);
@@ -105,7 +134,12 @@ abstract class IndexedPriorityQueueContract {
 					assertEquals(state[i] != 0 ? cost[i] : -999, q.getCostOrDefault(i, -999), at);
 					assertEquals(Arrays.stream(state).filter(s -> s == 1).count(), q.size(), at);
 				})
-				.run(seed, random, 400);
+				.run(seed, random, large ? 1500 : 400);
+	}
+
+	@FunctionalInterface
+	interface Order {
+		int compare(long a, int i, long b, int j);
 	}
 
 	interface Target {
@@ -159,7 +193,11 @@ abstract class IndexedPriorityQueueContract {
 
 		int pollIndexOrDefault(int defaultIndex);
 
+		long replaceTop(long c);
+
 		boolean remove(int i);
+
+		Object fill(long c);
 
 		Object setAll(IntToLongFunction init);
 
@@ -302,6 +340,22 @@ abstract class IndexedPriorityQueueContract {
 		}
 
 		@Test
+		void replaceTopChangesOnlyTheTop() {
+			final Target q = create(4);
+			assertThrows(NoSuchElementException.class, () -> q.replaceTop(1));
+			q.add(0, 5);
+			q.add(1, 3);
+			q.add(2, 4);
+			assertEquals(3L, q.replaceTop(9));
+			assertEquals(2, q.peekIndex());
+			assertEquals(9L, q.get(1));
+			assertEquals(4L, q.replaceTop(-1));
+			assertEquals(2, q.peekIndex());
+			assertEquals(3, q.size());
+			assertPollIndices(q, 2, 0, 1);
+		}
+
+		@Test
 		void pollAndRemove() {
 			final Target q = create(3);
 			q.add(0, 5);
@@ -322,6 +376,20 @@ abstract class IndexedPriorityQueueContract {
 
 	@Nested
 	class Bulk {
+
+		@Test
+		void fillPutsAllIndicesWithTheSameCost() {
+			final Target q = create(4);
+			q.add(2, 9);
+			q.poll();
+			q.fill(7);
+			assertEquals(4, q.size());
+			for (int i = 0; i < 4; i++) assertEquals(7L, q.get(i));
+			assertPollIndices(q, 0, 1, 2, 3);
+			q.fill(1);
+			assertEquals(4, q.size(), "取り出し済みになっていても入れ直す");
+			assertEquals(1L, q.peek());
+		}
 
 		@Test
 		void setAllAndClear() {

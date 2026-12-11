@@ -3,18 +3,21 @@ package lib.ds.priorityqueue;
 import java.util.*;
 import java.util.function.*;
 
+import lib.util.function.*;
+
 /**
  * 添字 {@code 0 <= i < n} に T のコストを対応付ける優先度キュー。Dijkstra 法などで、添字ごとのコストを更新しながら優先されるものから取り出す用途に使う。
- * n は構築時に決め、添字の範囲は検査しない。Comparator を省略すると自然順序（降順を指定した場合は逆順）で比較し、null はコストにしない。コストが同順位の添字は、添字の小さい方を先に取り出す。
+ * n は構築時に決め、添字の範囲は検査しない。比較関数を省略すると自然順序（降順を指定した場合は逆順）で比較し、null はコストにしない。Comparator のほか、添字も受け取る ObjIntComparator を指定できる。コストが同順位の添字は、添字の小さい方を先に取り出す。
  * 各添字は「未追加」「キュー内」「取り出し済み」のいずれかの状態を持つ。poll 系と remove で取り出した添字は取り出し済みになり、clear で全添字が未追加に戻る。
  * 空の peek・poll 系は NoSuchElementException を投げ、OrDefault 系は指定した既定値を返す。走査と toString はキュー内のコストを内部配列の順に返す。
+ * 内部は4分ヒープ。
  *
  * @param <T> コスト型
  */
 @SuppressWarnings("unchecked")
 public final class IndexedPriorityQueue<T> implements Iterable<T> {
 	public final int indexCount;
-	private final Comparator<? super T> comparator;
+	private final ObjIntComparator<? super T> comparator;
 	private final int[] heap, position;
 	private final T[] cost;
 	private int size, unsortedCount, stamp;
@@ -28,6 +31,13 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 	}
 
 	public IndexedPriorityQueue(final int n, final Comparator<? super T> comparator) {
+		this(n, adapt(comparator));
+	}
+
+	/**
+	 * コストと添字の両方を見る比較関数で構築する。比較関数が 0 を返したときは、添字の小さい方を先に取り出す。
+	 */
+	public IndexedPriorityQueue(final int n, final ObjIntComparator<? super T> comparator) {
 		this.comparator = Objects.requireNonNull(comparator);
 		indexCount = n;
 		heap = new int[n];
@@ -48,6 +58,10 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 	}
 
 	public IndexedPriorityQueue(final T[] costs, final Comparator<? super T> comparator) {
+		this(costs, adapt(comparator));
+	}
+
+	public IndexedPriorityQueue(final T[] costs, final ObjIntComparator<? super T> comparator) {
 		this(costs.length, comparator);
 		System.arraycopy(costs, 0, cost, 0, costs.length);
 		build();
@@ -65,6 +79,10 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 	}
 
 	public IndexedPriorityQueue(final Collection<? extends T> costs, final Comparator<? super T> comparator) {
+		this(costs, adapt(comparator));
+	}
+
+	public IndexedPriorityQueue(final Collection<? extends T> costs, final ObjIntComparator<? super T> comparator) {
 		this(costs.size(), comparator);
 		final Iterator<? extends T> it = costs.iterator();
 		for (int i = 0; i < indexCount; i++) cost[i] = it.next();
@@ -84,6 +102,11 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 
 	private static <T> Comparator<? super T> naturalComparator(final boolean isDescendingOrder) {
 		return isDescendingOrder ? (Comparator<? super T>) Comparator.reverseOrder() : (Comparator<? super T>) Comparator.naturalOrder();
+	}
+
+	private static <T> ObjIntComparator<T> adapt(final Comparator<? super T> comparator) {
+		Objects.requireNonNull(comparator);
+		return (a, i, b, j) -> comparator.compare(a, b);
 	}
 
 	/**
@@ -180,7 +203,10 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 	public int peekSecondIndex() {
 		if (size < 2) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();
-		return size == 2 || precedes(heap[1], heap[2]) ? heap[1] : heap[2];
+		int best = 1;
+		final int end = Math.min(5, size);
+		for (int j = 2; j < end; j++) if (precedes(heap[j], heap[best])) best = j;
+		return heap[best];
 	}
 
 	public int peekSecondIndexOrDefault(final int defaultIndex) {
@@ -195,7 +221,7 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 			append(i, c);
 			return true;
 		}
-		final int order = comparator.compare(c, cost[i]);
+		final int order = comparator.compare(c, i, cost[i], i);
 		cost[i] = c;
 		if (order == 0) return false;
 		final int p = position[i], sortedSize = size - unsortedCount;
@@ -224,7 +250,7 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 			append(i, c);
 			return true;
 		}
-		if (comparator.compare(c, cost[i]) >= 0) return false;
+		if (comparator.compare(c, i, cost[i], i) >= 0) return false;
 		final int p = position[i];
 		cost[i] = c;
 		if (p < size - unsortedCount) siftUp(i, p);
@@ -259,6 +285,19 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 	}
 
 	/**
+	 * 最優先の添字のコストを c に置き換え、置き換える前のコストを返す。poll と set を続けて呼ぶより速い。
+	 */
+	public T replaceTop(final T c) {
+		if (isEmpty()) throw new NoSuchElementException();
+		if (unsortedCount > 0) ensureHeapProperty();
+		final int i = heap[0];
+		final T old = cost[i];
+		cost[i] = c;
+		siftDown(i, 0, size);
+		return old;
+	}
+
+	/**
 	 * 添字 i がキュー内にあれば取り出し済みにして true、なければ false を返す。
 	 */
 	public boolean remove(final int i) {
@@ -276,6 +315,16 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 			else siftDown(j, p, size);
 		}
 		return true;
+	}
+
+	/**
+	 * 全添字の状態を消去し、全添字をコスト c でキューに入れる。
+	 */
+	public IndexedPriorityQueue<T> fill(final T c) {
+		clear();
+		Arrays.fill(cost, c);
+		build();
+		return this;
 	}
 
 	/**
@@ -322,7 +371,7 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 	}
 
 	private boolean precedes(final int i, final int j) {
-		final int order = comparator.compare(cost[i], cost[j]);
+		final int order = comparator.compare(cost[i], i, cost[j], j);
 		return order < 0 || order == 0 && i < j;
 	}
 
@@ -380,12 +429,12 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 	}
 
 	private void heapify() {
-		for (int p = (size >> 1) - 1; p >= 0; p--) siftDown(heap[p], p, size);
+		for (int p = (size - 2) >> 2; p >= 0; p--) siftDown(heap[p], p, size);
 	}
 
 	private void siftUp(final int i, int p) {
 		while (p > 0) {
-			final int q = (p - 1) >> 1, j = heap[q];
+			final int q = (p - 1) >> 2, j = heap[q];
 			if (!precedes(i, j)) break;
 			heap[p] = j;
 			position[j] = p;
@@ -396,10 +445,11 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 	}
 
 	private void siftDown(final int i, int p, final int n) {
-		final int half = n >> 1;
-		while (p < half) {
-			int q = (p << 1) + 1;
-			if (q + 1 < n && precedes(heap[q + 1], heap[q])) q++;
+		int c;
+		while ((c = (p << 2) + 1) < n) {
+			int q = c;
+			final int end = Math.min(c + 4, n);
+			for (int k = c + 1; k < end; k++) if (precedes(heap[k], heap[q])) q = k;
 			final int j = heap[q];
 			if (precedes(i, j)) break;
 			heap[p] = j;

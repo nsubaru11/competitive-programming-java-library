@@ -41,5 +41,28 @@ public final class IntIndexedPriorityQueueExample {
 		// 取り出し済み
 		System.out.println(pq.containsIndex(1));
 		System.out.println(pq.hasCost(1));
+		System.out.println();
+
+		// 加算（出現回数の管理など。キュー内になければ、加えた値で登録する）
+		pq = new IntIndexedPriorityQueue(4, true);
+		pq.increment(2);
+		pq.increment(2);
+		pq.addCost(1, 5);
+		pq.decrement(1);
+		System.out.println(pq.get(2));
+		System.out.println(pq.get(1));
+		System.out.println(pq.peekIndex());
+		System.out.println();
+
+		// 先頭の置き換え
+		System.out.println(pq.replaceTop(0));
+		System.out.println(pq.peekIndex());
+		System.out.println();
+
+		// 添字も見る比較関数（コストが同じなら添字の大きい方を先に取り出す）
+		pq = new IntIndexedPriorityQueue(4, (int a, int i, int b, int j) -> a != b ? Integer.compare(a, b) : Integer.compare(j, i));
+		pq.fill(7);
+		System.out.println(pq.pollIndex());
+		System.out.println(java.util.Arrays.toString(pq.getCosts(-1)));
 	}
 }

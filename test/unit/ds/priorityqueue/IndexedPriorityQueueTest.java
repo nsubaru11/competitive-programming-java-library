@@ -5,6 +5,7 @@ import java.util.*;
 import org.junit.jupiter.api.*;
 
 import lib.ds.priorityqueue.*;
+import lib.util.function.*;
 
 import unit.support.*;
 
@@ -26,6 +27,10 @@ final class IndexedPriorityQueueTest extends IndexedPriorityQueueContract {
 
 	Target createWithComparator(final int n) {
 		return Adapter.of(Target.class, new IndexedPriorityQueue<>(n, CUSTOM));
+	}
+
+	Target createWithIndexedComparator(final int n) {
+		return Adapter.of(Target.class, new IndexedPriorityQueue<Long>(n, (ObjIntComparator<Long>) INDEXED::compare));
 	}
 
 	Target create(final long[] a, final boolean descending) {

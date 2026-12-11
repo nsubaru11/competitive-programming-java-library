@@ -3,7 +3,7 @@
 ## 概要
 
 `lib.util.function` は、標準ライブラリにないプリミティブ特化の汎用関数型インターフェースを提供します。
-引数の個数は `Binary`、`Ternary`、`Quaternary` で表し、型の並びだけで用途が決まる走査・通常変換に使用します。
+引数の個数は `Binary`、`Ternary`、`Quaternary` で表し、型の並びだけで用途が決まる走査・通常変換に使用します。`IntIntComparator`・`LongIntComparator`・`ObjIntComparator` は、値と添字の組を2つ比較する比較関数で、添字付き優先度キューが使います。
 
 ## クラス一覧
 
@@ -22,6 +22,9 @@
 | `IntTernaryToLongFunction` | `(int, int, int) -> long`       | —     | [IntTernaryToLongFunction](../../../src/lib/util/function/IntTernaryToLongFunction.java) | —      | [Unit](../../../test/unit/util/function/IntTernaryToLongFunctionTest.java) |
 | `IntComparator`            | `(int, int) -> int`             | —     | [IntComparator](../../../src/lib/util/function/IntComparator.java)                       | —      | [Unit](../../../test/unit/util/function/IntComparatorTest.java)            |
 | `LongComparator`           | `(long, long) -> int`           | —     | [LongComparator](../../../src/lib/util/function/LongComparator.java)                     | —      | [Unit](../../../test/unit/util/function/LongComparatorTest.java)           |
+| `IntIntComparator`         | `(int, int, int, int) -> int`   | —     | [IntIntComparator](../../../src/lib/util/function/IntIntComparator.java)                 | —      | [Unit](../../../test/unit/util/function/IntIntComparatorTest.java)         |
+| `LongIntComparator`        | `(long, int, long, int) -> int` | —     | [LongIntComparator](../../../src/lib/util/function/LongIntComparator.java)               | —      | [Unit](../../../test/unit/util/function/LongIntComparatorTest.java)        |
+| `ObjIntComparator`         | `(T, int, T, int) -> int`       | —     | [ObjIntComparator](../../../src/lib/util/function/ObjIntComparator.java)                 | —      | [Unit](../../../test/unit/util/function/ObjIntComparatorTest.java)         |
 
 ## インターフェース
 
@@ -40,6 +43,9 @@
 | [`IntTernaryToLongFunction`](../../../src/lib/util/function/IntTernaryToLongFunction.java) | `(int, int, int) -> long`       |
 | [`IntComparator`](../../../src/lib/util/function/IntComparator.java)                       | `(int, int) -> int`             |
 | [`LongComparator`](../../../src/lib/util/function/LongComparator.java)                     | `(long, long) -> int`           |
+| [`IntIntComparator`](../../../src/lib/util/function/IntIntComparator.java)                 | `(int, int, int, int) -> int`   |
+| [`LongIntComparator`](../../../src/lib/util/function/LongIntComparator.java)               | `(long, int, long, int) -> int` |
+| [`ObjIntComparator`](../../../src/lib/util/function/ObjIntComparator.java)                 | `(T, int, T, int) -> int`       |
 
 ## 命名方針
 

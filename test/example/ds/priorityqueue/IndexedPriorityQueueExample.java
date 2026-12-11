@@ -37,5 +37,15 @@ public final class IndexedPriorityQueueExample {
 			int i = pq.pollIndex();
 			System.out.println(i + " " + pq.getCost(i));
 		}
+		System.out.println();
+
+		// 添字も見る比較関数（コストが同じなら添字の大きい方を先に取り出す）
+		pq = new IndexedPriorityQueue<>(3, (String a, int i, String b, int j) -> a.equals(b) ? Integer.compare(j, i) : a.compareTo(b));
+		pq.fill("x");
+		System.out.println(pq.pollIndex());
+
+		// 先頭の置き換え
+		System.out.println(pq.replaceTop("a"));
+		System.out.println(pq.peekIndex());
 	}
 }
