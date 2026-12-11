@@ -10,6 +10,18 @@ public final class SorterExample {
 		// 配列
 		int[] a = {3, 1, 4, 1, 5, 9, 2, 6};
 
+		// 昇順ソート
+		int[] c = a.clone();
+		Sorter.sort(c);
+		System.out.println(Arrays.toString(c));
+		System.out.println();
+
+		// 半開区間 [1, 5) の昇順ソート
+		int[] d = a.clone();
+		Sorter.sort(d, 1, 5);
+		System.out.println(Arrays.toString(d));
+		System.out.println();
+
 		// 判定
 		System.out.println(Sorter.isSorted(a));
 		System.out.println();

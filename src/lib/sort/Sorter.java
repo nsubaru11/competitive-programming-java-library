@@ -8,8 +8,8 @@ import lib.util.*;
 /**
  * 整列と、整列に関する操作をまとめて提供します。
  *
- * <p>sort・argsort・permute・sortedDistinct・minSwapCount は未実装で、呼び出すと
- * UnsupportedOperationException を投げます。
+ * <p>連動ソート（2配列と {@code int[][]}・{@code long[][]}）・argsort・permute・sortedDistinct・minSwapCount は
+ * 未実装で、呼び出すと UnsupportedOperationException を投げます。
  */
 @SuppressWarnings("unused")
 public final class Sorter {
@@ -21,32 +21,45 @@ public final class Sorter {
 	 * 配列全体を昇順に並べ替えます。
 	 */
 	public static void sort(final int[] a) {
-		// TODO: 整列済みなら終了し、小さい配列は Arrays.sort、大きい配列は RadixSort で並べる
-		throw new UnsupportedOperationException("TODO");
+		sort(a, 0, a.length);
 	}
 
 	/**
-	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。
+	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。値の幅が要素数の半分より小さいときは {@link CountingSort}、
+	 * それ以外は {@link RadixSort} を使います。
 	 */
 	public static void sort(final int[] a, final int l, final int r) {
-		// TODO: sort(int[]) の範囲指定版を実装する
-		throw new UnsupportedOperationException("TODO");
+		Objects.checkFromToIndex(l, r, a.length);
+		final int n = r - l;
+		if (n <= RadixSort.INT_THRESHOLD) {
+			Arrays.sort(a, l, r);
+			return;
+		}
+		int i = l + 1;
+		while (i < r && a[i - 1] <= a[i]) i++;
+		if (i == r) return;
+		int min = a[l], max = a[i - 1];
+		for (; i < r; i++) {
+			final int v = a[i];
+			if (v < min) min = v;
+			else if (v > max) max = v;
+		}
+		if ((long) max - min < n >> 1) CountingSort.sort(a, l, r, min, max);
+		else RadixSort.sort(a, l, r);
 	}
 
 	/**
 	 * 配列全体を昇順に並べ替えます。
 	 */
 	public static void sort(final long[] a) {
-		// TODO: 整列済みなら終了し、小さい配列は Arrays.sort、大きい配列は RadixSort で並べる
-		throw new UnsupportedOperationException("TODO");
+		RadixSort.sort(a);
 	}
 
 	/**
 	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。
 	 */
 	public static void sort(final long[] a, final int l, final int r) {
-		// TODO: sort(long[]) の範囲指定版を実装する
-		throw new UnsupportedOperationException("TODO");
+		RadixSort.sort(a, l, r);
 	}
 	// endregion
 
@@ -99,7 +112,7 @@ public final class Sorter {
 	 * int[] を降順に並べ替えます。
 	 */
 	public static void descendingSort(final int[] a) {
-		Arrays.sort(a);
+		sort(a);
 		ArrayUtils.reverse(a);
 	}
 
@@ -107,7 +120,7 @@ public final class Sorter {
 	 * long[] を降順に並べ替えます。
 	 */
 	public static void descendingSort(final long[] a) {
-		Arrays.sort(a);
+		sort(a);
 		ArrayUtils.reverse(a);
 	}
 	// endregion

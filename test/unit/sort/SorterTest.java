@@ -3,6 +3,8 @@ package unit.sort;
 import java.util.*;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
 
 import lib.ds.arrays.*;
 import lib.sort.*;
@@ -10,7 +12,7 @@ import lib.sort.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Sorter の実装済みのメソッド（isSorted・descendingSort・inversionCount）を愚直解と照合する。未実装のメソッドは検査しない。
+ * Sorter の実装済みのメソッド（sort・descendingSort・isSorted・inversionCount）を愚直解と照合する。未実装のメソッドは検査しない。
  */
 final class SorterTest {
 
@@ -31,6 +33,52 @@ final class SorterTest {
 		final long[] a = random.longs(random.nextInt(0, 12), 0, 5).toArray();
 		if (random.nextBoolean()) Arrays.sort(a);
 		return a;
+	}
+
+	@Nested
+	class Sort {
+
+		// 値の幅は約2000なので、区間が1025要素から約4000要素なら基数ソート、それより長ければ int は計数ソートになる
+		@ParameterizedTest
+		@CsvSource({"0, 0, 0", "1, 0, 1", "40, 3, 30", "2000, 0, 2000", "2000, 100, 1900", "9000, 0, 9000", "9000, 100, 8900"})
+		void matchesArraysSort(final int n, final int l, final int r) {
+			final Random random = new Random(n + l);
+			final long[] a = random.longs(n, -1000, 1000).toArray();
+			final int[] i = Arrays.stream(a).mapToInt(Math::toIntExact).toArray();
+			final long[] whole = a.clone(), range = a.clone();
+			Arrays.sort(whole);
+			Arrays.sort(range, l, r);
+			final int[] wholeInts = Arrays.stream(whole).mapToInt(Math::toIntExact).toArray();
+			final int[] rangeInts = Arrays.stream(range).mapToInt(Math::toIntExact).toArray();
+
+			final long[] longWhole = a.clone(), longRange = a.clone();
+			Sorter.sort(longWhole);
+			Sorter.sort(longRange, l, r);
+			assertArrayEquals(whole, longWhole);
+			assertArrayEquals(range, longRange);
+
+			final int[] intWhole = i.clone(), intRange = i.clone();
+			Sorter.sort(intWhole);
+			Sorter.sort(intRange, l, r);
+			assertArrayEquals(wholeInts, intWhole);
+			assertArrayEquals(rangeInts, intRange);
+		}
+
+		// 整列済みの部分が長い入力。前者は最小値と最大値が後半に、後者は前半の両端にある
+		@ParameterizedTest
+		@CsvSource({"200, 800, 0, 1000", "0, 1000, 200, 800"})
+		void handlesLongSortedPrefix(final int headMin, final int headMax, final int tailMin, final int tailMax) {
+			final Random random = new Random(headMin + 1);
+			final int[] head = random.ints(3000, headMin, headMax).sorted().toArray();
+			final int[] a = Arrays.copyOf(head, 4000);
+			for (int i = head.length; i < a.length; i++) a[i] = random.nextInt(tailMin, tailMax);
+			for (final int l : new int[]{0, 100}) {
+				final int[] expected = a.clone(), actual = a.clone();
+				Arrays.sort(expected, l, a.length);
+				Sorter.sort(actual, l, a.length);
+				assertArrayEquals(expected, actual, "l=" + l);
+			}
+		}
 	}
 
 	@Nested

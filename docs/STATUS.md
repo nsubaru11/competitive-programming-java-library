@@ -1,6 +1,6 @@
 # ライブラリ現状監査レポート
 
-監査基準日: 2026-09-05（件数と未作成クラスの一覧は2026-11-01に更新、`lib.sort` は2026-12-06に更新）
+監査基準日: 2026-09-05（件数と未作成クラスの一覧は2026-11-01に更新、`lib.sort` は2026-12-11に更新）
 
 配置更新（2026-10-25）: 検証用Javaソース110件を `test/example`（24件）、`test/unit`（14件）、`test/judge`（57件）、`test/benchmark`（15件）へ分離し、Check系をJudge系へ改名しました。下記の94件という集計と実行結果は過去の監査時点の記録であり、今回の移動後に再実行した結果ではありません。現行の配置・実行方法は [test/README.md](../test/README.md) を参照してください。
 
@@ -16,10 +16,10 @@
 | `lib.io`     | 6            | 6            | 0          | 0        |
 | `lib.math`   | 27           | 15           | 2          | 10       |
 | `lib.search` | 6            | 3            | 0          | 3        |
-| `lib.sort`   | 15           | 11           | 1          | 3        |
+| `lib.sort`   | 15           | 13           | 1          | 1        |
 | `lib.string` | 16           | 5            | 0          | 11       |
 | `lib.util`   | 21           | 20           | 1          | 0        |
-| **合計**     | **225**      | **158**      | **6**      | **61**   |
+| **合計**     | **225**      | **160**      | **6**      | **59**   |
 
 件数は2026-11-01時点のソースで数え直しています。以下の監査内容は、監査基準日の2026-09-05時点です。
 
@@ -33,7 +33,7 @@
 | [`Convolution`](../src/lib/math/polynomial/Convolution.java) | FFTが未実装。NTT、任意mod、AND / OR / XOR / GCD / LCM畳み込みと各種変換は利用可能 | `convolveFft`は正しい畳み込み結果を返しません。               |
 | [`DivideConquer`](../src/lib/util/DivideConquer.java)        | `inversionCount`のループ本体が空                                                  | 入力にかかわらず`0`を返します。                               |
 | [`IntTreap`](../src/lib/ds/set/IntTreap.java)                | `split*`は例外、`merge`はキー範囲が交差するとBST性を壊します。                    | 一般のsplit/merge用途には利用不可                             |
-| [`Sorter`](../src/lib/sort/Sorter.java)                      | `descendingSort`・`isSorted`・`inversionCount`以外が未実装                       | 未実装のメソッドは`UnsupportedOperationException`を投げます。 |
+| [`Sorter`](../src/lib/sort/Sorter.java)                      | 連動ソート、`argsort`、`permute`、`sortedDistinct`、`minSwapCount`が未実装        | 未実装のメソッドは`UnsupportedOperationException`を投げます。 |
 
 TODOのみのクラスは公開メソッドを持たない雛形であり、APIとしては利用できません。
 雛形がコンパイルに成功することとアルゴリズムが利用可能であることを区別してください。
@@ -89,10 +89,9 @@ Javaの`available()`は全入力長を保証せず、`read`もshort readを許�
 
 - `TernarySearch`、`GoldenSectionSearch`、`Newton`
 
-### ソート（3）
+### ソート（1）
 
 - 既存: `FordJohnson`
-- 今回追加: `CountingSort`、`RadixSort`
 
 ### 文字列（11）
 

@@ -2,48 +2,50 @@
 
 ## 概要
 
-整列と、整列に関する操作を置くモジュールです。整列と関連操作の入口は [`Sorter`](./Sorter.md) です。昇順ソートや連動ソートなど、`Sorter` の一部は未実装です。単一の配列を昇順に並べるだけなら、Java の標準ライブラリの `Arrays.sort` を使ってください。
+整列と、整列に関する操作を置くモジュールです。整列と関連操作の入口は [`Sorter`](./Sorter.md) です。連動ソートや添字順など、`Sorter` の一部は未実装です。単一の配列を昇順に並べるだけなら、Java の標準ライブラリの `Arrays.sort` を使ってください。大きい `int[]`・`long[]` は、基数ソートや計数ソートを使う `Sorter.sort` の方が速い場合があります。
 
 ## 共通の規則
 
 - メソッド名は `sort` です。同じクラスに別の版があるときは、`doubleEndedSort` のように区別します。
 - 1つの配列を受け取るメソッドの引数は `a`、範囲の引数は `l`、`r` で、範囲は半開区間 `[l, r)` です。
 - `sort` は入力配列を直接変更します。
-- 範囲指定と `long[]` に対応するのは、`InsertionSort` と `MergeSort` です。`QuickSort` は `int[]` の範囲指定に対応します。`HeapSort` は `int[]` と `long[]` の配列全体に対応します。ほかの比較用のクラスは、`int[]` の配列全体だけを扱います。
+- 範囲指定と `long[]` に対応するのは、`InsertionSort`、`MergeSort`、`RadixSort` です。`CountingSort` は `int[]` の範囲指定に対応します。`QuickSort` は `int[]` の範囲指定に対応します。`HeapSort` は `int[]` と `long[]` の配列全体に対応します。ほかの比較用のクラスは、`int[]` の配列全体だけを扱います。
 
 ## クラス一覧
 
-| クラス                              | 主なメソッド                                 | 用途                           | ソース                                                 | 利用例                                                       | テスト                                              |
-|-------------------------------------|----------------------------------------------|--------------------------------|--------------------------------------------------------|--------------------------------------------------------------|-----------------------------------------------------|
-| [Sorter](./Sorter.md)               | `descendingSort` `isSorted` `inversionCount` | 整列と、整列に関する操作の入口 | [Sorter](../../src/lib/sort/Sorter.java)               | [Example](../../test/example/sort/SorterExample.java)        | [Unit](../../test/unit/sort/SorterTest.java)        |
-| [InsertionSort](./InsertionSort.md) | `sort` `inversionCount` `sortAndCount`       | 小さい配列、ほぼ整列済みの配列 | [InsertionSort](../../src/lib/sort/InsertionSort.java) | [Example](../../test/example/sort/InsertionSortExample.java) | [Unit](../../test/unit/sort/InsertionSortTest.java) |
-| [MergeSort](./MergeSort.md)         | `sort` `inversionCount` `sortAndCount`       | 安定な整列、転倒数             | [MergeSort](../../src/lib/sort/MergeSort.java)         | [Example](../../test/example/sort/MergeSortExample.java)     | [Unit](../../test/unit/sort/MergeSortTest.java)     |
-| [QuickSort](./QuickSort.md)         | `sort`                                       | 分割による整列の比較           | [QuickSort](../../src/lib/sort/QuickSort.java)         | [Example](../../test/example/sort/QuickSortExample.java)     | [Unit](../../test/unit/sort/QuickSortTest.java)     |
-| [HeapSort](./HeapSort.md)           | `sort`                                       | 追加の配列を使わない整列の比較 | [HeapSort](../../src/lib/sort/HeapSort.java)           | [Example](../../test/example/sort/HeapSortExample.java)      | [Unit](../../test/unit/sort/HeapSortTest.java)      |
-| [ShellSort](./ShellSort.md)         | `sort`                                       | 間隔列による挿入ソートの比較   | [ShellSort](../../src/lib/sort/ShellSort.java)         | [Example](../../test/example/sort/ShellSortExample.java)     | [Unit](../../test/unit/sort/ShellSortTest.java)     |
-| [CombSort](./CombSort.md)           | `sort`                                       | 間隔を縮める交換ソート         | [CombSort](../../src/lib/sort/CombSort.java)           | [Example](../../test/example/sort/CombSortExample.java)      | [Unit](../../test/unit/sort/CombSortTest.java)      |
-| [BubbleSort](./BubbleSort.md)       | `sort`                                       | 隣り合う要素の交換             | [BubbleSort](../../src/lib/sort/BubbleSort.java)       | [Example](../../test/example/sort/BubbleSortExample.java)    | [Unit](../../test/unit/sort/BubbleSortTest.java)    |
-| [ShakerSort](./ShakerSort.md)       | `sort`                                       | 双方向の交換                   | [ShakerSort](../../src/lib/sort/ShakerSort.java)       | [Example](../../test/example/sort/ShakerSortExample.java)    | [Unit](../../test/unit/sort/ShakerSortTest.java)    |
-| [GnomeSort](./GnomeSort.md)         | `sort`                                       | 1つの位置を前後に動かす整列    | [GnomeSort](../../src/lib/sort/GnomeSort.java)         | [Example](../../test/example/sort/GnomeSortExample.java)     | [Unit](../../test/unit/sort/GnomeSortTest.java)     |
-| [SelectionSort](./SelectionSort.md) | `sort` `doubleEndedSort`                     | 交換の回数が少ない整列         | [SelectionSort](../../src/lib/sort/SelectionSort.java) | [Example](../../test/example/sort/SelectionSortExample.java) | [Unit](../../test/unit/sort/SelectionSortTest.java) |
-| [OddEvenSort](./OddEvenSort.md)     | `sort`                                       | 偶数と奇数の組を交互に比較     | [OddEvenSort](../../src/lib/sort/OddEvenSort.java)     | [Example](../../test/example/sort/OddEvenSortExample.java)   | [Unit](../../test/unit/sort/OddEvenSortTest.java)   |
+| クラス                              | 主なメソッド                                        | 用途                           | ソース                                                 | 利用例                                                       | テスト                                              |
+|-------------------------------------|-----------------------------------------------------|--------------------------------|--------------------------------------------------------|--------------------------------------------------------------|-----------------------------------------------------|
+| [Sorter](./Sorter.md)               | `sort` `descendingSort` `isSorted` `inversionCount` | 整列と、整列に関する操作の入口 | [Sorter](../../src/lib/sort/Sorter.java)               | [Example](../../test/example/sort/SorterExample.java)        | [Unit](../../test/unit/sort/SorterTest.java)        |
+| [InsertionSort](./InsertionSort.md) | `sort` `inversionCount` `sortAndCount`              | 小さい配列、ほぼ整列済みの配列 | [InsertionSort](../../src/lib/sort/InsertionSort.java) | [Example](../../test/example/sort/InsertionSortExample.java) | [Unit](../../test/unit/sort/InsertionSortTest.java) |
+| [MergeSort](./MergeSort.md)         | `sort` `inversionCount` `sortAndCount`              | 安定な整列、転倒数             | [MergeSort](../../src/lib/sort/MergeSort.java)         | [Example](../../test/example/sort/MergeSortExample.java)     | [Unit](../../test/unit/sort/MergeSortTest.java)     |
+| [QuickSort](./QuickSort.md)         | `sort`                                              | 分割による整列の比較           | [QuickSort](../../src/lib/sort/QuickSort.java)         | [Example](../../test/example/sort/QuickSortExample.java)     | [Unit](../../test/unit/sort/QuickSortTest.java)     |
+| [RadixSort](./RadixSort.md)         | `sort`                                              | 大きい整数配列の整列           | [RadixSort](../../src/lib/sort/RadixSort.java)         | [Example](../../test/example/sort/RadixSortExample.java)     | [Unit](../../test/unit/sort/RadixSortTest.java)     |
+| [CountingSort](./CountingSort.md)   | `sort`                                              | 値の幅が小さい整数配列の整列   | [CountingSort](../../src/lib/sort/CountingSort.java)   | [Example](../../test/example/sort/CountingSortExample.java)  | [Unit](../../test/unit/sort/CountingSortTest.java)  |
+| [HeapSort](./HeapSort.md)           | `sort`                                              | 追加の配列を使わない整列の比較 | [HeapSort](../../src/lib/sort/HeapSort.java)           | [Example](../../test/example/sort/HeapSortExample.java)      | [Unit](../../test/unit/sort/HeapSortTest.java)      |
+| [ShellSort](./ShellSort.md)         | `sort`                                              | 間隔列による挿入ソートの比較   | [ShellSort](../../src/lib/sort/ShellSort.java)         | [Example](../../test/example/sort/ShellSortExample.java)     | [Unit](../../test/unit/sort/ShellSortTest.java)     |
+| [CombSort](./CombSort.md)           | `sort`                                              | 間隔を縮める交換ソート         | [CombSort](../../src/lib/sort/CombSort.java)           | [Example](../../test/example/sort/CombSortExample.java)      | [Unit](../../test/unit/sort/CombSortTest.java)      |
+| [BubbleSort](./BubbleSort.md)       | `sort`                                              | 隣り合う要素の交換             | [BubbleSort](../../src/lib/sort/BubbleSort.java)       | [Example](../../test/example/sort/BubbleSortExample.java)    | [Unit](../../test/unit/sort/BubbleSortTest.java)    |
+| [ShakerSort](./ShakerSort.md)       | `sort`                                              | 双方向の交換                   | [ShakerSort](../../src/lib/sort/ShakerSort.java)       | [Example](../../test/example/sort/ShakerSortExample.java)    | [Unit](../../test/unit/sort/ShakerSortTest.java)    |
+| [GnomeSort](./GnomeSort.md)         | `sort`                                              | 1つの位置を前後に動かす整列    | [GnomeSort](../../src/lib/sort/GnomeSort.java)         | [Example](../../test/example/sort/GnomeSortExample.java)     | [Unit](../../test/unit/sort/GnomeSortTest.java)     |
+| [SelectionSort](./SelectionSort.md) | `sort` `doubleEndedSort`                            | 交換の回数が少ない整列         | [SelectionSort](../../src/lib/sort/SelectionSort.java) | [Example](../../test/example/sort/SelectionSortExample.java) | [Unit](../../test/unit/sort/SelectionSortTest.java) |
+| [OddEvenSort](./OddEvenSort.md)     | `sort`                                              | 偶数と奇数の組を交互に比較     | [OddEvenSort](../../src/lib/sort/OddEvenSort.java)     | [Example](../../test/example/sort/OddEvenSortExample.java)   | [Unit](../../test/unit/sort/OddEvenSortTest.java)   |
 
 ## 未実装のクラス
 
 | クラス                                               | 予定している内容                                  |
 |------------------------------------------------------|---------------------------------------------------|
-| [RadixSort](../../src/lib/sort/RadixSort.java)       | int / long を固定の基数で複数回に分けて並べる整列 |
-| [CountingSort](../../src/lib/sort/CountingSort.java) | 値の範囲が小さい整数の安定な整列                  |
 | [FordJohnson](../../src/lib/sort/FordJohnson.java)   | 比較の回数が少ないマージ挿入ソート                |
 
 ## 計算量の比較
 
-`n` は要素数です。安定は、同じ値の要素の順序が保たれることを指します。
+`n` は要素数、`k` は値の幅です。安定は、同じ値の要素の順序が保たれることを指します。
 
 | クラス                              | 安定 | 最良                    | 平均                    | 最悪                    | 追加の空間       |
 |-------------------------------------|------|-------------------------|-------------------------|-------------------------|------------------|
 | [InsertionSort](./InsertionSort.md) | ○    | $\mathcal{O}(n)$        | $\mathcal{O}(n^2)$      | $\mathcal{O}(n^2)$      | $\mathcal{O}(1)$ |
 | [MergeSort](./MergeSort.md)         | ○    | $\mathcal{O}(n)$        | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n)$ |
+| [RadixSort](./RadixSort.md)         | ○    | $\mathcal{O}(n)$        | $\mathcal{O}(n)$        | $\mathcal{O}(n)$        | $\mathcal{O}(n)$ |
+| [CountingSort](./CountingSort.md)   | —    | $\mathcal{O}(n + k)$    | $\mathcal{O}(n + k)$    | $\mathcal{O}(n + k)$    | $\mathcal{O}(k)$ |
 | [QuickSort](./QuickSort.md)         | ×    | $\mathcal{O}(n)$        | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n^2)$      | $\mathcal{O}(n)$ |
 | [HeapSort](./HeapSort.md)           | ×    | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n \log n)$ | $\mathcal{O}(n \log n)$ | $\mathcal{O}(1)$ |
 | [ShellSort](./ShellSort.md)         | ×    | $\mathcal{O}(n \log n)$ | —                       | $\mathcal{O}(n^2)$      | $\mathcal{O}(1)$ |

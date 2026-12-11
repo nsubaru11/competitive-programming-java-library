@@ -1,6 +1,6 @@
 # Sorter 利用ガイド
 
-> [`Sorter`](../../src/lib/sort/Sorter.java) は、整列と、整列に関する操作をまとめる static utility クラスです。現在実装しているのは、降順ソート、整列済みの判定、転倒数です。
+> [`Sorter`](../../src/lib/sort/Sorter.java) は、整列と、整列に関する操作をまとめる static utility クラスです。現在実装しているのは、昇順ソート、降順ソート、整列済みの判定、転倒数です。
 
 [← README: Sort](./README.md) · ソース: [Sorter.java](../../src/lib/sort/Sorter.java)
 
@@ -14,6 +14,7 @@
 
 ## 特徴
 
+- 昇順ソートは `int[]` / `long[]` の全体と半開区間に対応する。`int[]` は値の幅に応じて [`CountingSort`](./CountingSort.md) と [`RadixSort`](./RadixSort.md) を使い分ける
 - 降順ソートは `char[]` / `int[]` / `long[]` に対応
 - 整列済みの判定は `char[]` / `int[]` / `long[]` / `IntArray` / `LongArray` に対応
 - 転倒数は `int[]` / `long[]` に対応し、入力配列を変更しない
@@ -24,18 +25,22 @@
 - [`lib.util.ArrayUtils`](../ds/arrays/ArrayUtilsGuide.md)
 - [`lib.ds.arrays.IntArray`](../../src/lib/ds/arrays/IntArray.java)
 - [`lib.ds.arrays.LongArray`](../../src/lib/ds/arrays/LongArray.java)
+- [`lib.sort.CountingSort`](./CountingSort.md)
 - [`lib.sort.MergeSort`](./MergeSort.md)
+- [`lib.sort.RadixSort`](./RadixSort.md)
 
 ## API
 
 ### 実装済み
 
-| 種別   | シグネチャ                                                                          | 戻り値    | 説明                   |
-|--------|-------------------------------------------------------------------------------------|-----------|------------------------|
-| Method | `descendingSort(char[] a)` / `descendingSort(int[] a)` / `descendingSort(long[] a)` | `void`    | 配列を降順に並べ替える |
-| Method | `isSorted(char[] a)` / `isSorted(int[] a)` / `isSorted(long[] a)`                   | `boolean` | 広義昇順かを判定する   |
-| Method | `isSorted(IntArray a)` / `isSorted(LongArray a)`                                    | `boolean` | 配列インターフェース版 |
-| Method | `inversionCount(int[] a)` / `inversionCount(long[] a)`                              | `long`    | 転倒数                 |
+| 種別   | シグネチャ                                                                          | 戻り値    | 説明                       |
+|--------|-------------------------------------------------------------------------------------|-----------|----------------------------|
+| Method | `sort(int[] a)` / `sort(int[] a, int l, int r)`                                     | `void`    | 全体・半開区間を昇順にする |
+| Method | `sort(long[] a)` / `sort(long[] a, int l, int r)`                                   | `void`    | long 配列版                |
+| Method | `descendingSort(char[] a)` / `descendingSort(int[] a)` / `descendingSort(long[] a)` | `void`    | 配列を降順に並べ替える     |
+| Method | `isSorted(char[] a)` / `isSorted(int[] a)` / `isSorted(long[] a)`                   | `boolean` | 広義昇順かを判定する       |
+| Method | `isSorted(IntArray a)` / `isSorted(LongArray a)`                                    | `boolean` | 配列インターフェース版     |
+| Method | `inversionCount(int[] a)` / `inversionCount(long[] a)`                              | `long`    | 転倒数                     |
 
 ### 未実装
 
@@ -43,8 +48,6 @@
 
 | 種別   | シグネチャ                                                         | 戻り値             | 説明                         |
 |--------|--------------------------------------------------------------------|--------------------|------------------------------|
-| Method | `sort(int[] a)` / `sort(int[] a, int l, int r)`                    | `void`             | 全体・半開区間を昇順にする   |
-| Method | `sort(long[] a)` / `sort(long[] a, int l, int r)`                  | `void`             | long 配列版                  |
 | Method | `sort(int[] x, int[] y)` / `sort(long[] x, long[] y)`              | `void`             | 2配列の列を辞書順にする      |
 | Method | `sort(int[][] a)` / `sort(long[][] a)`                             | `void`             | 全行の列を辞書順にする       |
 | Method | `argsort(int[] a)` / `argsort(long[] a)`                           | `int[]`            | 値が昇順になる安定な添字順   |
@@ -58,7 +61,7 @@
 
 ## 制約・注意事項
 
-- `descendingSort` は入力配列を直接変更します。昇順ソート後に反転します。
+- `sort` と `descendingSort` は入力配列を直接変更します。`descendingSort` は昇順ソート後に反転します。
 - `isSorted` は入力配列を変更しません。
 - `inversionCount` は入力配列を変更しません。配列をコピーし、マージソートしながら数えます。
 
@@ -66,15 +69,17 @@
 
 `n` は配列の長さです。
 
-| 操作             | 時間計算量              | 補足                          |
-|------------------|-------------------------|-------------------------------|
-| `descendingSort` | $\mathcal{O}(n \log n)$ | `Arrays.sort` と反転          |
-| `isSorted`       | $\mathcal{O}(n)$        | 追加メモリは $\mathcal{O}(1)$ |
-| `inversionCount` | $\mathcal{O}(n \log n)$ | 追加メモリは $\mathcal{O}(n)$ |
+| 操作             | 時間計算量              | 補足                                                      |
+|------------------|-------------------------|-----------------------------------------------------------|
+| `sort`           | $\mathcal{O}(n)$        | 小さい配列は `Arrays.sort`、追加メモリは $\mathcal{O}(n)$ |
+| `descendingSort` | $\mathcal{O}(n \log n)$ | 整列と反転。大きい `int[]`・`long[]` は $\mathcal{O}(n)$  |
+| `isSorted`       | $\mathcal{O}(n)$        | 追加メモリは $\mathcal{O}(1)$                             |
+| `inversionCount` | $\mathcal{O}(n \log n)$ | 追加メモリは $\mathcal{O}(n)$                             |
 
 ## 実装履歴
 
-| バージョン         | 日付       | 対象クラス・変更内容                                                       |
-|--------------------|------------|----------------------------------------------------------------------------|
-| **バージョン 1.0** | 2026-12-06 | `ArrayUtils` から `descendingSort`・`isSorted` を移し、`Sorter` を新規追加 |
-| **バージョン 2.0** | 2026-12-10 | `inversionCount` を実装                                                    |
+| バージョン         | 日付       | 対象クラス・変更内容                                                                    |
+|--------------------|------------|-----------------------------------------------------------------------------------------|
+| **バージョン 1.0** | 2026-12-06 | `ArrayUtils` から `descendingSort`・`isSorted` を移し、`Sorter` を新規追加              |
+| **バージョン 2.0** | 2026-12-10 | `inversionCount` を実装                                                                 |
+| **バージョン 3.0** | 2026-12-11 | `sort` の `int[]` / `long[]` の版を実装し、`int[]` は計数ソートと基数ソートを使い分ける |
