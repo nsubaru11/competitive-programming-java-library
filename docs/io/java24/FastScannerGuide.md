@@ -32,6 +32,7 @@
 - `java.lang.invoke.VarHandle`
 - `java.math.BigInteger`, `java.math.BigDecimal`
 - `java.util.*`, `java.util.function.*`
+- [`lib.sort.Sorter`](../../sort/Sorter.md)（`nextSortedInt`・`nextSortedLong`・`nextSortedChars` で使用）
 
 ## API
 
@@ -193,3 +194,4 @@
 | **バージョン 6.0** | 2026-04-18 | 一括読み込み用と、インタラクティブ用に分割し、分岐の削減および最適化                                                                                                        |
 | **バージョン 7.0** | 2026-05-11 | `nextBoolean` 系 API（単一値一致・述語判定・1次元配列・2次元配列）を追加し、`InteractiveScanner` と同等の真偽値入力機能に揃えました。                                       |
 | **バージョン 7.1** | 2026-08-10 | 行列・3 次元配列の `int` / `long` 向け 0-index・転置入力、`nextIntMultiset0` を追加。`nextIntMultiset` は 0-indexed の値域をそのまま読む仕様へ変更。                        |
+| **バージョン 7.2** | 2026-12-11 | `nextSortedInt`・`nextSortedLong`・`nextSortedChars` の整列を `Sorter.sort` に変更しました。                                                                                |

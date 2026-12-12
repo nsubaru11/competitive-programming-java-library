@@ -31,6 +31,7 @@
 - `java.util.Arrays`
 - `java.util.function.IntPredicate` / `LongPredicate`
 - [`lib.search.ArrayBinarySearch`](../../search/binarysearch/ArrayBinarySearchGuide.md)
+- [`lib.sort.Sorter`](../../sort/Sorter.md)
 - [`lib.ds.arrays.IntArray`](../../../src/lib/ds/arrays/IntArray.java)
 - [`lib.ds.arrays.LongArray`](../../../src/lib/ds/arrays/LongArray.java)
 
@@ -185,7 +186,7 @@
 
 - `sum`, `min`, `max`, `argMin`, `argMax`, `count`, `indexOf`, `lastIndexOf`, `reverse`, `allEqual`, `allMatch`, `anyMatch`: 時間 $\mathcal{O}(n)$、追加メモリ $\mathcal{O}(1)$
 - `swap`: 時間 $\mathcal{O}(1)$、追加メモリ $\mathcal{O}(1)$
-- `uniqueSize`: 時間 $\mathcal{O}(n \log n)$、追加メモリ $\mathcal{O}(n)$
+- `uniqueSize`: 時間 $\mathcal{O}(n)$、追加メモリ $\mathcal{O}(n)$
 - `freq`: 時間 $\mathcal{O}(n + size)$、追加メモリ $\mathcal{O}(size)$
 - `mex`: 時間 $\mathcal{O}(n)$、追加メモリ $\mathcal{O}(n)$
 - `localMaxCnt`, `localMinCnt`, `maxRunLen`, `maxWin`, `minWin`: 時間 $\mathcal{O}(n)$、追加メモリ $\mathcal{O}(1)$
@@ -205,3 +206,4 @@
 | **バージョン 4.0** | 2026-08-01 | 基本処理・局所値・連長・LIS系へ`char[]`版を追加し、英字頻度・MEXと降順ソートを追加                                    |
 | **バージョン 4.1** | 2026-10-27 | `IntMutableArray` / `LongMutableArray` 向けの `reverse`・`swap` を削除し、各インターフェースの既定メソッドへ移行      |
 | **バージョン 4.2** | 2026-12-06 | `isSorted`・`descendingSort` を `lib.sort.Sorter` へ移動                                                              |
+| **バージョン 4.3** | 2026-12-11 | `uniqueSize` の整列を `Sorter.sort` に変更                                                                            |

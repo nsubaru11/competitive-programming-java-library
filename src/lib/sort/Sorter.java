@@ -13,9 +13,40 @@ import lib.util.*;
  */
 @SuppressWarnings("unused")
 public final class Sorter {
+	private static final int CHAR_INSERTION_THRESHOLD = 32;
+
 	private Sorter() {}
 
 	// region < sort >
+
+	/**
+	 * 配列全体を昇順に並べ替えます。
+	 */
+	public static void sort(final char[] a) {
+		sort(a, 0, a.length);
+	}
+
+	/**
+	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。要素数が32以下のときは {@link InsertionSort}、
+	 * それ以外は {@link CountingSort} を使います。
+	 */
+	public static void sort(final char[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		if (r - l <= CHAR_INSERTION_THRESHOLD) {
+			InsertionSort.sort(a, l, r);
+			return;
+		}
+		int i = l + 1;
+		while (i < r && a[i - 1] <= a[i]) i++;
+		if (i == r) return;
+		char min = a[l], max = a[i - 1];
+		for (; i < r; i++) {
+			final char v = a[i];
+			if (v < min) min = v;
+			else if (v > max) max = v;
+		}
+		CountingSort.sort(a, l, r, min, max);
+	}
 
 	/**
 	 * 配列全体を昇順に並べ替えます。
@@ -104,7 +135,7 @@ public final class Sorter {
 	 * char[] を降順に並べ替えます。
 	 */
 	public static void descendingSort(final char[] a) {
-		Arrays.sort(a);
+		sort(a);
 		ArrayUtils.reverse(a);
 	}
 

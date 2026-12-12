@@ -8,6 +8,8 @@ import java.nio.charset.*;
 import java.util.*;
 import java.util.function.*;
 
+import lib.sort.*;
+
 import static java.util.Arrays.*;
 
 @SuppressWarnings("unused")
@@ -706,13 +708,13 @@ public final class InteractiveScanner implements AutoCloseable {
 
 	public int[] nextSortedInt(final int n) {
 		final int[] a = nextInt(n);
-		sort(a);
+		Sorter.sort(a);
 		return a;
 	}
 
 	public long[] nextSortedLong(final int n) {
 		final long[] a = nextLong(n);
-		sort(a);
+		Sorter.sort(a);
 		return a;
 	}
 
@@ -724,13 +726,13 @@ public final class InteractiveScanner implements AutoCloseable {
 
 	public char[] nextSortedChars() {
 		final char[] c = nextChars();
-		sort(c);
+		Sorter.sort(c);
 		return c;
 	}
 
 	public char[] nextSortedChars(final int n) {
 		final char[] c = nextChars(n);
-		sort(c);
+		Sorter.sort(c);
 		return c;
 	}
 

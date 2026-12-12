@@ -2,6 +2,8 @@ package lib.graph.tree;
 
 import java.util.function.*;
 
+import lib.sort.*;
+
 import static java.lang.Math.*;
 import static java.util.Arrays.*;
 
@@ -45,7 +47,7 @@ public final class TreePathMo {
 			if ((lb & 1) == 1) r = len - r;
 			order[i] = ((long) lb << (IDX_BITS << 1)) | ((long) r << IDX_BITS) | i;
 		}
-		sort(order);
+		Sorter.sort(order);
 		int curL = 0, curR = 0;
 		final boolean[] contain = new boolean[tree.n];
 		for (final long entry : order) {

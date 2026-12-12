@@ -43,6 +43,24 @@ final class InsertionSortTest extends SortContract {
 	}
 
 	@RepeatedTest(100)
+	void sortsCharRange(final RepetitionInfo info) {
+		final Random random = new Random(5000 + info.getCurrentRepetition());
+		final int n = random.nextInt(40), l = random.nextInt(n + 1), r = l + random.nextInt(n - l + 1);
+		final char[] a = new char[n];
+		for (int i = 0; i < n; i++) a[i] = (char) ('a' + random.nextInt(5));
+
+		final char[] expected = a.clone(), actual = a.clone();
+		Arrays.sort(expected, l, r);
+		InsertionSort.sort(actual, l, r);
+		assertArrayEquals(expected, actual, new String(a) + " [" + l + ", " + r + ")");
+
+		final char[] whole = a.clone();
+		Arrays.sort(a);
+		InsertionSort.sort(whole);
+		assertArrayEquals(a, whole);
+	}
+
+	@RepeatedTest(100)
 	void countsMatchNaive(final RepetitionInfo info) {
 		final Random random = new Random(3000 + info.getCurrentRepetition());
 		final int n = random.nextInt(40), l = random.nextInt(n + 1), r = l + random.nextInt(n - l + 1);

@@ -82,6 +82,35 @@ final class SorterTest {
 	}
 
 	@Nested
+	class SortChars {
+
+		// 32要素以下は挿入ソート、それより多いと計数ソートになる。区間の左端が末尾の場合と空配列も含める
+		@ParameterizedTest
+		@CsvSource({"0, 0, 0", "1, 0, 1", "40, 40, 40", "40, 3, 3", "32, 0, 32", "33, 0, 33", "40, 3, 30", "3000, 100, 2900"})
+		void matchesArraysSort(final int n, final int l, final int r) {
+			final Random random = new Random(n + l);
+			final char[] a = new char[n];
+			for (int i = 0; i < n; i++) a[i] = (char) ('a' + random.nextInt(26));
+
+			final char[] whole = a.clone(), range = a.clone();
+			Arrays.sort(whole);
+			Arrays.sort(range, l, r);
+
+			final char[] actualWhole = a.clone(), actualRange = a.clone();
+			Sorter.sort(actualWhole);
+			Sorter.sort(actualRange, l, r);
+			assertArrayEquals(whole, actualWhole);
+			assertArrayEquals(range, actualRange);
+
+			final char[] reversed = new char[n];
+			for (int i = 0; i < n; i++) reversed[i] = whole[n - 1 - i];
+			final char[] descending = a.clone();
+			Sorter.descendingSort(descending);
+			assertArrayEquals(reversed, descending);
+		}
+	}
+
+	@Nested
 	class DescendingSort {
 
 		@RepeatedTest(100)

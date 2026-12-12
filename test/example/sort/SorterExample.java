@@ -22,6 +22,12 @@ public final class SorterExample {
 		System.out.println(Arrays.toString(d));
 		System.out.println();
 
+		// char 配列の昇順ソート
+		char[] t = "sorter".toCharArray();
+		Sorter.sort(t);
+		System.out.println(t);
+		System.out.println();
+
 		// 判定
 		System.out.println(Sorter.isSorted(a));
 		System.out.println();

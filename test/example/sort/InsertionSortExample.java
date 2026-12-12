@@ -32,5 +32,11 @@ public final class InsertionSortExample {
 		b = a.clone();
 		System.out.println(InsertionSort.sortAndCount(b));
 		System.out.println(Arrays.toString(b));
+		System.out.println();
+
+		// char 配列の整列
+		char[] s = "insertion".toCharArray();
+		InsertionSort.sort(s);
+		System.out.println(s);
 	}
 }

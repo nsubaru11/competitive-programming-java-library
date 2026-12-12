@@ -2,14 +2,14 @@
 
 ## 概要
 
-整列と、整列に関する操作を置くモジュールです。整列と関連操作の入口は [`Sorter`](./Sorter.md) です。連動ソートや添字順など、`Sorter` の一部は未実装です。単一の配列を昇順に並べるだけなら、Java の標準ライブラリの `Arrays.sort` を使ってください。大きい `int[]`・`long[]` は、基数ソートや計数ソートを使う `Sorter.sort` の方が速い場合があります。
+整列と、整列に関する操作を置くモジュールです。整列と関連操作の入口は [`Sorter`](./Sorter.md) です。連動ソートや添字順など、`Sorter` の一部は未実装です。単一の `char[]`・`int[]`・`long[]` を昇順に並べるには、`Sorter.sort` を使います。`double[]` やオブジェクトの配列は、Java の標準ライブラリの `Arrays.sort` を使ってください。
 
 ## 共通の規則
 
 - メソッド名は `sort` です。同じクラスに別の版があるときは、`doubleEndedSort` のように区別します。
 - 1つの配列を受け取るメソッドの引数は `a`、範囲の引数は `l`、`r` で、範囲は半開区間 `[l, r)` です。
 - `sort` は入力配列を直接変更します。
-- 範囲指定と `long[]` に対応するのは、`InsertionSort`、`MergeSort`、`RadixSort` です。`CountingSort` は `int[]` の範囲指定に対応します。`QuickSort` は `int[]` の範囲指定に対応します。`HeapSort` は `int[]` と `long[]` の配列全体に対応します。ほかの比較用のクラスは、`int[]` の配列全体だけを扱います。
+- 範囲指定と `long[]` に対応するのは、`InsertionSort`、`MergeSort`、`RadixSort` です。`CountingSort` は `int[]` と `char[]` の範囲指定に対応します。`InsertionSort` は `char[]` にも対応します。`QuickSort` は `int[]` の範囲指定に対応します。`HeapSort` は `int[]` と `long[]` の配列全体に対応します。ほかの比較用のクラスは、`int[]` の配列全体だけを扱います。
 
 ## クラス一覧
 

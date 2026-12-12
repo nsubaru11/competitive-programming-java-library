@@ -101,7 +101,7 @@ public final class DigitUtils {
 	 */
 	public static String sort(final String s) {
 		final char[] chars = s.toCharArray();
-		Arrays.sort(chars);
+		Sorter.sort(chars);
 		return new String(chars);
 	}
 

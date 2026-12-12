@@ -4,6 +4,7 @@ import java.util.*;
 
 import lib.ds.*;
 import lib.search.*;
+import lib.sort.*;
 
 import static java.util.Arrays.*;
 
@@ -34,7 +35,7 @@ public final class IntCompressedArray2D implements IntCollection {
 		compressed = new int[size];
 		sorted = new int[size];
 		for (int i = 0; i < h; i++) System.arraycopy(a[i], 0, sorted, i * w, w);
-		sort(sorted);
+		Sorter.sort(sorted);
 		ranks = new int[size];
 		int r = oneBased ? 1 : 0, u = 1;
 		switch (rankType) {

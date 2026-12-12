@@ -4,6 +4,7 @@ import java.util.*;
 
 import lib.ds.*;
 import lib.search.*;
+import lib.sort.*;
 
 import static java.util.Arrays.*;
 
@@ -31,7 +32,7 @@ public final class LongCompressedArray implements IntArray {
 		size = a.length;
 		compressed = new int[size];
 		sorted = a.clone();
-		sort(sorted);
+		Sorter.sort(sorted);
 		ranks = new int[size];
 		if (size == 0) {
 			uniqueSize = 0;

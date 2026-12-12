@@ -40,6 +40,7 @@ dense ranking に加え、competition ranking と modified competition ranking �
 - `java.util.Arrays`
 - `java.util.PrimitiveIterator`
 - `java.util.Spliterator`
+- [`lib.sort.Sorter`](../../sort/Sorter.md)
 - [`lib.ds.IntCollection`](../../../src/lib/ds/IntCollection.java)
 - [`lib.ds.arrays.IntArray`](../../../src/lib/ds/arrays/IntArray.java)
 - [`lib.ds.arrays.LongArray`](../../../src/lib/ds/arrays/LongArray.java)
@@ -240,3 +241,4 @@ dense ranking に加え、competition ranking と modified competition ranking �
 | **バージョン 9.1**  | 2026-10-27 | 1Dのgetと2Dの行添字で配列アクセスと重複する範囲検査を削除                                                                                         |
 | **バージョン 9.2**  | 2026-10-27 | IntCompressedArray / LongCompressedArray: toString の空判定を isEmpty に統一                                                                      |
 | **バージョン 10.0** | 2026-10-29 | IntCompressedArray / LongCompressedArray: 配列インターフェースを受け取るコンストラクタの引数型を IntCollection / LongCollection へ拡張            |
+| **バージョン 10.1** | 2026-12-11 | 整列を `Sorter.sort` に変更                                                                                                                       |

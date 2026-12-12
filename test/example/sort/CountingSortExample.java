@@ -22,5 +22,11 @@ public final class CountingSortExample {
 		int[] c = a.clone();
 		CountingSort.sort(c, 1, 5);
 		System.out.println(Arrays.toString(c));
+		System.out.println();
+
+		// char 配列の整列
+		char[] s = "counting".toCharArray();
+		CountingSort.sort(s);
+		System.out.println(s);
 	}
 }

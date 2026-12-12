@@ -5,6 +5,7 @@ import java.util.function.*;
 
 import lib.ds.arrays.*;
 import lib.search.*;
+import lib.sort.*;
 
 import static java.util.Arrays.*;
 
@@ -585,7 +586,7 @@ public final class ArrayUtils {
 	public static int uniqueSize(final char[] a) {
 		if (a.length == 0) return 0;
 		final char[] b = a.clone();
-		Arrays.sort(b);
+		Sorter.sort(b);
 		int size = 1;
 		for (int i = 1; i < b.length; i++) if (b[i - 1] != b[i]) size++;
 		return size;
@@ -597,7 +598,7 @@ public final class ArrayUtils {
 	public static int uniqueSize(final int[] a) {
 		if (a.length == 0) return 0;
 		final int[] b = a.clone();
-		Arrays.sort(b);
+		Sorter.sort(b);
 		int size = 1;
 		for (int i = 1; i < b.length; i++) if (b[i - 1] != b[i]) size++;
 		return size;
@@ -609,7 +610,7 @@ public final class ArrayUtils {
 	public static int uniqueSize(final long[] a) {
 		if (a.length == 0) return 0;
 		final long[] b = a.clone();
-		Arrays.sort(b);
+		Sorter.sort(b);
 		int size = 1;
 		for (int i = 1; i < b.length; i++) if (b[i - 1] != b[i]) size++;
 		return size;
@@ -623,7 +624,7 @@ public final class ArrayUtils {
 		if (n == 0) return 0;
 		final int[] b = new int[n];
 		for (int i = 0; i < n; i++) b[i] = a.get(i);
-		Arrays.sort(b);
+		Sorter.sort(b);
 		int size = 1;
 		for (int i = 1; i < n; i++) if (b[i - 1] != b[i]) size++;
 		return size;
@@ -637,7 +638,7 @@ public final class ArrayUtils {
 		if (n == 0) return 0;
 		final long[] b = new long[n];
 		for (int i = 0; i < n; i++) b[i] = a.get(i);
-		Arrays.sort(b);
+		Sorter.sort(b);
 		int size = 1;
 		for (int i = 1; i < n; i++) if (b[i - 1] != b[i]) size++;
 		return size;

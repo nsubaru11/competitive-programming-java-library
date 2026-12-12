@@ -2,8 +2,9 @@ package lib.util;
 
 import java.util.function.*;
 
+import lib.sort.*;
+
 import static java.lang.Math.*;
-import static java.util.Arrays.*;
 
 /**
  * Mo's Algorithm。静的な区間クエリをオフラインで処理します。
@@ -103,7 +104,7 @@ public final class MoAlgorithm {
 			if ((lb & 1) == 1) r = n - r;
 			order[i] = ((long) lb << (IDX_BITS << 1)) | ((long) r << IDX_BITS) | i;
 		}
-		sort(order);
+		Sorter.sort(order);
 		int curL = 0, curR = 0;
 		for (final long entry : order) {
 			final int id = (int) (entry & IDX_MASK);

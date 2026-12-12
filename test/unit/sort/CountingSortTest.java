@@ -19,6 +19,26 @@ final class CountingSortTest extends SortContract {
 	}
 
 	@Test
+	void charRanges() {
+		final Random random = new Random(2);
+		for (final int base : new int[]{0, 'a', Character.MAX_VALUE - 100}) {
+			final char[] a = new char[300];
+			for (int i = 0; i < a.length; i++) a[i] = (char) (base + random.nextInt(100));
+			for (final int[] range : new int[][]{{0, 0}, {0, 1}, {10, 200}, {300, 300}, {0, 300}}) {
+				final int l = range[0], r = range[1];
+				final char[] expected = a.clone(), actual = a.clone();
+				Arrays.sort(expected, l, r);
+				CountingSort.sort(actual, l, r);
+				assertArrayEquals(expected, actual, "base=" + base + " [" + l + ", " + r + ")");
+			}
+			final char[] expected = a.clone(), actual = a.clone();
+			Arrays.sort(expected);
+			CountingSort.sort(actual);
+			assertArrayEquals(expected, actual, "base=" + base);
+		}
+	}
+
+	@Test
 	void ranges() {
 		final Random random = new Random(1);
 		for (final int base : new int[]{0, -50, Integer.MIN_VALUE, Integer.MAX_VALUE - 100}) {

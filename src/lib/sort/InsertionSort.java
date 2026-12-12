@@ -12,6 +12,29 @@ public final class InsertionSort {
 	/**
 	 * 配列全体を昇順に並べ替えます。
 	 */
+	public static void sort(final char[] a) {
+		sort(a, 0, a.length);
+	}
+
+	/**
+	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。
+	 */
+	public static void sort(final char[] a, final int l, final int r) {
+		Objects.checkFromToIndex(l, r, a.length);
+		for (int i = l + 1; i < r; i++) {
+			int j = i;
+			final char v = a[j];
+			while (j > l && a[j - 1] > v) {
+				a[j] = a[j - 1];
+				j--;
+			}
+			a[j] = v;
+		}
+	}
+
+	/**
+	 * 配列全体を昇順に並べ替えます。
+	 */
 	public static void sort(final int[] a) {
 		sort(a, 0, a.length);
 	}

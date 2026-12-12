@@ -24,14 +24,14 @@
 
 ## API
 
-| 種別   | シグネチャ                                                                         | 戻り値 | 説明                                     |
-|--------|------------------------------------------------------------------------------------|--------|------------------------------------------|
-| Method | `sort(int[] a)` / `sort(long[] a)`                                                 | `void` | 昇順に並べ替える                         |
-| Method | `sort(int[] a, int l, int r)` / `sort(long[] a, int l, int r)`                     | `void` | 上の半開区間 `[l, r)` 版                 |
-| Method | `inversionCount(int[] a)` / `inversionCount(long[] a)`                             | `long` | 転倒数を返す（配列は変更しない）         |
-| Method | `inversionCount(int[] a, int l, int r)` / `inversionCount(long[] a, int l, int r)` | `long` | 上の半開区間 `[l, r)` 版                 |
-| Method | `sortAndCount(int[] a)` / `sortAndCount(long[] a)`                                 | `long` | 昇順に並べ替え、並べ替え前の転倒数を返す |
-| Method | `sortAndCount(int[] a, int l, int r)` / `sortAndCount(long[] a, int l, int r)`     | `long` | 上の半開区間 `[l, r)` 版                 |
+| 種別   | シグネチャ                                                                                      | 戻り値 | 説明                                     |
+|--------|-------------------------------------------------------------------------------------------------|--------|------------------------------------------|
+| Method | `sort(char[] a)` / `sort(int[] a)` / `sort(long[] a)`                                           | `void` | 昇順に並べ替える                         |
+| Method | `sort(char[] a, int l, int r)` / `sort(int[] a, int l, int r)` / `sort(long[] a, int l, int r)` | `void` | 上の半開区間 `[l, r)` 版                 |
+| Method | `inversionCount(int[] a)` / `inversionCount(long[] a)`                                          | `long` | 転倒数を返す（配列は変更しない）         |
+| Method | `inversionCount(int[] a, int l, int r)` / `inversionCount(long[] a, int l, int r)`              | `long` | 上の半開区間 `[l, r)` 版                 |
+| Method | `sortAndCount(int[] a)` / `sortAndCount(long[] a)`                                              | `long` | 昇順に並べ替え、並べ替え前の転倒数を返す |
+| Method | `sortAndCount(int[] a, int l, int r)` / `sortAndCount(long[] a, int l, int r)`                  | `long` | 上の半開区間 `[l, r)` 版                 |
 
 ## 利用例
 
@@ -41,7 +41,7 @@
 
 - `sort` と `sortAndCount` は、入力配列を直接変更します。
 - `inversionCount` は、区間をコピーするので入力配列を変更しません。
-- 対応する型は `int[]` と `long[]` です。
+- `sort` は `char[]`・`int[]`・`long[]` に、転倒数を扱うメソッドは `int[]`・`long[]` に対応します。
 - 範囲は半開区間 `[l, r)` です。範囲外を指定すると `IndexOutOfBoundsException` を投げます。
 - 転倒数は、`i < j && a[i] > a[j]` を満たす組の個数です。
 - 要素数が多く、整列されていない配列には [`MergeSort`](./MergeSort.md) を使ってください。
@@ -61,3 +61,4 @@
 |--------------------|------------|----------------------------------------------------------------------------------------------------|
 | **バージョン 1.0** | 2025-04-07 | 新規追加                                                                                           |
 | **バージョン 2.0** | 2026-12-10 | `insertionSort` を `sort` に改名し、`long[]` 版、範囲指定、`inversionCount`、`sortAndCount` を追加 |
+| **バージョン 3.0** | 2026-12-11 | `sort` に `char[]` 版を追加                                                                        |
