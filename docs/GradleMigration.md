@@ -4,13 +4,13 @@
 
 ## 1. 背景と目的
 
-### 現状（2026-11-08 確認）
+### 導入前の状況（2026-11-08 時点）
 
 - ビルドツールはなく、`javac` で `src/` と `test/` を直接コンパイルします。
 - `test/unit/` の検証は15ファイルで、いずれも `main` から `AssertionError` / `assert` で照合する形式です。自動実行ランナーはありません。
 - IntelliJ IDEA の設定（`.idea/`、`*.iml`）は `.gitignore` により Git 管理外です。ソースルートの設定はリポジトリに残っていません。
-- CI は Qodana のみで、テストは実行していません。
-- ローカル JDK は 25 です。`javac --release 24` で `src/` と `test/` の全ソース、`--release 17` で `src/lib/io/compat17/*.java` がコンパイルできることを確認しました（警告のみ）。
+- 当時の CI は Qodana のみで、テストは実行していませんでした。
+- 当時のローカル JDK は 25 でした。`javac --release 24` で `src/` と `test/` の全ソース、`--release 17` で `src/lib/io/compat17/*.java` がコンパイルできることを確認しました（警告のみ）。
 
 ### 目的
 
@@ -33,11 +33,11 @@
 
 | ツール                                         | 用途                     | 備考                                                                          |
 |------------------------------------------------|--------------------------|-------------------------------------------------------------------------------|
-| Gradle Wrapper（`gradlew`）                    | ビルド・テスト実行       | Gradle 本体のインストールは不要です。JDK 25 で動かすため 9.1 以降を使います。 |
+| Gradle Wrapper（`gradlew`）                    | ビルド・テスト実行       | [Wrapper の設定](../gradle/wrapper/gradle-wrapper.properties)で指定したバージョンを使います。 |
 | Kotlin DSL（`build.gradle.kts`）               | ビルド定義               | IntelliJ の補完が効きます。                                                   |
 | Version Catalog（`gradle/libs.versions.toml`） | 依存バージョンの一元管理 | Dependabot の更新対象にします。                                               |
 | JUnit Jupiter（JUnit BOM）                     | 単体テスト               | 書き方は JUnit 5 系と同じ                                                     |
-| JaCoCo（Gradle 標準プラグイン）                | 網羅率レポート           | 実行 JVM（25）のクラスファイルに対応する版を指定します。                      |
+| JaCoCo（Gradle 標準プラグイン）                | 網羅率レポート           | [Version Catalog](../gradle/libs.versions.toml) でバージョンを指定します。 |
 | JMH（`me.champeau.jmh` プラグイン）            | マイクロベンチマーク     | CI では実行しません。                                                         |
 | `gradle/actions/setup-gradle`                  | CI                       | Action は SHA で固定します（Dependabot の既存方針）。                         |
 
@@ -75,13 +75,12 @@ library/java/
 
 ### JDK
 
-- Gradle とテストは `JAVA_HOME` の JDK（手元では 24.0.2）で実行し、コンパイルは `options.release = 24` で行います。toolchain は使いません。
+- [ビルド定義](../build.gradle.kts)の toolchain でコンパイルとテストに JDK 24 を指定します。CI は `actions/setup-java` で JDK 24 を用意します。手元では JDK 24 が `JAVA_HOME` または標準の場所に必要です。Gradle による自動ダウンロードは行いません。
 - `src/lib/io/compat17/` は別タスク `compileCompat17` で `--release 17` のコンパイルだけを確認します。
-- ジャッジと同じ JDK 24 で測定したくなった場合は、toolchain と foojay-resolver プラグインで JDK 24 を指定します（「9. 要決定事項」を参照）。
 
-### build.gradle.kts の雛形
+### 導入時の構成案
 
-導入時に動作を確認して調整します。
+以下は未導入の JMH を含む初期案です。現行のタスクと JDK の指定は [build.gradle.kts](../build.gradle.kts) を参照してください。
 
 ```kotlin
 plugins {
@@ -220,7 +219,7 @@ JUnit へ移行したファイルから削除します。移行完了までは `
 
 ## 6. CI
 
-- `.github/workflows/test.yml` を追加します。`push`（main）と `pull_request` で起動し、`actions/checkout`、`actions/setup-java`（JDK 25）、`gradle/actions/setup-gradle` を使って `./gradlew check` を実行します。`check` には `test`、`jacocoTestReport`、`compileCompat17` が含まれます。
+- [Java tests](../.github/workflows/test.yml) で JDK 24 と Gradle Wrapper を使います。検査内容は[テストの手順](../test/README.md#github-actions)にまとめています。
 - Action は既存方針に従って SHA で固定します。
 - `.github/dependabot.yml` に `package-ecosystem: gradle` を追加します。
 - Gradle 導入後、Qodana が Gradle プロジェクトとして解析できることを確認します。
@@ -297,7 +296,7 @@ JMH プラグインを有効にし、比較したい実装からベンチマー�
 
 ### ステップ6: CI とドキュメントの仕上げ
 
-1. `.github/workflows/test.yml` と Dependabot の Gradle 設定を追加します。
+1. `.github/workflows/test.yml` の初回の実行結果を確認し、Dependabot の Gradle 設定を追加します。
 2. 「7. 更新が必要な既存ファイル」の残りを更新します。
 3. 本書の確定内容を正規の場所へ移し、本書を削除します。
 
@@ -308,6 +307,5 @@ JMH プラグインを有効にし、比較したい実装からベンチマー�
 | 項目                      | 選択肢                                                                                                              | 推奨                                                                                                                                                                                |
 |---------------------------|---------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | JMH ソースの配置          | (a) トップレベルの `jmh/`。(b) `test/benchmark/jmh/` に置き、test sourceSet から除外して jmh sourceSet に含めます。 | (a)。(b) は `test/` を両 sourceSet が共有するため、IntelliJ でソースルートの重複が起きやすいです。(a) を採る場合は AGENTS.md の `test/benchmark/` の説明に JMH の場所を追記します。 |
-| 実行 JDK                  | (a) JDK 25 で実行し `--release 24` でコンパイル。(b) toolchain で JDK 24 を指定                                     | (a)。ジャッジと同じ JDK での性能測定が必要になった時点で (b) を検討します。                                                                                                         |
 | IntelliJ のテスト実行方式 | Gradle / IntelliJ IDEA                                                                                              | 好みで選びます。IntelliJ の方が起動は速いです。                                                                                                                                     |
 | 既存 FastIO ベンチマーク  | Gradle タスク化する / 現状維持                                                                                      | 当面は現状維持                                                                                                                                                                      |

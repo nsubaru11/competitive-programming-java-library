@@ -27,9 +27,22 @@
 
 JUnit のテストはガターから1件ずつ実行できます。example・judge・benchmark の main も従来どおり個別に実行・デバッグできます。
 
+## GitHub Actions
+
+main への push、プルリクエスト、手動実行で、次のワークフローを独立して実行します。
+
+- [Java tests](../.github/workflows/test.yml) は JDK 24 で `bash ./gradlew check` を実行します。通常の JUnit テスト、JaCoCo レポートの生成、Java 17 互換性の検査を含みます。時間計測用の `slowTest` は実行しません。
+- [Qodana](../.github/workflows/qodana_code_quality.yml) はプロジェクト全体を静的解析します。Action を更新するときは、[linter の設定](../qodana.yaml)も同じ年とリリース番号にそろえます。
+
+### 静的解析の基準の設定
+
+1. Qodana を手動実行し、成果物 `qodana-sarif` から `qodana.sarif.json` を取得します。保存期間は7日です。
+2. 指摘内容と公開してよい情報だけが含まれていることを確認し、基準として採用するファイルを `.qodana/baseline.sarif.json` に置きます。
+3. このファイルを含む変更で CI を確認します。基準があるときに限り、新規の Critical または High の指摘が1件でもあれば失敗します。
+
 ## コマンドライン
 
-Gradle Wrapper を使うため、Gradle 本体のインストールは不要です。`JAVA_HOME` の JDK で実行し（手元では 24.0.2）、`--release 24` でコンパイルします。
+Gradle Wrapper を使うため、Gradle 本体のインストールは不要です。コンパイルとテストには Gradle の toolchain が JDK 24 を使います。`JAVA_HOME` または標準の場所に JDK 24 を用意してください。Windows では `.\gradlew.bat`、Linux では `bash ./gradlew` で以下のタスクを実行できます。
 
 | コマンド             | 内容                                                                                  |
 |----------------------|---------------------------------------------------------------------------------------|

@@ -1,19 +1,22 @@
-#-------------------------------------------------------------------------------#
-#        Discover additional configuration options in our documentation         #
-#               https://www.jetbrains.com/help/qodana/github.html               #
-#-------------------------------------------------------------------------------#
-
 name: Qodana
+
 on:
-  workflow_dispatch:
-  pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   qodana:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: read
       pull-requests: write
@@ -21,17 +24,36 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - name: 'Qodana Scan'
-        uses: JetBrains/qodana-action@aa698739cd4b8204ad53291bea7e16cd75da3c9f # v2026.3.1
+          fetch-depth: 0
+
+      # 初回は既存の指摘を確認し、採用した SARIF をリポジトリに置く。
+      - name: Enable quality gate for new problems
+        id: baseline
+        if: hashFiles('.qodana/baseline.sarif.json') != ''
+        run: |
+          cat >> qodana.yaml <<'YAML'
+          failureConditions:
+            severityThresholds:
+              critical: 0
+              high: 0
+          YAML
+          echo 'args=--baseline .qodana/baseline.sarif.json' >> "$GITHUB_OUTPUT"
+
+      - uses: JetBrains/qodana-action@aa698739cd4b8204ad53291bea7e16cd75da3c9f # v2026.3.1
         with:
-          # When pr-mode is set to true, Qodana analyzes only the files that have been changed
+          args: ${{ steps.baseline.outputs.args }}
           pr-mode: false
           use-caches: true
           post-pr-comment: true
           use-annotations: true
-          # Upload Qodana results (SARIF, other artifacts, logs) as an artifact to the job
           upload-result: false
-          # Quick fixes are disabled; the community linter does not need a cloud token.
-          push-fixes: 'none'
+          push-fixes: none
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'workflow_dispatch' && !cancelled()
+        with:
+          name: qodana-sarif
+          path: ${{ runner.temp }}/qodana/results/qodana.sarif.json
+          if-no-files-found: error
+          retention-days: 7
