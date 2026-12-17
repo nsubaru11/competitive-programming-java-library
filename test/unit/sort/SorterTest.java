@@ -174,4 +174,45 @@ final class SorterTest {
 			assertArrayEquals(iCopy, i, at);
 		}
 	}
+
+	@Nested
+	class LinkedSort {
+
+		@RepeatedTest(200)
+		void twoIntArraysMatchReference(final RepetitionInfo info) {
+			final Random random = new Random(info.getCurrentRepetition());
+			final LinkedSortSupport c = LinkedSortSupport.of(random, 2, info.getCurrentRepetition() % 4 == 0 ? 3000 : 100, true, true);
+			final int[][] a = c.ints();
+			Sorter.sort(a[0], a[1]);
+			assertArrayEquals(c.expectedInts(), a, c.message());
+		}
+
+		@RepeatedTest(200)
+		void twoLongArraysMatchReference(final RepetitionInfo info) {
+			final Random random = new Random(1000 + info.getCurrentRepetition());
+			final LinkedSortSupport c = LinkedSortSupport.of(random, 2, 300, false, true);
+			final long[][] a = c.longs();
+			Sorter.sort(a[0], a[1]);
+			assertArrayEquals(c.expected(), a, c.message());
+		}
+
+		// 1行、2行（基数ソート）、3行以上（マージソート）の分岐を通る
+		@RepeatedTest(200)
+		void intRowsMatchReference(final RepetitionInfo info) {
+			final Random random = new Random(2000 + info.getCurrentRepetition());
+			final LinkedSortSupport c = LinkedSortSupport.of(random, 1 + info.getCurrentRepetition() % 5, 200, true, true);
+			final int[][] a = c.ints();
+			Sorter.sort(a);
+			assertArrayEquals(c.expectedInts(), a, c.message());
+		}
+
+		@RepeatedTest(200)
+		void longRowsMatchReference(final RepetitionInfo info) {
+			final Random random = new Random(3000 + info.getCurrentRepetition());
+			final LinkedSortSupport c = LinkedSortSupport.of(random, 1 + info.getCurrentRepetition() % 5, 200, false, true);
+			final long[][] a = c.longs();
+			Sorter.sort(a);
+			assertArrayEquals(c.expected(), a, c.message());
+		}
+	}
 }

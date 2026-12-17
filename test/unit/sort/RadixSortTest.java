@@ -98,4 +98,21 @@ final class RadixSortTest extends SortContract {
 			}
 		}
 	}
+
+	/**
+	 * 作業用の long 配列を基数ソートする長さ（513以上）と、しない長さの両方を検査する。y に int の端の値も入る。
+	 */
+	@RepeatedTest(200)
+	void sortsTwoArraysLexicographically(final RepetitionInfo info) {
+		final Random random = new Random(info.getCurrentRepetition());
+		final LinkedSortSupport c = LinkedSortSupport.of(random, 2, info.getCurrentRepetition() % 4 == 0 ? 3000 : 100, true, false);
+		final int[][] a = c.ints();
+		RadixSort.sort(a[0], a[1], c.l(), c.r());
+		assertArrayEquals(c.expectedInts(), a, c.message());
+
+		final LinkedSortSupport w = LinkedSortSupport.of(random, 2, 100, true, true);
+		final int[][] b = w.ints();
+		RadixSort.sort(b[0], b[1]);
+		assertArrayEquals(w.expectedInts(), b, w.message());
+	}
 }

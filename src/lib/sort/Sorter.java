@@ -8,8 +8,7 @@ import lib.util.*;
 /**
  * 整列と、整列に関する操作をまとめて提供します。
  *
- * <p>連動ソート（2配列と {@code int[][]}・{@code long[][]}）・argsort・permute・sortedDistinct・minSwapCount は
- * 未実装で、呼び出すと UnsupportedOperationException を投げます。
+ * <p>argsort・permute・sortedDistinct・minSwapCount は未実装で、呼び出すと UnsupportedOperationException を投げます。
  */
 @SuppressWarnings("unused")
 public final class Sorter {
@@ -98,34 +97,37 @@ public final class Sorter {
 
 	/**
 	 * 列 {@code (x[i], y[i])} を辞書順の昇順に並べ替えます。x と y の長さは等しいものとします。
+	 * 2つの値を1つの long にまとめて {@link RadixSort} で整列します。
 	 */
 	public static void sort(final int[] x, final int[] y) {
-		// TODO: 上位32bitに x、下位32bitに符号ビットを反転した y を詰めた long を基数ソートして戻す
-		throw new UnsupportedOperationException("TODO");
+		RadixSort.sort(x, y);
 	}
 
 	/**
 	 * 列 {@code (x[i], y[i])} を辞書順の昇順に並べ替えます。x と y の長さは等しいものとします。
+	 * 1つの long にまとめられないので、{@link MergeSort} で整列します。
 	 */
 	public static void sort(final long[] x, final long[] y) {
-		// TODO: y、x の順に安定な添字ソートを重ね、両方の配列を並べ替える
-		throw new UnsupportedOperationException("TODO");
+		MergeSort.sort(new long[][]{x, y});
 	}
 
 	/**
 	 * {@code a[k][i]} の列 i を、0行目、1行目の順に比べる辞書順の昇順に並べ替えます。各行の長さは等しいものとします。
+	 * 1行なら通常の整列、2行なら {@link #sort(int[], int[])}、3行以上は {@link MergeSort} で整列します。
 	 */
 	public static void sort(final int[][] a) {
-		// TODO: 2行なら sort(x, y) を使い、3行以上は下の行から安定な添字ソートを重ねる
-		throw new UnsupportedOperationException("TODO");
+		if (a.length == 2) RadixSort.sort(a[0], a[1]);
+		else if (a.length > 2) MergeSort.sort(a);
+		else if (a.length == 1) sort(a[0]);
 	}
 
 	/**
 	 * {@code a[k][i]} の列 i を、0行目、1行目の順に比べる辞書順の昇順に並べ替えます。各行の長さは等しいものとします。
+	 * 1行なら通常の整列、2行以上は {@link MergeSort} で整列します。
 	 */
 	public static void sort(final long[][] a) {
-		// TODO: 下の行から安定な添字ソートを重ねる
-		throw new UnsupportedOperationException("TODO");
+		if (a.length == 1) sort(a[0]);
+		else if (a.length > 1) MergeSort.sort(a);
 	}
 	// endregion
 

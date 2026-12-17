@@ -28,6 +28,8 @@
 |--------|-------------------------------------------------------------------------------------------------|--------|------------------------------------------|
 | Method | `sort(char[] a)` / `sort(int[] a)` / `sort(long[] a)`                                           | `void` | 昇順に並べ替える                         |
 | Method | `sort(char[] a, int l, int r)` / `sort(int[] a, int l, int r)` / `sort(long[] a, int l, int r)` | `void` | 上の半開区間 `[l, r)` 版                 |
+| Method | `sort(int[][] a)` / `sort(long[][] a)`                                                          | `void` | 列を辞書順に並べ替える（行を連動させる） |
+| Method | `sort(int[][] a, int l, int r)` / `sort(long[][] a, int l, int r)`                              | `void` | 上の半開区間 `[l, r)` 版                 |
 | Method | `inversionCount(int[] a)` / `inversionCount(long[] a)`                                          | `long` | 転倒数を返す（配列は変更しない）         |
 | Method | `inversionCount(int[] a, int l, int r)` / `inversionCount(long[] a, int l, int r)`              | `long` | 上の半開区間 `[l, r)` 版                 |
 | Method | `sortAndCount(int[] a)` / `sortAndCount(long[] a)`                                              | `long` | 昇順に並べ替え、並べ替え前の転倒数を返す |
@@ -41,7 +43,7 @@
 
 - `sort` と `sortAndCount` は、入力配列を直接変更します。
 - `inversionCount` は、区間をコピーするので入力配列を変更しません。
-- `sort` は `char[]`・`int[]`・`long[]` に、転倒数を扱うメソッドは `int[]`・`long[]` に対応します。
+- `sort` は `char[]`・`int[]`・`long[]` に、転倒数を扱うメソッドは `int[]`・`long[]` に対応します。`sort` には、複数の行を連動させる `int[][]`・`long[][]` の版もあります（各行の長さは等しいものとします）。
 - 範囲は半開区間 `[l, r)` です。範囲外を指定すると `IndexOutOfBoundsException` を投げます。
 - 転倒数は、`i < j && a[i] > a[j]` を満たす組の個数です。
 - 要素数が多く、整列されていない配列には [`MergeSort`](./MergeSort.md) を使ってください。
@@ -62,3 +64,4 @@
 | **バージョン 1.0** | 2025-04-07 | 新規追加                                                                                           |
 | **バージョン 2.0** | 2026-12-10 | `insertionSort` を `sort` に改名し、`long[]` 版、範囲指定、`inversionCount`、`sortAndCount` を追加 |
 | **バージョン 3.0** | 2026-12-11 | `sort` に `char[]` 版を追加                                                                        |
+| **バージョン 4.0** | 2026-12-17 | `sort` に、複数の行を辞書順で連動させる `int[][]`・`long[][]` の版を追加                           |

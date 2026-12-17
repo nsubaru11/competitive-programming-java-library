@@ -28,6 +28,19 @@ public final class SorterExample {
 		System.out.println(t);
 		System.out.println();
 
+		// 連動ソート（x の昇順、同じなら y の昇順に、2つの配列を一緒に並べ替える）
+		int[] x = {3, 1, 3, 1}, y = {9, 8, 7, 6};
+		Sorter.sort(x, y);
+		System.out.println(Arrays.toString(x));
+		System.out.println(Arrays.toString(y));
+		System.out.println();
+
+		// 連動ソート（行を連動させる。a[k][i] の列 i を、0行目、1行目の順に比べる）
+		long[][] rows = {{2, 1, 2, 1}, {9, 8, 7, 6}, {0, 1, 2, 3}};
+		Sorter.sort(rows);
+		System.out.println(Arrays.deepToString(rows));
+		System.out.println();
+
 		// 判定
 		System.out.println(Sorter.isSorted(a));
 		System.out.println();

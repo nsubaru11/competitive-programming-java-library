@@ -106,4 +106,33 @@ final class InsertionSortTest extends SortContract {
 		assertEquals(5, InsertionSort.sortAndCount(b));
 		assertArrayEquals(new long[]{1, 2, 3, 5, 8, 9}, b);
 	}
+
+	@RepeatedTest(200)
+	void linkedIntRowsMatchReference(final RepetitionInfo info) {
+		final Random random = new Random(info.getCurrentRepetition());
+		final LinkedSortSupport c = LinkedSortSupport.of(random, 1 + random.nextInt(5), 60, true, false);
+		final int[][] a = c.ints();
+		InsertionSort.sort(a, c.l(), c.r());
+		assertArrayEquals(c.expectedInts(), a, c.message());
+	}
+
+	@RepeatedTest(200)
+	void linkedLongRowsMatchReference(final RepetitionInfo info) {
+		final Random random = new Random(1000 + info.getCurrentRepetition());
+		final LinkedSortSupport c = LinkedSortSupport.of(random, 1 + random.nextInt(5), 60, false, false);
+		final long[][] a = c.longs();
+		InsertionSort.sort(a, c.l(), c.r());
+		assertArrayEquals(c.expected(), a, c.message());
+	}
+
+	@Test
+	void linkedSortComparesRowsInOrder() {
+		final int[][] a = {{2, 1, 2, 1, 2}, {9, 8, 7, 6, 5}, {0, 0, 0, 0, 0}};
+		InsertionSort.sort(a);
+		assertArrayEquals(new int[][]{{1, 1, 2, 2, 2}, {6, 8, 5, 7, 9}, {0, 0, 0, 0, 0}}, a);
+
+		final long[][] b = {{1, 1, 1}, {3, 1, 2}};
+		InsertionSort.sort(b, 1, 3);
+		assertArrayEquals(new long[][]{{1, 1, 1}, {3, 1, 2}}, b);
+	}
 }
