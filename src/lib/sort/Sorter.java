@@ -97,10 +97,17 @@ public final class Sorter {
 
 	/**
 	 * 列 {@code (x[i], y[i])} を辞書順の昇順に並べ替えます。x と y の長さは等しいものとします。
-	 * 2つの値を1つの long にまとめて {@link RadixSort} で整列します。
+	 * 上位32ビットに x、下位32ビットに符号ビットを反転した y を詰めた long を整列して、元に戻します。
 	 */
 	public static void sort(final int[] x, final int[] y) {
-		RadixSort.sort(x, y);
+		final int n = x.length;
+		final long[] a = new long[n];
+		for (int i = 0; i < n; i++) a[i] = (long) x[i] << 32 | (y[i] ^ Integer.MIN_VALUE) & 0xFFFFFFFFL;
+		sort(a);
+		for (int i = 0; i < n; i++) {
+			x[i] = (int) (a[i] >> 32);
+			y[i] = (int) a[i] ^ Integer.MIN_VALUE;
+		}
 	}
 
 	/**
@@ -116,7 +123,7 @@ public final class Sorter {
 	 * 1行なら通常の整列、2行なら {@link #sort(int[], int[])}、3行以上は {@link MergeSort} で整列します。
 	 */
 	public static void sort(final int[][] a) {
-		if (a.length == 2) RadixSort.sort(a[0], a[1]);
+		if (a.length == 2) sort(a[0], a[1]);
 		else if (a.length > 2) MergeSort.sort(a);
 		else if (a.length == 1) sort(a[0]);
 	}

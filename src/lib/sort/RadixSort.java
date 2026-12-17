@@ -157,39 +157,6 @@ public final class RadixSort {
 	}
 
 	/**
-	 * 列 {@code (x[i], y[i])} を辞書順の昇順に整列する。x と y の長さは等しいものとする。
-	 *
-	 * @param x 1つ目の配列（先に比べる）
-	 * @param y 2つ目の配列
-	 */
-	public static void sort(final int[] x, final int[] y) {
-		sort(x, y, 0, x.length);
-	}
-
-	/**
-	 * 半開区間 {@code [l, r)} の列 {@code (x[i], y[i])} を辞書順の昇順に整列する。
-	 * 上位32ビットに x、下位32ビットに符号ビットを反転した y を詰めた long を整列し、元に戻す。
-	 *
-	 * @param x 1つ目の配列（先に比べる）
-	 * @param y 2つ目の配列
-	 * @param l 区間の左端（含む）
-	 * @param r 区間の右端（含まない）
-	 */
-	public static void sort(final int[] x, final int[] y, final int l, final int r) {
-		Objects.checkFromToIndex(l, r, x.length);
-		Objects.checkFromToIndex(l, r, y.length);
-		final int n = r - l;
-		final long[] a = new long[n];
-		for (int i = 0; i < n; i++) a[i] = (long) x[l + i] << 32 | (y[l + i] ^ Integer.MIN_VALUE) & 0xFFFFFFFFL;
-		sort(a, 0, n);
-		for (int i = 0; i < n; i++) {
-			final long v = a[i];
-			x[l + i] = (int) (v >> 32);
-			y[l + i] = (int) v ^ Integer.MIN_VALUE;
-		}
-	}
-
-	/**
 	 * 桁ごとの個数を、first の桁から順に offset から並べたときの開始位置に置き換える。
 	 */
 	private static void toStartIndexes(final int[] count, final int first, final int offset) {
