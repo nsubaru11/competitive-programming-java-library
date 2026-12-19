@@ -6,10 +6,9 @@ import java.util.function.*;
 import lib.ds.*;
 
 /**
- * int値の区間アフィン変換と、区間和・区間二乗和を法 mod で求めるセグメント木。各操作を O(log n) で行う。
- * 添字は0始まり、区間は半開区間 {@code [l, r)} とし、{@code l >= r} の空区間では取得は0を返し、更新は何もしない。範囲外では IndexOutOfBoundsException を投げる。
- * mod の既定値は998244353とし、{@code 1 <= mod <= 2 * 10^9} とする。取得値と戻り値は {@code [0, mod)} に正規化する。
- * 単一点の set は更新前の値、単一点の add・multiply・affine は更新後の値を返す。affine は {@code 現在値 * m + d} へ更新する。
+ * 区間アフィン変換と区間和・二乗和（query2）を O(log n) で扱います。法は 1 以上 2 × 10⁹ 以下（既定 998244353）で、値は [0, mod) に正規化します。
+ * {@code l >= r} なら和は 0 で更新は行いません。範囲外では IndexOutOfBoundsException を投げます。
+ * affine は旧値 × m + d に更新します。点の set は旧値、他の点更新は新値を返します。
  */
 public final class IntSquareSumSegmentTree implements IntCollection {
 	private static final long IDENTITY_LAZY = 1L << 32;
@@ -156,9 +155,6 @@ public final class IntSquareSumSegmentTree implements IntCollection {
 		return normalize((int) (ans % mod));
 	}
 
-	/**
-	 * {@code [l, r)} の各要素の二乗の和を返す。
-	 */
 	public int query2(int l, int r) {
 		if (l >= r) return 0;
 		Objects.checkFromToIndex(l, r, size);
@@ -177,9 +173,6 @@ public final class IntSquareSumSegmentTree implements IntCollection {
 		return normalize(tree[1]);
 	}
 
-	/**
-	 * 全要素の二乗の和を返す。
-	 */
 	public int query2All() {
 		return normalize(tree2[1]);
 	}

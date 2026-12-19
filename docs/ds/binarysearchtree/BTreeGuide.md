@@ -1,6 +1,6 @@
 # BTree 利用ガイド（未実装）
 
-> 多分岐の平衡探索木であるB木を実装するためのTODO雛形です。
+> 多分岐の平衡探索木であるB木を実装するためのひな形です。
 
 [← README: Binary Search Tree](./README.md) · ソース: [BTree.java](../../../src/lib/ds/set/BTree.java)
 
@@ -15,7 +15,7 @@
 ## 特徴
 
 - 予定している計算量は検索・挿入・削除 $\mathcal{O}(\log n)$
-- 現在はクラス宣言とTODOコメントのみ
+- 公開 API は未実装です。
 
 ## 依存関係
 

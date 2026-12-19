@@ -2,33 +2,28 @@ package lib.ds.trie;
 
 import java.util.*;
 
+/** ダブル配列トライ。build は入力配列をその場でソートし、全単語を一括登録します。 */
 public final class DoubleArrayTrie {
 	private final int size;
-	private int[] base;  // BASE配列
-	private int[] check; // CHECK配列
-	private boolean[] terminal; // 終端フラグ
+	private int[] base;
+	private int[] check;
+	private boolean[] terminal;
 
 	public DoubleArrayTrie(int capacity) {
 		this.base = new int[capacity];
 		this.check = new int[capacity];
 		this.terminal = new boolean[capacity];
-		// 未使用スロットは-1（check==0はルートの子と区別できないため）
+		// 親がルートなら 0 なので未使用は -1
 		java.util.Arrays.fill(check, -1);
 		this.size = 1;
 	}
 
-	/**
-	 * 静的構築（全単語を一度に登録）
-	 */
 	public void build(String[] words) {
-		// 1. ソート
 		java.util.Arrays.sort(words);
 
-		// 2. Trie構築
 		Node root = buildTrie(words);
 
-		// 3. Double Array変換
-		base[0] = 1; // ルートのBASE
+		base[0] = 1;
 		allocate(root, 0);
 	}
 
@@ -47,11 +42,10 @@ public final class DoubleArrayTrie {
 	private void allocate(Node node, int parentIdx) {
 		if (node.children.isEmpty()) return;
 
-		// 空きBASE値を探索
 		int baseVal = findBase(node.children.keySet());
 		base[parentIdx] = baseVal;
 
-		// 再帰前に全ての子のスロットを確保する（再帰中のfindBaseに横取りされないように）
+		// 再帰先に奪われないよう全ての子のスロットを先に確保する
 		for (var entry : node.children.entrySet()) {
 			int childIdx = baseVal + entry.getKey();
 			ensureCapacity(childIdx + 1);

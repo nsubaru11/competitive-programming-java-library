@@ -4,9 +4,8 @@ import java.util.*;
 import java.util.function.*;
 
 /**
- * long値の配列を更新する共通インターフェース。添字は0始まり、区間は半開区間 {@code [l, r)} とする。
- * set は更新前の値、add・multiply・affine・apply は更新後の値を返し、配列全体を変更するメソッドは自身を返す。
- * affine は {@code 現在値 * m + d}、apply は {@code f(現在値, x)} へ更新する。
+ * 0 始まりの配列更新。set は旧値、他の点更新は新値、全体の更新は自身を返します。
+ * affine は旧値 × m + d、apply は f(旧値, x) に更新します。
  */
 public interface LongMutableArray extends LongArray {
 

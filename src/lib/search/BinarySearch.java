@@ -1,13 +1,9 @@
 package lib.search;
 
 /**
- * 比較関数による整数範囲の二分探索。範囲は半開区間 {@code [l, r)} とし、l が負でもよい。
- * 比較関数 {@code compare(i)} は添字 i の値が目標より小さければ負、一致すれば0、大きければ正を返し、i について単調とする。
- * contains は一致する添字の有無を返す。lowerBound は最初の一致位置、upperBound は最後の一致位置を返し、
- * 一致する添字がなければ {@code ~(挿入位置)} を返す。l が負の範囲では、この戻り値が見つかった添字と区別できない。
- * count は一致する添字の個数を返す。
+ * 整数区間の二分探索。compare(i) の符号は目標との大小に応じて負・0・正の順に並ぶものとします。
+ * lowerBound は最初、upperBound は最後の一致位置を返します。不一致なら ~(挿入位置) を返し、l が負の場合は一致位置と区別できないことがあります。
  */
-@SuppressWarnings("unused")
 public final class BinarySearch {
 
 	private BinarySearch() {}
@@ -51,53 +47,53 @@ public final class BinarySearch {
 	// endregion
 
 	// region binarySearch
-	private static boolean binarySearchNormal(long l, long r, final CompareFunction comparator) {
-		while (l <= r) {
-			final long m = (l & r) + ((l ^ r) >> 1);
+	private static boolean binarySearchNormal(long i, long j, final CompareFunction comparator) {
+		while (i <= j) {
+			final long m = (i & j) + ((i ^ j) >> 1);
 			final int c = comparator.compare(m);
-			if (c > 0) r = m - 1;
-			else if (c < 0) l = m + 1;
+			if (c > 0) j = m - 1;
+			else if (c < 0) i = m + 1;
 			else return true;
 		}
 		return false;
 	}
 
-	private static long binarySearchLowerBound(long l, long r, final CompareFunction comparator) {
+	private static long binarySearchLowerBound(long i, long j, final CompareFunction comparator) {
 		boolean found = false;
-		long ans = l - 1;
-		while (l <= r) {
-			final long m = (l & r) + ((l ^ r) >> 1);
+		long ans = i - 1;
+		while (i <= j) {
+			final long m = (i & j) + ((i ^ j) >> 1);
 			final int c = comparator.compare(m);
 			if (c < 0) {
-				l = m + 1;
+				i = m + 1;
 			} else {
 				if (c == 0) {
 					ans = m;
 					found = true;
 				}
-				r = m - 1;
+				j = m - 1;
 			}
 		}
-		return found ? ans : ~l;
+		return found ? ans : ~i;
 	}
 
-	private static long binarySearchUpperBound(long l, long r, final CompareFunction comparator) {
+	private static long binarySearchUpperBound(long i, long j, final CompareFunction comparator) {
 		boolean found = false;
-		long ans = l - 1;
-		while (l <= r) {
-			final long m = (l & r) + ((l ^ r) >> 1);
+		long ans = i - 1;
+		while (i <= j) {
+			final long m = (i & j) + ((i ^ j) >> 1);
 			final int c = comparator.compare(m);
 			if (c > 0) {
-				r = m - 1;
+				j = m - 1;
 			} else {
 				if (c == 0) {
 					ans = m;
 					found = true;
 				}
-				l = m + 1;
+				i = m + 1;
 			}
 		}
-		return found ? ans : ~l;
+		return found ? ans : ~i;
 	}
 	// endregion
 

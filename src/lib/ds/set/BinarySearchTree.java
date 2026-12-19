@@ -4,7 +4,7 @@ import java.lang.reflect.*;
 import java.util.*;
 import java.util.stream.*;
 
-@SuppressWarnings({"unused", "unchecked"})
+@SuppressWarnings("unchecked")
 public class BinarySearchTree<T extends Comparable<T>> implements Collection<T> {
 	private final Comparator<? super T> comparator;
 	private int size;
@@ -43,12 +43,12 @@ public class BinarySearchTree<T extends Comparable<T>> implements Collection<T> 
 	}
 
 	public Object[] toArray() {
-		Object[] arr = new Object[size];
+		Object[] a = new Object[size];
 		int i = 0;
 		for (T t : this) {
-			arr[i++] = t;
+			a[i++] = t;
 		}
-		return arr;
+		return a;
 	}
 
 	public <T1> T1[] toArray(T1[] a) {
@@ -242,11 +242,11 @@ public class BinarySearchTree<T extends Comparable<T>> implements Collection<T> 
 			} else {
 				if (left == null) return right;
 				if (right == null) return left;
-				Node temp = left.extractMax();
-				if (temp != left) temp.setLeft(left);
-				temp.setRight(right);
-				temp.updateNode();
-				return temp;
+				Node tmp = left.extractMax();
+				if (tmp != left) tmp.setLeft(left);
+				tmp.setRight(right);
+				tmp.updateNode();
+				return tmp;
 			}
 			updateNode();
 			return this;

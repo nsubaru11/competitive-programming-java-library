@@ -6,7 +6,7 @@ import java.util.stream.*;
 
 import static java.lang.Math.*;
 
-@SuppressWarnings({"unused", "unchecked"})
+@SuppressWarnings("unchecked")
 public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 	private final Comparator<? super T> comparator;
 	private Node root;
@@ -123,10 +123,10 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 
 	public T[] toArray() {
 		if (size == 0) return (T[]) new Comparable[0];
-		final T[] arr = (T[]) Array.newInstance(first.getClass(), size);
+		final T[] a = (T[]) Array.newInstance(first.getClass(), size);
 		int i = 0;
-		for (final T t : this) arr[i++] = t;
-		return arr;
+		for (final T t : this) a[i++] = t;
+		return a;
 	}
 
 	public Stream<T> stream() {
@@ -259,16 +259,16 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 
 	public T pollFirst() {
 		if (size == 0) return null;
-		final T temp = first;
+		final T tmp = first;
 		removeAt(0);
-		return temp;
+		return tmp;
 	}
 
 	public T pollLast() {
 		if (size == 0) return null;
-		final T temp = last;
+		final T tmp = last;
 		removeAt(size - 1);
-		return temp;
+		return tmp;
 	}
 
 	private void update() {
@@ -364,30 +364,30 @@ public final class AVLSet<T extends Comparable<T>> implements Iterable<T> {
 		private Node removeInternal() {
 			if (left == null) return right;
 			if (right == null) return left;
-			final Node temp;
+			final Node tmp;
 			if (leftHeight() >= rightHeight()) {
-				temp = left.extractMax();
-				if (temp == left) {
-					setLeft(temp.left);
+				tmp = left.extractMax();
+				if (tmp == left) {
+					setLeft(tmp.left);
 				} else {
 					final int bf = left.leftHeight() - left.rightHeight();
 					setLeft(abs(bf) <= 1 ? left : left.rotate(bf));
 				}
 			} else {
-				temp = right.extractMin();
-				if (temp == right) {
-					setRight(temp.right);
+				tmp = right.extractMin();
+				if (tmp == right) {
+					setRight(tmp.right);
 				} else {
 					final int bf = right.leftHeight() - right.rightHeight();
 					setRight(abs(bf) <= 1 ? right : right.rotate(bf));
 				}
 			}
-			temp.parent = parent;
-			temp.setLeft(left);
-			temp.setRight(right);
-			temp.updateNode();
-			final int bf = temp.leftHeight() - temp.rightHeight();
-			return abs(bf) <= 1 ? temp : temp.rotate(bf);
+			tmp.parent = parent;
+			tmp.setLeft(left);
+			tmp.setRight(right);
+			tmp.updateNode();
+			final int bf = tmp.leftHeight() - tmp.rightHeight();
+			return abs(bf) <= 1 ? tmp : tmp.rotate(bf);
 		}
 
 		private Node extractMin() {

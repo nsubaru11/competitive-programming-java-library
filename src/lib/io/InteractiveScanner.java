@@ -12,7 +12,6 @@ import lib.sort.*;
 
 import static java.util.Arrays.*;
 
-@SuppressWarnings("unused")
 public final class InteractiveScanner implements AutoCloseable {
 	private static final VarHandle LONG_HANDLE = MethodHandles.byteArrayViewVarHandle(long[].class, ByteOrder.LITTLE_ENDIAN);
 	private static final int DEFAULT_BUFFER_SIZE = 1 << 20;
@@ -257,10 +256,10 @@ public final class InteractiveScanner implements AutoCloseable {
 			intPart = (intPart << 3) + (intPart << 1) + (b & 15);
 			b = buf[p++];
 		} while ('0' <= b && b <= '9');
-		double result = intPart;
-		if (b == '.') result += parseFracPart(p, len, buf);
+		double res = intPart;
+		if (b == '.') res += parseFracPart(p, len, buf);
 		else pos = p;
-		return negative ? -result : result;
+		return negative ? -res : res;
 	}
 
 	private double nextDoubleSlow(int b, final boolean negative) {
@@ -281,10 +280,10 @@ public final class InteractiveScanner implements AutoCloseable {
 			}
 			b = buf[p++];
 		} while ('0' <= b && b <= '9');
-		double result = intPart;
-		if (b == '.') result += parseFracPart(p, len, buf);
+		double res = intPart;
+		if (b == '.') res += parseFracPart(p, len, buf);
 		else pos = p;
-		return negative ? -result : result;
+		return negative ? -res : res;
 	}
 
 	private double parseFracPart(int p, int len, final byte[] buf) {
@@ -911,10 +910,10 @@ public final class InteractiveScanner implements AutoCloseable {
 		return nextCharMultiset(n, 'a', 'z');
 	}
 
-	public int[] nextCharMultiset(int n, final char l, final char r) {
-		final int[] multiset = new int[r - l + 1];
+	public int[] nextCharMultiset(int n, final char i, final char j) {
+		final int[] multiset = new int[j - i + 1];
 		while (n-- > 0) {
-			final int c = nextChar() - l;
+			final int c = nextChar() - i;
 			multiset[c]++;
 		}
 		return multiset;

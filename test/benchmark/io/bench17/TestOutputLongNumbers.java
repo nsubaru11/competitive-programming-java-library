@@ -9,7 +9,7 @@ import lib.io.compat17.*;
 
 import static java.lang.Math.*;
 
-@SuppressWarnings("unused")
+@SuppressWarnings("removal")
 public class TestOutputLongNumbers {
 
 	public static void main(String[] args) throws FileNotFoundException {

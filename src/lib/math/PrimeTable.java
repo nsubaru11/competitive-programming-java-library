@@ -7,21 +7,19 @@ import java.util.stream.*;
 import static java.util.Arrays.*;
 
 /**
- * エラトステネスの篩で構築した素数テーブルです。
- * 構築時に指定した上限以下の素数判定・検索を行えます。
+ * 構築上限以下の素数をエラトステネスの篩で求め、昇順に保持します。{@code get} の添字は0始まりです。
+ * <p>近傍検索は該当する素数がなければ -1 を返します。判定・計数・検索の引数は上限以下、{@code higherPrime} は上限未満とします。
+ * <p>素因数分解には元の値の平方根以上の上限が必要です。
+ * {@code primeFactors} は重複を含めて昇順に列挙し、{@code uniquePrimeFactorCount} は異なる素因数だけを数えます。
+ * {@code primeFactors2D} は0行目に昇順の素因数、1行目に指数を格納します。Map 版のキーは素因数、値は指数です。
+ * {@code n <= 1} の素因数は0個です。コレクションの反復順と重複の扱いは指定した型に従います。
  */
-@SuppressWarnings("unused")
 public final class PrimeTable implements Iterable<Long> {
 	private final long limitValue;
 	private final long[] oddBits;
 	private long[] primes;
 	private int primeCount;
 
-	/**
-	 * {@code 0} 以上 {@code n} 以下の素数テーブルを構築します。
-	 *
-	 * @param n テーブルの上限
-	 */
 	public PrimeTable(final long n) {
 		primeCount = 0;
 		limitValue = n;
@@ -29,31 +27,14 @@ public final class PrimeTable implements Iterable<Long> {
 		sieve(n);
 	}
 
-	/**
-	 * 構築時に指定した上限を返します。
-	 *
-	 * @return テーブルの上限
-	 */
 	public long getLimitValue() {
 		return limitValue;
 	}
 
-	/**
-	 * テーブルに格納されている素数の個数を返します。
-	 *
-	 * @return 素数の個数
-	 */
 	public int getPrimeCount() {
 		return primeCount;
 	}
 
-	/**
-	 * テーブル範囲内の値が素数か判定します。
-	 * {@code 0 <= n} かつ構築時の上限以下を前提とします。
-	 *
-	 * @param n 判定する値
-	 * @return 素数なら {@code true}
-	 */
 	public boolean isPrime(final long n) {
 		if (limitValue < n) throw new IllegalArgumentException();
 		if (n <= 1) return false;
@@ -62,24 +43,13 @@ public final class PrimeTable implements Iterable<Long> {
 		return isNotCompositeOdd(n);
 	}
 
-	/**
-	 * {@code n} 以下の素数の個数を返します。
-	 *
-	 * @param n 上限
-	 * @return 素数の個数
-	 */
 	public int countPrimesUpTo(final long n) {
 		if (limitValue < n) throw new IllegalArgumentException();
 		int index = binarySearch(primes, n);
 		return index < 0 ? ~index : index + 1;
 	}
 
-	/**
-	 * {@code n} 以上で最小の素数を返します。
-	 *
-	 * @param n 下限
-	 * @return 該当する素数。存在しない場合は {@code -1}
-	 */
+	/** n 以上で最小の素数を返します。 */
 	public long ceilingPrime(final long n) {
 		if (limitValue < n) throw new IllegalArgumentException();
 		int index = binarySearch(primes, n);
@@ -87,22 +57,12 @@ public final class PrimeTable implements Iterable<Long> {
 		return index >= primeCount ? -1 : primes[index];
 	}
 
-	/**
-	 * {@code n} より大きい最小の素数を返します。
-	 *
-	 * @param n 基準値
-	 * @return 該当する素数。存在しない場合は {@code -1}
-	 */
+	/** n より大きい最小の素数を返します。 */
 	public long higherPrime(final long n) {
 		return ceilingPrime(n + 1);
 	}
 
-	/**
-	 * {@code n} 以下で最大の素数を返します。
-	 *
-	 * @param n 上限
-	 * @return 該当する素数。存在しない場合は {@code -1}
-	 */
+	/** n 以下で最大の素数を返します。 */
 	public long floorPrime(final long n) {
 		if (limitValue < n) throw new IllegalArgumentException();
 		int index = binarySearch(primes, n);
@@ -110,35 +70,15 @@ public final class PrimeTable implements Iterable<Long> {
 		return index < 0 ? -1 : primes[index];
 	}
 
-	/**
-	 * {@code n} より小さい最大の素数を返します。
-	 *
-	 * @param n 基準値
-	 * @return 該当する素数。存在しない場合は {@code -1}
-	 */
+	/** n より小さい最大の素数を返します。 */
 	public long lowerPrime(final long n) {
 		return floorPrime(n - 1);
 	}
 
-	/**
-	 * 0 始まりで {@code i} 番目の素数を返します。
-	 * {@code 0 <= i < getPrimeCount()} を前提とします。
-	 *
-	 * @param i 素数の添字
-	 * @return {@code i} 番目の素数
-	 */
 	public long get(final int i) {
 		return primes[i];
 	}
 
-	/**
-	 * 異なる素因数の個数を返します。
-	 * 構築済みの素数列を利用するため、同じテーブルで複数回計算する場合に適しています。
-	 * 構築上限が元の {@code n} の平方根以上であることを前提とします。
-	 *
-	 * @param n 素因数を数える整数
-	 * @return 異なる素因数の個数。{@code n <= 1} では 0
-	 */
 	public int uniquePrimeFactorCount(long n) {
 		if (n <= 1) return 0;
 		int count = 0;
@@ -152,13 +92,7 @@ public final class PrimeTable implements Iterable<Long> {
 		return n > 1 ? count + 1 : count;
 	}
 
-	/**
-	 * 重複を含む素因数の個数を返します。
-	 * 構築上限が元の {@code n} の平方根以上であることを前提とします。
-	 *
-	 * @param n 素因数を数える整数
-	 * @return 重複を含む素因数の個数。{@code n <= 1} では 0
-	 */
+	/** 素因数を重複込みで数えます。 */
 	public int primeFactorCount(long n) {
 		if (n <= 1) return 0;
 		int count = 0;
@@ -170,13 +104,6 @@ public final class PrimeTable implements Iterable<Long> {
 		return n > 1 ? count + 1 : count;
 	}
 
-	/**
-	 * 素因数を重複込みの昇順配列で返します。
-	 * 構築上限が元の {@code n} の平方根以上であることを前提とします。
-	 *
-	 * @param n 分解する正の整数
-	 * @return 素因数の昇順配列。{@code n <= 1} では空配列
-	 */
 	public int[] primeFactors(int n) {
 		if (n <= 1) return new int[0];
 		final int[] factors = new int[32];
@@ -190,13 +117,6 @@ public final class PrimeTable implements Iterable<Long> {
 		return copyOf(factors, size);
 	}
 
-	/**
-	 * 素因数を重複込みの昇順配列で返します。
-	 * 構築上限が元の {@code n} の平方根以上であることを前提とします。
-	 *
-	 * @param n 分解する正の整数
-	 * @return 素因数の昇順配列。{@code n <= 1} では空配列
-	 */
 	public long[] primeFactors(long n) {
 		if (n <= 1) return new long[0];
 		final long[] factors = new long[64];
@@ -210,15 +130,6 @@ public final class PrimeTable implements Iterable<Long> {
 		return copyOf(factors, size);
 	}
 
-	/**
-	 * 素因数を重複込みの昇順で指定されたコレクションへ追加します。
-	 * 構築上限が元の {@code n} の平方根以上であることを前提とします。
-	 *
-	 * @param n        分解する正の整数
-	 * @param supplier 結果コレクションの生成器
-	 * @param <T>      コレクション型
-	 * @return 素因数を格納したコレクション。{@code n <= 1} では空
-	 */
 	public <T extends Collection<Integer>> T primeFactors(int n, final Supplier<T> supplier) {
 		final T factors = supplier.get();
 		if (n <= 1) return factors;
@@ -231,15 +142,6 @@ public final class PrimeTable implements Iterable<Long> {
 		return factors;
 	}
 
-	/**
-	 * 素因数を重複込みの昇順で指定されたコレクションへ追加します。
-	 * 構築上限が元の {@code n} の平方根以上であることを前提とします。
-	 *
-	 * @param n        分解する正の整数
-	 * @param supplier 結果コレクションの生成器
-	 * @param <T>      コレクション型
-	 * @return 素因数を格納したコレクション。{@code n <= 1} では空
-	 */
 	public <T extends Collection<Long>> T primeFactors(long n, final Supplier<T> supplier) {
 		final T factors = supplier.get();
 		if (n <= 1) return factors;
@@ -252,13 +154,6 @@ public final class PrimeTable implements Iterable<Long> {
 		return factors;
 	}
 
-	/**
-	 * 素因数と指数の対応を2次元配列で返します。
-	 * 構築上限が元の {@code n} の平方根以上であることを前提とします。
-	 *
-	 * @param n 分解する正の整数
-	 * @return {@code [0]}に素因数、{@code [1]}に指数を格納した配列。{@code n <= 1} では {@code [2][0]}
-	 */
 	public int[][] primeFactors2D(int n) {
 		if (n <= 1) return new int[2][0];
 		final int[][] res = new int[2][10];
@@ -280,13 +175,6 @@ public final class PrimeTable implements Iterable<Long> {
 		return size == res[0].length ? res : new int[][]{copyOf(res[0], size), copyOf(res[1], size)};
 	}
 
-	/**
-	 * 素因数と指数の対応を2次元配列で返します。
-	 * 構築上限が元の {@code n} の平方根以上であることを前提とします。
-	 *
-	 * @param n 分解する正の整数
-	 * @return {@code [0]}に素因数、{@code [1]}に指数を格納した配列。{@code n <= 1} では {@code [2][0]}
-	 */
 	public long[][] primeFactors2D(long n) {
 		if (n <= 1) return new long[2][0];
 		final long[][] res = new long[2][16];
@@ -308,15 +196,6 @@ public final class PrimeTable implements Iterable<Long> {
 		return size == res[0].length ? res : new long[][]{copyOf(res[0], size), copyOf(res[1], size)};
 	}
 
-	/**
-	 * 素因数と指数の対応を指定された Map に格納します。
-	 * 構築上限が元の {@code n} の平方根以上であることを前提とします。
-	 *
-	 * @param n        分解する正の整数
-	 * @param supplier 結果 Map の生成器
-	 * @param <T>      Map 型
-	 * @return 素因数をキー、指数を値とする Map
-	 */
 	public <T extends Map<Integer, Integer>> T primeFactorsMap(int n, final Supplier<T> supplier) {
 		final T factors = supplier.get();
 		if (n <= 1) return factors;
@@ -331,15 +210,6 @@ public final class PrimeTable implements Iterable<Long> {
 		return factors;
 	}
 
-	/**
-	 * 素因数と指数の対応を指定された Map に格納します。
-	 * 構築上限が元の {@code n} の平方根以上であることを前提とします。
-	 *
-	 * @param n        分解する正の整数
-	 * @param supplier 結果 Map の生成器
-	 * @param <T>      Map 型
-	 * @return 素因数をキー、指数を値とする Map
-	 */
 	public <T extends Map<Long, Integer>> T primeFactorsMap(long n, final Supplier<T> supplier) {
 		final T factors = supplier.get();
 		if (n <= 1) return factors;
@@ -354,11 +224,6 @@ public final class PrimeTable implements Iterable<Long> {
 		return factors;
 	}
 
-	/**
-	 * テーブル内の素数を昇順に走査する iterator を返します。
-	 *
-	 * @return 素数を昇順に返す iterator
-	 */
 	public PrimitiveIterator.OfLong iterator() {
 		return new PrimitiveIterator.OfLong() {
 			private int index = 0;
@@ -374,11 +239,6 @@ public final class PrimeTable implements Iterable<Long> {
 		};
 	}
 
-	/**
-	 * テーブル内の素数を昇順の {@link LongStream} として返します。
-	 *
-	 * @return 素数の昇順 stream
-	 */
 	public LongStream stream() {
 		return Arrays.stream(primes);
 	}

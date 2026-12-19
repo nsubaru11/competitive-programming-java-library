@@ -10,80 +10,62 @@ import lib.sort.*;
 import static java.util.Arrays.*;
 
 /**
- * 配列に対する代表的なアルゴリズムを提供します。
+ * 配列の集計・探索・並べ替えを行います。{@code len} は先頭からの要素数です。
+ *
+ * <p>{@code min}・{@code max}・{@code argMin}・{@code argMax} は空でない配列が対象です。
+ * {@code argMin}・{@code argMax} は極値の最初の添字を返します。
+ * {@code indexOf}・{@code lastIndexOf} は見つからなければ {@code -1} を返します。
+ * <p>2次元配列の {@code reverse} と {@code swapRow} は行単位で操作します。
+ * <p>{@code freq} は {@code [0, size)} の各値を数えます。{@code Lower} は英小文字、{@code Upper} は英大文字が対象です。
+ * {@code mexLower}・{@code mexUpper} は含まれない最小の文字を、全26文字があれば {@code '\0'} を返します。
  */
-@SuppressWarnings("unused")
 public final class ArrayUtils {
 	private ArrayUtils() {}
 
 	// region < statistics >
 
-	/**
-	 * 配列の総和を返します。
-	 */
 	public static long sum(final int[] a) {
 		long sum = 0;
 		for (final int v : a) sum += v;
 		return sum;
 	}
 
-	/**
-	 * 配列の総和を返します。
-	 */
 	public static long sum(final long[] a) {
 		long sum = 0;
 		for (final long v : a) sum += v;
 		return sum;
 	}
 
-	/**
-	 * 配列の総和を返します。
-	 */
 	public static long sum(final IntArray a) {
 		long sum = 0;
 		for (int i = 0; i < a.size(); i++) sum += a.get(i);
 		return sum;
 	}
 
-	/**
-	 * 配列の総和を返します。
-	 */
 	public static long sum(final LongArray a) {
 		long sum = 0;
 		for (int i = 0; i < a.size(); i++) sum += a.get(i);
 		return sum;
 	}
 
-	/**
-	 * 配列の最小値を返します。
-	 */
 	public static char min(final char[] a) {
 		char min = a[0];
 		for (int i = 1; i < a.length; i++) if (a[i] < min) min = a[i];
 		return min;
 	}
 
-	/**
-	 * 配列の最小値を返します。
-	 */
 	public static int min(final int[] a) {
 		int min = a[0];
 		for (int i = 1; i < a.length; i++) if (a[i] < min) min = a[i];
 		return min;
 	}
 
-	/**
-	 * 配列の最小値を返します。
-	 */
 	public static long min(final long[] a) {
 		long min = a[0];
 		for (int i = 1; i < a.length; i++) if (a[i] < min) min = a[i];
 		return min;
 	}
 
-	/**
-	 * 配列の最小値を返します。
-	 */
 	public static int min(final IntArray a) {
 		int min = a.get(0);
 		for (int i = 1; i < a.size(); i++) {
@@ -93,9 +75,6 @@ public final class ArrayUtils {
 		return min;
 	}
 
-	/**
-	 * 配列の最小値を返します。
-	 */
 	public static long min(final LongArray a) {
 		long min = a.get(0);
 		for (int i = 1; i < a.size(); i++) {
@@ -105,36 +84,24 @@ public final class ArrayUtils {
 		return min;
 	}
 
-	/**
-	 * 配列の最大値を返します。
-	 */
 	public static char max(final char[] a) {
 		char max = a[0];
 		for (int i = 1; i < a.length; i++) if (a[i] > max) max = a[i];
 		return max;
 	}
 
-	/**
-	 * 配列の最大値を返します。
-	 */
 	public static int max(final int[] a) {
 		int max = a[0];
 		for (int i = 1; i < a.length; i++) if (a[i] > max) max = a[i];
 		return max;
 	}
 
-	/**
-	 * 配列の最大値を返します。
-	 */
 	public static long max(final long[] a) {
 		long max = a[0];
 		for (int i = 1; i < a.length; i++) if (a[i] > max) max = a[i];
 		return max;
 	}
 
-	/**
-	 * 配列の最大値を返します。
-	 */
 	public static int max(final IntArray a) {
 		int max = a.get(0);
 		for (int i = 1; i < a.size(); i++) {
@@ -144,9 +111,6 @@ public final class ArrayUtils {
 		return max;
 	}
 
-	/**
-	 * 配列の最大値を返します。
-	 */
 	public static long max(final LongArray a) {
 		long max = a.get(0);
 		for (int i = 1; i < a.size(); i++) {
@@ -156,36 +120,24 @@ public final class ArrayUtils {
 		return max;
 	}
 
-	/**
-	 * 最小値が最初に現れる添字を返します。
-	 */
 	public static int argMin(final char[] a) {
 		int idx = 0;
 		for (int i = 1; i < a.length; i++) if (a[i] < a[idx]) idx = i;
 		return idx;
 	}
 
-	/**
-	 * 最小値が最初に現れる添字を返します。
-	 */
 	public static int argMin(final int[] a) {
 		int idx = 0;
 		for (int i = 1; i < a.length; i++) if (a[i] < a[idx]) idx = i;
 		return idx;
 	}
 
-	/**
-	 * 最小値が最初に現れる添字を返します。
-	 */
 	public static int argMin(final long[] a) {
 		int idx = 0;
 		for (int i = 1; i < a.length; i++) if (a[i] < a[idx]) idx = i;
 		return idx;
 	}
 
-	/**
-	 * 最小値が最初に現れる添字を返します。
-	 */
 	public static int argMin(final IntArray a) {
 		int idx = 0, min = a.get(0);
 		for (int i = 1; i < a.size(); i++) {
@@ -198,9 +150,6 @@ public final class ArrayUtils {
 		return idx;
 	}
 
-	/**
-	 * 最小値が最初に現れる添字を返します。
-	 */
 	public static int argMin(final LongArray a) {
 		int idx = 0;
 		long min = a.get(0);
@@ -214,36 +163,24 @@ public final class ArrayUtils {
 		return idx;
 	}
 
-	/**
-	 * 最大値が最初に現れる添字を返します。
-	 */
 	public static int argMax(final char[] a) {
 		int idx = 0;
 		for (int i = 1; i < a.length; i++) if (a[i] > a[idx]) idx = i;
 		return idx;
 	}
 
-	/**
-	 * 最大値が最初に現れる添字を返します。
-	 */
 	public static int argMax(final int[] a) {
 		int idx = 0;
 		for (int i = 1; i < a.length; i++) if (a[i] > a[idx]) idx = i;
 		return idx;
 	}
 
-	/**
-	 * 最大値が最初に現れる添字を返します。
-	 */
 	public static int argMax(final long[] a) {
 		int idx = 0;
 		for (int i = 1; i < a.length; i++) if (a[i] > a[idx]) idx = i;
 		return idx;
 	}
 
-	/**
-	 * 最大値が最初に現れる添字を返します。
-	 */
 	public static int argMax(final IntArray a) {
 		int idx = 0, max = a.get(0);
 		for (int i = 1; i < a.size(); i++) {
@@ -256,9 +193,6 @@ public final class ArrayUtils {
 		return idx;
 	}
 
-	/**
-	 * 最大値が最初に現れる添字を返します。
-	 */
 	public static int argMax(final LongArray a) {
 		int idx = 0;
 		long max = a.get(0);
@@ -275,126 +209,81 @@ public final class ArrayUtils {
 
 	// region < linear search >
 
-	/**
-	 * 指定値の出現回数を返します。
-	 */
 	public static int count(final char[] a, final char t) {
 		int cnt = 0;
 		for (final int v : a) if (v == t) cnt++;
 		return cnt;
 	}
 
-	/**
-	 * 指定値の出現回数を返します。
-	 */
 	public static int count(final int[] a, final int t) {
 		int cnt = 0;
 		for (final int v : a) if (v == t) cnt++;
 		return cnt;
 	}
 
-	/**
-	 * 指定値の出現回数を返します。
-	 */
 	public static int count(final long[] a, final long t) {
 		int cnt = 0;
 		for (final long v : a) if (v == t) cnt++;
 		return cnt;
 	}
 
-	/**
-	 * 指定値の出現回数を返します。
-	 */
 	public static int count(final IntArray a, final int t) {
 		int cnt = 0;
 		for (int i = 0; i < a.size(); i++) if (a.get(i) == t) cnt++;
 		return cnt;
 	}
 
-	/**
-	 * 指定値の出現回数を返します。
-	 */
 	public static int count(final LongArray a, final long t) {
 		int cnt = 0;
 		for (int i = 0; i < a.size(); i++) if (a.get(i) == t) cnt++;
 		return cnt;
 	}
 
-	/**
-	 * 指定値が最初に現れる添字を返します。
-	 */
 	public static int indexOf(final char[] a, final char t) {
 		for (int i = 0; i < a.length; i++) if (a[i] == t) return i;
 		return -1;
 	}
 
-	/**
-	 * 指定値が最初に現れる添字を返します。
-	 */
 	public static int indexOf(final int[] a, final int t) {
 		for (int i = 0; i < a.length; i++) if (a[i] == t) return i;
 		return -1;
 	}
 
-	/**
-	 * 指定値が最初に現れる添字を返します。
-	 */
 	public static int indexOf(final long[] a, final long t) {
 		for (int i = 0; i < a.length; i++) if (a[i] == t) return i;
 		return -1;
 	}
 
-	/**
-	 * 指定値が最初に現れる添字を返します。
-	 */
 	public static int indexOf(final IntArray a, final int t) {
 		for (int i = 0; i < a.size(); i++) if (a.get(i) == t) return i;
 		return -1;
 	}
 
-	/**
-	 * 指定値が最初に現れる添字を返します。
-	 */
 	public static int indexOf(final LongArray a, final long t) {
 		for (int i = 0; i < a.size(); i++) if (a.get(i) == t) return i;
 		return -1;
 	}
 
-	/**
-	 * 指定値が最後に現れる添字を返します。
-	 */
 	public static int lastIndexOf(final char[] a, final char t) {
 		for (int i = a.length - 1; i >= 0; i--) if (a[i] == t) return i;
 		return -1;
 	}
 
-	/**
-	 * 指定値が最後に現れる添字を返します。
-	 */
 	public static int lastIndexOf(final int[] a, final int t) {
 		for (int i = a.length - 1; i >= 0; i--) if (a[i] == t) return i;
 		return -1;
 	}
 
-	/**
-	 * 指定値が最後に現れる添字を返します。
-	 */
 	public static int lastIndexOf(final long[] a, final long t) {
 		for (int i = a.length - 1; i >= 0; i--) if (a[i] == t) return i;
 		return -1;
 	}
 
-	/**
-	 * 指定値が最後に現れる添字を返します。
-	 */
 	public static int lastIndexOf(final IntArray a, final int t) {
 		for (int i = a.size() - 1; i >= 0; i--) if (a.get(i) == t) return i;
 		return -1;
 	}
 
-	/**
-	 * 指定値が最後に現れる添字を返します。
-	 */
 	public static int lastIndexOf(final LongArray a, final long t) {
 		for (int i = a.size() - 1; i >= 0; i--) if (a.get(i) == t) return i;
 		return -1;
@@ -439,138 +328,84 @@ public final class ArrayUtils {
 		return true;
 	}
 
-	/**
-	 * 配列を反転します。
-	 */
 	public static void reverse(final char[] a) {
 		reverse(a, 0, a.length);
 	}
 
-	/**
-	 * 配列の指定範囲を反転します。
-	 */
-	public static void reverse(final char[] a, int fromIdx, int toIdx) {
-		while (fromIdx < toIdx) swap(a, fromIdx++, --toIdx);
+	public static void reverse(final char[] a, int l, int r) {
+		while (l < r) swap(a, l++, --r);
 	}
 
-	/**
-	 * 配列を反転します。
-	 */
 	public static void reverse(final int[] a) {
 		reverse(a, 0, a.length);
 	}
 
-	/**
-	 * 配列の指定範囲を反転します。
-	 */
-	public static void reverse(final int[] a, int fromIdx, int toIdx) {
-		while (fromIdx < toIdx) swap(a, fromIdx++, --toIdx);
+	public static void reverse(final int[] a, int l, int r) {
+		while (l < r) swap(a, l++, --r);
 	}
 
-	/**
-	 * 配列を反転します。
-	 */
 	public static void reverse(final long[] a) {
 		reverse(a, 0, a.length);
 	}
 
-	/**
-	 * 配列の指定範囲を反転します。
-	 */
-	public static void reverse(final long[] a, int fromIdx, int toIdx) {
-		while (fromIdx < toIdx) swap(a, fromIdx++, --toIdx);
+	public static void reverse(final long[] a, int l, int r) {
+		while (l < r) swap(a, l++, --r);
 	}
 
-	/**
-	 * 配列の行を反転します。
-	 */
 	public static void reverse(final char[][] a) {
 		reverse(a, 0, a.length);
 	}
 
-	/**
-	 * 配列の指定範囲の行を反転します。
-	 */
-	public static void reverse(final char[][] a, int fromIdx, int toIdx) {
-		while (fromIdx < toIdx) swapRow(a, fromIdx++, --toIdx);
+	public static void reverse(final char[][] a, int l, int r) {
+		while (l < r) swapRow(a, l++, --r);
 	}
 
-	/**
-	 * 配列の行を反転します。
-	 */
 	public static void reverse(final int[][] a) {
 		reverse(a, 0, a.length);
 	}
 
-	/**
-	 * 配列の指定範囲の行を反転します。
-	 */
-	public static void reverse(final int[][] a, int fromIdx, int toIdx) {
-		while (fromIdx < toIdx) swapRow(a, fromIdx++, --toIdx);
+	public static void reverse(final int[][] a, int l, int r) {
+		while (l < r) swapRow(a, l++, --r);
 	}
 
-	/**
-	 * 配列の行を反転します。
-	 */
 	public static void reverse(final long[][] a) {
 		reverse(a, 0, a.length);
 	}
 
-	/**
-	 * 配列の指定範囲の行を反転します。
-	 */
-	public static void reverse(final long[][] a, int fromIdx, int toIdx) {
-		while (fromIdx < toIdx) swapRow(a, fromIdx++, --toIdx);
+	public static void reverse(final long[][] a, int l, int r) {
+		while (l < r) swapRow(a, l++, --r);
 	}
 
-	/**
-	 * 二要素を交換します。
-	 */
 	public static void swap(final char[] a, final int i, final int j) {
 		final char v = a[i];
 		a[i] = a[j];
 		a[j] = v;
 	}
 
-	/**
-	 * 二要素を交換します。
-	 */
 	public static void swap(final int[] a, final int i, final int j) {
 		final int v = a[i];
 		a[i] = a[j];
 		a[j] = v;
 	}
 
-	/**
-	 * 二要素を交換します。
-	 */
 	public static void swap(final long[] a, final int i, final int j) {
 		final long v = a[i];
 		a[i] = a[j];
 		a[j] = v;
 	}
 
-	/**
-	 * 二つの行を交換します。
-	 */
 	public static void swapRow(final char[][] a, final int i, final int j) {
 		final char[] row = a[i];
 		a[i] = a[j];
 		a[j] = row;
 	}
 
-	/**
-	 * 二つの行を交換します。
-	 */
 	public static void swapRow(final int[][] a, final int i, final int j) {
 		final int[] row = a[i];
 		a[i] = a[j];
 		a[j] = row;
 	}
 
-	/**
-	 * 二つの行を交換します。
-	 */
 	public static void swapRow(final long[][] a, final int i, final int j) {
 		final long[] row = a[i];
 		a[i] = a[j];
@@ -580,9 +415,7 @@ public final class ArrayUtils {
 
 	// region < distribution >
 
-	/**
-	 * 異なる値の個数を返します。
-	 */
+	/** 元の配列を変えずに異なる値の個数を返します。 */
 	public static int uniqueSize(final char[] a) {
 		if (a.length == 0) return 0;
 		final char[] b = a.clone();
@@ -592,9 +425,6 @@ public final class ArrayUtils {
 		return size;
 	}
 
-	/**
-	 * 異なる値の個数を返します。
-	 */
 	public static int uniqueSize(final int[] a) {
 		if (a.length == 0) return 0;
 		final int[] b = a.clone();
@@ -604,9 +434,6 @@ public final class ArrayUtils {
 		return size;
 	}
 
-	/**
-	 * 異なる値の個数を返します。
-	 */
 	public static int uniqueSize(final long[] a) {
 		if (a.length == 0) return 0;
 		final long[] b = a.clone();
@@ -616,9 +443,6 @@ public final class ArrayUtils {
 		return size;
 	}
 
-	/**
-	 * 異なる値の個数を返します。
-	 */
 	public static int uniqueSize(final IntArray a) {
 		final int n = a.size();
 		if (n == 0) return 0;
@@ -630,9 +454,6 @@ public final class ArrayUtils {
 		return size;
 	}
 
-	/**
-	 * 異なる値の個数を返します。
-	 */
 	public static int uniqueSize(final LongArray a) {
 		final int n = a.size();
 		if (n == 0) return 0;
@@ -644,63 +465,42 @@ public final class ArrayUtils {
 		return size;
 	}
 
-	/**
-	 * 小文字 {@code 'a'} 以上 {@code 'z'} 以下の各文字の出現回数を返します。
-	 */
 	public static int[] freqLower(final char[] a) {
 		final int[] freq = new int[26];
 		for (final char v : a) freq[v - 'a']++;
 		return freq;
 	}
 
-	/**
-	 * 大文字 {@code 'A'} 以上 {@code 'Z'} 以下の各文字の出現回数を返します。
-	 */
 	public static int[] freqUpper(final char[] a) {
 		final int[] freq = new int[26];
 		for (final char v : a) freq[v - 'A']++;
 		return freq;
 	}
 
-	/**
-	 * 0以上size未満の各値の出現回数を返します。
-	 */
 	public static int[] freq(final int[] a, final int size) {
 		final int[] freq = new int[size];
 		for (final int v : a) freq[v]++;
 		return freq;
 	}
 
-	/**
-	 * 0以上size未満の各値の出現回数を返します。
-	 */
 	public static int[] freq(final long[] a, final int size) {
 		final int[] freq = new int[size];
 		for (final long v : a) freq[(int) v]++;
 		return freq;
 	}
 
-	/**
-	 * 0以上size未満の各値の出現回数を返します。
-	 */
 	public static int[] freq(final IntArray a, final int size) {
 		final int[] freq = new int[size];
 		for (int i = 0; i < a.size(); i++) freq[a.get(i)]++;
 		return freq;
 	}
 
-	/**
-	 * 0以上size未満の各値の出現回数を返します。
-	 */
 	public static int[] freq(final LongArray a, final int size) {
 		final int[] freq = new int[size];
 		for (int i = 0; i < a.size(); i++) freq[(int) a.get(i)]++;
 		return freq;
 	}
 
-	/**
-	 * 配列に含まれない最小の小文字を返します。全小文字を含む場合は {@code '\0'} を返します。
-	 */
 	public static char mexLower(final char[] a) {
 		final boolean[] used = new boolean[26];
 		for (final int v : a) used[v - 'a'] = true;
@@ -708,9 +508,6 @@ public final class ArrayUtils {
 		return 0;
 	}
 
-	/**
-	 * 配列に含まれない最小の大文字を返します。全大文字を含む場合は {@code '\0'} を返します。
-	 */
 	public static char mexUpper(final char[] a) {
 		final boolean[] used = new boolean[26];
 		for (final int v : a) used[v - 'A'] = true;
@@ -718,9 +515,7 @@ public final class ArrayUtils {
 		return 0;
 	}
 
-	/**
-	 * 配列に含まれない最小の非負整数を返します。
-	 */
+	/** 含まれない最小の非負整数を返します。 */
 	public static int mex(final int[] a) {
 		final int n = a.length;
 		final boolean[] used = new boolean[n + 1];
@@ -728,9 +523,6 @@ public final class ArrayUtils {
 		for (int i = 0; ; i++) if (!used[i]) return i;
 	}
 
-	/**
-	 * 配列に含まれない最小の非負整数を返します。
-	 */
 	public static int mex(final long[] a) {
 		final int n = a.length;
 		final boolean[] used = new boolean[n + 1];
@@ -738,9 +530,6 @@ public final class ArrayUtils {
 		for (int i = 0; ; i++) if (!used[i]) return i;
 	}
 
-	/**
-	 * 配列に含まれない最小の非負整数を返します。
-	 */
 	public static int mex(final IntArray a) {
 		final int n = a.size();
 		final boolean[] used = new boolean[n + 1];
@@ -751,9 +540,6 @@ public final class ArrayUtils {
 		for (int i = 0; ; i++) if (!used[i]) return i;
 	}
 
-	/**
-	 * 配列に含まれない最小の非負整数を返します。
-	 */
 	public static int mex(final LongArray a) {
 		final int n = a.size();
 		final boolean[] used = new boolean[n + 1];
@@ -767,121 +553,76 @@ public final class ArrayUtils {
 
 	// region < predicates >
 
-	/**
-	 * 全要素が等しければtrueを返します。
-	 */
 	public static boolean allEqual(final char[] a) {
 		for (int i = 1; i < a.length; i++) if (a[i - 1] != a[i]) return false;
 		return true;
 	}
 
-	/**
-	 * 全要素が等しければtrueを返します。
-	 */
 	public static boolean allEqual(final int[] a) {
 		for (int i = 1; i < a.length; i++) if (a[i - 1] != a[i]) return false;
 		return true;
 	}
 
-	/**
-	 * 全要素が等しければtrueを返します。
-	 */
 	public static boolean allEqual(final long[] a) {
 		for (int i = 1; i < a.length; i++) if (a[i - 1] != a[i]) return false;
 		return true;
 	}
 
-	/**
-	 * 全要素が等しければtrueを返します。
-	 */
 	public static boolean allEqual(final IntArray a) {
 		for (int i = 1; i < a.size(); i++) if (a.get(i - 1) != a.get(i)) return false;
 		return true;
 	}
 
-	/**
-	 * 全要素が等しければtrueを返します。
-	 */
 	public static boolean allEqual(final LongArray a) {
 		for (int i = 1; i < a.size(); i++) if (a.get(i - 1) != a.get(i)) return false;
 		return true;
 	}
 
-	/**
-	 * 全要素が条件を満たす場合trueを返します。
-	 */
 	public static boolean allMatch(final char[] a, final IntPredicate tester) {
 		for (int ai : a) if (!tester.test(ai)) return false;
 		return true;
 	}
 
-	/**
-	 * 全要素が条件を満たす場合trueを返します。
-	 */
 	public static boolean allMatch(final int[] a, final IntPredicate tester) {
 		for (int ai : a) if (!tester.test(ai)) return false;
 		return true;
 	}
 
-	/**
-	 * 全要素が条件を満たす場合trueを返します。
-	 */
 	public static boolean allMatch(final long[] a, final LongPredicate tester) {
 		for (long ai : a) if (!tester.test(ai)) return false;
 		return true;
 	}
 
-	/**
-	 * 全要素が条件を満たす場合trueを返します。
-	 */
 	public static boolean allMatch(final IntArray a, final IntPredicate tester) {
 		for (int i = 0; i < a.size(); i++) if (!tester.test(a.get(i))) return false;
 		return true;
 	}
 
-	/**
-	 * 全要素が条件を満たす場合trueを返します。
-	 */
 	public static boolean allMatch(final LongArray a, final LongPredicate tester) {
 		for (int i = 0; i < a.size(); i++) if (!tester.test(a.get(i))) return false;
 		return true;
 	}
 
-	/**
-	 * ある要素が条件を満たす場合trueを返します。
-	 */
 	public static boolean anyMatch(final char[] a, final IntPredicate tester) {
 		for (int ai : a) if (tester.test(ai)) return true;
 		return false;
 	}
 
-	/**
-	 * ある要素が条件を満たす場合trueを返します。
-	 */
 	public static boolean anyMatch(final int[] a, final IntPredicate tester) {
 		for (int ai : a) if (tester.test(ai)) return true;
 		return false;
 	}
 
-	/**
-	 * ある要素が条件を満たす場合trueを返します。
-	 */
 	public static boolean anyMatch(final long[] a, final LongPredicate tester) {
 		for (long ai : a) if (tester.test(ai)) return true;
 		return false;
 	}
 
-	/**
-	 * ある要素が条件を満たす場合trueを返します。
-	 */
 	public static boolean anyMatch(final IntArray a, final IntPredicate tester) {
 		for (int i = 0; i < a.size(); i++) if (tester.test(a.get(i))) return true;
 		return false;
 	}
 
-	/**
-	 * ある要素が条件を満たす場合trueを返します。
-	 */
 	public static boolean anyMatch(final LongArray a, final LongPredicate tester) {
 		for (int i = 0; i < a.size(); i++) if (tester.test(a.get(i))) return true;
 		return false;
@@ -890,16 +631,11 @@ public final class ArrayUtils {
 
 	// region < localMaxCnt >
 
-	/**
-	 * 両隣より真に大きい内部要素の個数を返します。
-	 */
+	/** 両隣より真に大きい要素の個数を返します。 */
 	public static int localMaxCnt(final char[] a) {
 		return localMaxCnt(a, a.length);
 	}
 
-	/**
-	 * 先頭 {@code len} 要素について、両隣より真に大きい内部要素の個数を返します。
-	 */
 	public static int localMaxCnt(final char[] a, final int len) {
 		if (len < 3) return 0;
 		int cnt = 0;
@@ -944,16 +680,11 @@ public final class ArrayUtils {
 
 	// region < localMinCnt >
 
-	/**
-	 * 両隣より真に小さい内部要素の個数を返します。
-	 */
+	/** 両隣より真に小さい要素の個数を返します。 */
 	public static int localMinCnt(final char[] a) {
 		return localMinCnt(a, a.length);
 	}
 
-	/**
-	 * 先頭 {@code len} 要素について、両隣より真に小さい内部要素の個数を返します。
-	 */
 	public static int localMinCnt(final char[] a, final int len) {
 		if (len < 3) return 0;
 		int cnt = 0;
@@ -998,16 +729,11 @@ public final class ArrayUtils {
 
 	// region < maxRunLen >
 
-	/**
-	 * 同じ値が連続する最長区間の長さを返します。
-	 */
+	/** 同じ値が連続する最長区間の長さを返します。 */
 	public static int maxRunLen(final char[] a) {
 		return maxRunLen(a, a.length);
 	}
 
-	/**
-	 * 先頭 {@code len} 要素における、同じ値が連続する最長区間の長さを返します。
-	 */
 	public static int maxRunLen(final char[] a, final int len) {
 		if (len == 0) return 0;
 		int ans = 1, cnt = 1;
@@ -1019,9 +745,6 @@ public final class ArrayUtils {
 		return ans;
 	}
 
-	/**
-	 * 同じ値が連続する最長区間の長さを返します。
-	 */
 	public static int maxRunLen(final int[] a) {
 		return maxRunLen(a, a.length);
 	}
@@ -1079,9 +802,7 @@ public final class ArrayUtils {
 
 	// region < maxWin >
 
-	/**
-	 * 長さkの連続部分列の和の最大値を返します。
-	 */
+	/** 長さ k の連続区間の和の最大値を返します。 */
 	public static long maxWin(final int[] a, final int k) {
 		return maxWin(a, a.length, k);
 	}
@@ -1137,9 +858,7 @@ public final class ArrayUtils {
 
 	// region < minWin >
 
-	/**
-	 * 長さkの連続部分列の和の最小値を返します。
-	 */
+	/** 長さ k の連続区間の和の最小値を返します。 */
 	public static long minWin(final int[] a, final int k) {
 		return minWin(a, a.length, k);
 	}
@@ -1195,9 +914,7 @@ public final class ArrayUtils {
 
 	// region < winMaxLen >
 
-	/**
-	 * 各幅k区間の最大値を担う同一要素が最長で続く位置と区間数を返します。
-	 */
+	/** 幅 k の各窓で、最大値の最初の添字が最も長く続くときの添字と連続窓数を返します。 */
 	public static int[] winMaxLen(final int[] a, final int k) {
 		return winMaxLen(a, a.length, k);
 	}
@@ -1315,9 +1032,7 @@ public final class ArrayUtils {
 
 	// region < winMinLen >
 
-	/**
-	 * 各幅k区間の最小値を担う同一要素が最長で続く位置と区間数を返します。
-	 */
+	/** 幅 k の各窓で、最小値の最初の添字が最も長く続くときの添字と連続窓数を返します。 */
 	public static int[] winMinLen(final int[] a, final int k) {
 		return winMinLen(a, a.length, k);
 	}
@@ -1435,16 +1150,11 @@ public final class ArrayUtils {
 
 	// region < lis, lnds, lds, lnis >
 
-	/**
-	 * 最長狭義増加部分列の長さを返します。
-	 */
+	/** 最長狭義増加部分列の長さを返します。 */
 	public static int lis(final char[] a) {
 		return lis(a, a.length);
 	}
 
-	/**
-	 * 先頭 {@code len} 要素における最長狭義増加部分列の長さを返します。
-	 */
 	public static int lis(final char[] a, final int len) {
 		if (len <= 1) return len;
 		final int[] dp = new int[len];
@@ -1501,16 +1211,11 @@ public final class ArrayUtils {
 		return ans;
 	}
 
-	/**
-	 * 最長広義増加部分列の長さを返します。
-	 */
+	/** 最長広義増加部分列の長さを返します。 */
 	public static int lnds(final char[] a) {
 		return lnds(a, a.length);
 	}
 
-	/**
-	 * 先頭 {@code len} 要素における最長広義増加部分列の長さを返します。
-	 */
 	public static int lnds(final char[] a, final int len) {
 		if (len <= 1) return len;
 		final int[] dp = new int[len];
@@ -1561,16 +1266,11 @@ public final class ArrayUtils {
 		return ans;
 	}
 
-	/**
-	 * 最長狭義減少部分列の長さを返します。
-	 */
+	/** 最長狭義減少部分列の長さを返します。 */
 	public static int lds(final char[] a) {
 		return lds(a, a.length);
 	}
 
-	/**
-	 * 先頭 {@code len} 要素における最長狭義減少部分列の長さを返します。
-	 */
 	public static int lds(final char[] a, final int len) {
 		if (len <= 1) return len;
 		final int[] dp = new int[len];
@@ -1627,16 +1327,11 @@ public final class ArrayUtils {
 		return ans;
 	}
 
-	/**
-	 * 最長広義減少部分列の長さを返します。
-	 */
+	/** 最長広義減少部分列の長さを返します。 */
 	public static int lnis(final char[] a) {
 		return lnis(a, a.length);
 	}
 
-	/**
-	 * 先頭 {@code len} 要素における最長広義減少部分列の長さを返します。
-	 */
 	public static int lnis(final char[] a, final int len) {
 		if (len <= 1) return len;
 		final int[] dp = new int[len];
@@ -1814,9 +1509,7 @@ public final class ArrayUtils {
 
 	// region < subset >
 
-	/**
-	 * 和がtとなる部分集合の個数を半分全列挙で求めます。
-	 */
+	/** 和が t の部分集合の個数を半分全列挙で求めます。 */
 	public static int subsetMitm(final int[] a, final long t) {
 		return subsetMitm(a, a.length, t);
 	}
@@ -1893,9 +1586,7 @@ public final class ArrayUtils {
 		return ans;
 	}
 
-	/**
-	 * 和がtとなる部分集合の個数をHashMapによるDPで求めます。
-	 */
+	/** 和が t の部分集合の個数を HashMap による DP で求めます。 */
 	public static int subsetDp(final int[] a, final long t) {
 		return subsetDp(a, a.length, t);
 	}
@@ -1948,9 +1639,7 @@ public final class ArrayUtils {
 		return dp.getOrDefault(t, 0);
 	}
 
-	/**
-	 * 要素数k、和tとなる部分集合の個数を再帰で求めます。
-	 */
+	/** 要素数が k、和が t の部分集合の個数を再帰で求めます。 */
 	public static int subsetRecursion(final int[] a, final long t, final int k) {
 		return subsetRecursion(a, a.length, t, k);
 	}

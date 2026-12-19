@@ -2,7 +2,6 @@ package lib.math.number;
 
 import static java.lang.Math.*;
 
-@SuppressWarnings("unused")
 public final class Fraction {
 	public long numerator, denominator;
 

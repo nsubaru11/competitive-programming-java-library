@@ -6,10 +6,11 @@ import java.util.function.*;
 import lib.ds.*;
 
 /**
- * int値の作用素を遅延伝播するセグメント木。区間作用・区間集計・二分探索を O(log n) で行う。
- * 添字は0始まり、区間は半開区間 {@code [l, r)} とし、{@code l >= r} では query は単位元を返し、apply は何もしない。範囲外では IndexOutOfBoundsException を投げる。
- * {@code mapping(f, x)} は値 x に作用素 f を作用させた値、{@code composition(f, g)} は g の後に f を作用させる作用素を返す。
- * 作用素は区間長を受け取らない。mapping と composition を省略すると区間代入になる。set は更新前の値、単一点の apply は更新後の値を返す。
+ * 結合的な演算と単位元を使う遅延セグメント木。区間更新・集計・二分探索は O(log n) です。
+ * {@code l >= r} なら query は単位元を返し、区間更新は何もしません。範囲外では IndexOutOfBoundsException を投げます。
+ * mapping(f, x) は区間長を使わず x に f を作用させ、composition(f, g) は g の後に f を適用します。両者の省略時は区間代入です。
+ * set は旧値、点への apply は新値を返します。
+ * tester は単位元で真、区間を広げて一度偽になれば以後も偽とします。tester(query(l, r)) が真となる最大の r を maxRight、最小の l を minLeft が返します。
  */
 public final class IntLazySegmentTree implements IntCollection {
 	private static final IntBinaryOperator DEFAULT_MAPPING = (f, x) -> f;
@@ -143,10 +144,6 @@ public final class IntLazySegmentTree implements IntCollection {
 		return tree[1];
 	}
 
-	/**
-	 * {@code tester(query(l, r))} が真となる最大の r を返す。
-	 * tester は単位元に対して真となり、r を大きくすると真から偽へ一度だけ変わるものとする。
-	 */
 	public int maxRight(final int l, final IntPredicate tester) {
 		Objects.checkIndex(l, size + 1);
 		if (l == size) return size;
@@ -174,10 +171,6 @@ public final class IntLazySegmentTree implements IntCollection {
 		return size;
 	}
 
-	/**
-	 * {@code tester(query(l, r))} が真となる最小の l を返す。
-	 * tester は単位元に対して真となり、l を小さくすると真から偽へ一度だけ変わるものとする。
-	 */
 	public int minLeft(final int r, final IntPredicate tester) {
 		Objects.checkIndex(r, size + 1);
 		if (r == 0) return 0;

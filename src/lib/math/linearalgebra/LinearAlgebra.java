@@ -1,10 +1,6 @@
 package lib.math.linearalgebra;
 
-/**
- * 線形代数ユーティリティ。掃き出し法（ガウスの消去法）による連立一次方程式の求解、
- * 行列式の計算、ランクの計算などを提供する。
- */
-@SuppressWarnings("unused")
+/** 連立方程式の求解、行列式とランクの計算。 */
 public final class LinearAlgebra {
 	private LinearAlgebra() {}
 

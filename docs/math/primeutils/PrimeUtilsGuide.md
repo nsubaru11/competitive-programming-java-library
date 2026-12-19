@@ -27,14 +27,14 @@
 
 ## API
 
-| メソッド                                      | 戻り値                          | 説明                               |
-|-----------------------------------------------|---------------------------------|------------------------------------|
-| `isPrime(long n)`                             | `boolean`                       | 試し割りによる素数判定             |
-| `isProbablePrime(long n, int k)`              | `boolean`                       | certaintyを指定した確率的判定      |
-| `primeCount(int n)`                           | `int`                           | `[2, n]`の素数個数                 |
-| `primeCount(int min, int max)`                | `int`                           | `[min, max]`の素数個数             |
-| `eratosthenes(int min, int max)`              | `int[]`                         | 範囲内の素数を昇順配列で返します。 |
-| `eratosthenes(int min, int max, Supplier<T>)` | `T extends Collection<Integer>` | 指定Collectionへ追加               |
+| メソッド                                  | 戻り値                          | 説明                               |
+|-------------------------------------------|---------------------------------|------------------------------------|
+| `isPrime(long n)`                         | `boolean`                       | 試し割りによる素数判定             |
+| `isProbablePrime(long n, int k)`          | `boolean`                       | certaintyを指定した確率的判定      |
+| `primeCount(int n)`                       | `int`                           | `[2, n]`の素数個数                 |
+| `primeCount(int i, int j)`                | `int`                           | `[i, j]`の素数個数                 |
+| `eratosthenes(int i, int j)`              | `int[]`                         | 範囲内の素数を昇順配列で返します。 |
+| `eratosthenes(int i, int j, Supplier<T>)` | `T extends Collection<Integer>` | 指定Collectionへ追加               |
 
 ## 利用例
 
@@ -42,7 +42,7 @@
 
 ## 制約・注意事項
 
-- 範囲メソッドは`max`が非負かつ`min <= max`であることを前提とします。
+- 範囲メソッドは`j`が非負かつ`i <= j`であることを前提とします。
 - `isPrime`は大きな素数ほど時間がかかります。
 - 同じ上限で判定・検索を繰り返す場合は`PrimeTable`を使用します。
 - Collection版の反復順序はCollection実装に依存します。
@@ -57,3 +57,5 @@
 | バージョン番号     | 年月日     | 詳細                                               |
 |--------------------|------------|----------------------------------------------------|
 | **バージョン 1.0** | 2026-08-01 | 素数判定・個数計算・篩の配列版とCollection版を実装 |
+| **バージョン 1.1** | 2026-12-19 | 判定方法と列挙の範囲・順序を Javadoc に集約        |
+| **バージョン 1.2** | 2026-12-19 | 素数の計数・列挙の閉区間を `i, j` に統一           |

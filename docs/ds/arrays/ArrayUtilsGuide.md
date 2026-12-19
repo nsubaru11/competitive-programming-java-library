@@ -57,12 +57,12 @@
 | Method | `indexOf(IntArray a, int t)` / `indexOf(LongArray a, long t)`                                                                     | `int`          | 配列インターフェース版                      |
 | Method | `lastIndexOf(char[] a, char t)` / `lastIndexOf(int[] a, int t)` / `lastIndexOf(long[] a, long t)`                                 | `int`          | `t` が最後に現れる添字。存在しなければ `-1` |
 | Method | `lastIndexOf(IntArray a, int t)` / `lastIndexOf(LongArray a, long t)`                                                             | `int`          | 配列インターフェース版                      |
-| Method | `reverse(int[] a)` / `reverse(int[] a, int fromIdx, int toIdx)`                                                                   | `void`         | `int` 配列全体・指定範囲を反転              |
-| Method | `reverse(long[] a)` / `reverse(long[] a, int fromIdx, int toIdx)`                                                                 | `void`         | `long` 配列版                               |
-| Method | `reverse(char[] a)` / `reverse(char[] a, int fromIdx, int toIdx)`                                                                 | `void`         | `char` 配列版                               |
-| Method | `reverse(int[][] a)` / `reverse(int[][] a, int fromIdx, int toIdx)`                                                               | `void`         | 行全体・指定範囲の行順を反転                |
-| Method | `reverse(long[][] a)` / `reverse(long[][] a, int fromIdx, int toIdx)`                                                             | `void`         | long配列版                                  |
-| Method | `reverse(char[][] a)` / `reverse(char[][] a, int fromIdx, int toIdx)`                                                             | `void`         | char配列版                                  |
+| Method | `reverse(int[] a)` / `reverse(int[] a, int l, int r)`                                                                             | `void`         | `int` 配列全体・指定範囲を反転              |
+| Method | `reverse(long[] a)` / `reverse(long[] a, int l, int r)`                                                                           | `void`         | `long` 配列版                               |
+| Method | `reverse(char[] a)` / `reverse(char[] a, int l, int r)`                                                                           | `void`         | `char` 配列版                               |
+| Method | `reverse(int[][] a)` / `reverse(int[][] a, int l, int r)`                                                                         | `void`         | 行全体・指定範囲の行順を反転                |
+| Method | `reverse(long[][] a)` / `reverse(long[][] a, int l, int r)`                                                                       | `void`         | long配列版                                  |
+| Method | `reverse(char[][] a)` / `reverse(char[][] a, int l, int r)`                                                                       | `void`         | char配列版                                  |
 | Method | `swap(char[] a, int i, int j)` / `swap(int[] a, int i, int j)` / `swap(long[] a, int i, int j)`                                   | `void`         | `i`, `j` の要素を交換                       |
 | Method | `swapRow(char[][] a, int i, int j)` / `swapRow(int[][] a, int i, int j)` / `swapRow(long[][] a, int i, int j)`                    | `void`         | `i`, `j` の行を交換                         |
 | Method | `uniqueSize(char[] a)` / `uniqueSize(int[] a)` / `uniqueSize(long[] a)`                                                           | `int`          | 異なる値の個数                              |
@@ -172,7 +172,7 @@
 - `mexLower` / `mexUpper`は26文字を全て含む場合にNUL文字を返します。
 - `reverse` / `swap` / `swapRow` は入力配列を直接変更します。
 - 整列の判定と降順ソートは [`Sorter`](../../sort/Sorter.md) にあります。
-- 範囲指定 `reverse` は `[fromIdx, toIdx)` を対象とします。2次元版は各行の内容ではなく、行の並びを反転します。
+- 範囲指定 `reverse` は `[l, r)` を対象とします。2次元版は各行の内容ではなく、行の並びを反転します。
 - 固定幅窓は問題の定義に合う `k` で使用します。
 - `winMaxLen` / `winMinLen` の戻り値は値ではなく、元配列の添字と継続窓数です。
 - LIS 系は部分列そのものではなく長さだけを返します。
@@ -207,3 +207,5 @@
 | **バージョン 4.1** | 2026-10-27 | `IntMutableArray` / `LongMutableArray` 向けの `reverse`・`swap` を削除し、各インターフェースの既定メソッドへ移行      |
 | **バージョン 4.2** | 2026-12-06 | `isSorted`・`descendingSort` を `lib.sort.Sorter` へ移動                                                              |
 | **バージョン 4.3** | 2026-12-11 | `uniqueSize` の整列を `Sorter.sort` に変更                                                                            |
+| **バージョン 4.4** | 2026-12-18 | 区間と値域の前提をクラスの Javadoc にまとめ、型ごとに重複する説明を整理                                               |
+| **バージョン 4.5** | 2026-12-19 | 半開区間の引数名を `l, r` に統一                                                                                      |

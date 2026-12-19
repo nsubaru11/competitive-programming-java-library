@@ -6,11 +6,10 @@ import java.util.function.*;
 import lib.ds.*;
 
 /**
- * int値の Binary Indexed Tree (Fenwick Tree)。点更新・区間和・累積和の二分探索を O(log n) で行う。
- * 添字は0始まり、sum(i) は {@code [0, i]}、sum(i, j) は閉区間 {@code [i, j]} の和を返す。
- * 端点が範囲外なら IndexOutOfBoundsException を投げ、{@code i > j} の空区間は0を返す。
- * set は更新前の値、add・multiply・affine・apply は更新後の値を返す。affine は {@code 現在値 * m + d}、apply は {@code f(現在値, x)} へ更新する。
- * 要素は int の範囲に収まるものとし、和は long で返す。
+ * Fenwick 木。点更新・区間和・二分探索は O(log n) です。要素は int に収め、和は long で返します。
+ * sum(i) は [0, i] の和です。逆順なら 0、範囲外では IndexOutOfBoundsException を投げます。
+ * set は旧値、他の点更新は新値を返します。affine は旧値 × m + d、apply は f(旧値, x) に更新します。
+ * 全要素が非負のとき、累積和が w 以上になる最初の添字を lowerBound、w を超える最初の添字を upperBound が返します。該当しなければ size です。
  */
 public final class IntBIT implements IntCollection {
 	public final int size;
@@ -106,10 +105,6 @@ public final class IntBIT implements IntCollection {
 		return total;
 	}
 
-	/**
-	 * 累積和が w 以上となる最小の添字を返す。全要素が非負であることを前提とする。
-	 * {@code w <= 0} なら0、該当する添字がなければ size を返す。
-	 */
 	public int lowerBound(long w) {
 		if (w <= 0) return 0;
 		int i = 0;
@@ -122,10 +117,6 @@ public final class IntBIT implements IntCollection {
 		return i;
 	}
 
-	/**
-	 * 累積和が w を超える最小の添字を返す。全要素が非負であることを前提とする。
-	 * {@code w < 0} なら0、該当する添字がなければ size を返す。
-	 */
 	public int upperBound(long w) {
 		if (w < 0) return 0;
 		int i = 0;

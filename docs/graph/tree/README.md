@@ -20,19 +20,19 @@
 
 ## 実装クラス
 
-| クラス                                                                            | 状態     | 用途                                                       |
-|-----------------------------------------------------------------------------------|----------|------------------------------------------------------------|
-| [`Tree`](../../../src/lib/graph/tree/Tree.java)                                   | 実装済み | 重み付き・重みなし木の保持、直径・直径長の計算             |
-| [`RootedTree`](../../../src/lib/graph/tree/RootedTree.java)                       | 実装済み | 親・親辺ID・深さ・部分木サイズ・根からの距離とpreorder区間 |
-| [`HLD`](../../../src/lib/graph/tree/HLD.java)                                     | 実装済み | Heavy-Light Decomposition、LCA、パス・部分木の区間分解     |
-| [`EulerTour`](../../../src/lib/graph/tree/EulerTour.java)                         | 実装済み | 長さ `2N` の入退場イベント列                               |
-| [`LCA`](../../../src/lib/graph/tree/LCA.java)                                     | 実装済み | ±1 RMQ による O(1) LCA クエリ                              |
-| [`RerootingDP`](../../../src/lib/graph/tree/RerootingDP.java)                     | 実装済み | 全方位木DP用の子から親・親から子への走査                   |
-| [`CentroidDecomposition`](../../../src/lib/graph/tree/CentroidDecomposition.java) | TODO     | 重心分解木の構築                                           |
-| [`VirtualTree`](../../../src/lib/graph/tree/VirtualTree.java)                     | TODO     | 指定頂点と LCA による木の圧縮                              |
-| [`TreePathMo`](../../../src/lib/graph/tree/TreePathMo.java)                       | 実装済み | 木上パスクエリのオフライン Mo 処理                         |
+| クラス                                                                            | 状態       | 用途                                                       |
+|-----------------------------------------------------------------------------------|------------|------------------------------------------------------------|
+| [`Tree`](../../../src/lib/graph/tree/Tree.java)                                   | 一部未実装 | 重み付き・重みなし木の保持、直径・直径長の計算             |
+| [`RootedTree`](../../../src/lib/graph/tree/RootedTree.java)                       | 実装済み   | 親・親辺ID・深さ・部分木サイズ・根からの距離とpreorder区間 |
+| [`HLD`](../../../src/lib/graph/tree/HLD.java)                                     | 実装済み   | Heavy-Light Decomposition、LCA、パス・部分木の区間分解     |
+| [`EulerTour`](../../../src/lib/graph/tree/EulerTour.java)                         | 実装済み   | 長さ `2N` の入退場イベント列                               |
+| [`LCA`](../../../src/lib/graph/tree/LCA.java)                                     | 実装済み   | ±1 RMQ による O(1) LCA クエリ                              |
+| [`RerootingDP`](../../../src/lib/graph/tree/RerootingDP.java)                     | 実装済み   | 全方位木DP用の子から親・親から子への走査                   |
+| [`CentroidDecomposition`](../../../src/lib/graph/tree/CentroidDecomposition.java) | 未実装     | 重心分解木の構築                                           |
+| [`VirtualTree`](../../../src/lib/graph/tree/VirtualTree.java)                     | 未実装     | 指定頂点と LCA による木の圧縮                              |
+| [`TreePathMo`](../../../src/lib/graph/tree/TreePathMo.java)                       | 実装済み   | 木上パスクエリのオフライン Mo 処理                         |
 
-TODO クラスは未実装であり、まだ利用できません。ここでは作成予定の API と対象アルゴリズムを一覧化しています。
+ひな形のクラスの実装予定は [実装状況](../../STATUS.md) に記載しています。
 
 ## API の選択
 
@@ -50,6 +50,7 @@ TODO クラスは未実装であり、まだ利用できません。ここでは
 
 ## 設計上の注意
 
+- `Tree.findDiameter()` は未完成で `null` を返し、`Tree.Diameter.cost()` は頂点数を返します。直径の辺数は `diameter()`、非負の辺重みの和は `diameterCost()` で取得できます。
 - `RootedTree` のDFS情報は最初の情報参照時に構築されます。全辺を追加した後に利用し、構築後は木を変更しないでください。
 - `RootedTree.parent(u)` は親頂点、`RootedTree.parentEdge(u)` は親との無向辺IDを返します。根の `parentEdge` は `-1` です。辺IDは追加順の0始まりの論理辺IDで、辺ごとの値を使う全方位木DPなどで利用できます。
 - 子 `v` の親辺に付いた値を参照するときは、`parentEdge(v)` を添字に使えます。

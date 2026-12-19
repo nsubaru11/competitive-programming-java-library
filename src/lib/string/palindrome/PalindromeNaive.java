@@ -1,14 +1,8 @@
 package lib.string.palindrome;
 
-@SuppressWarnings("unused")
+/** 文字列・文字配列の回文判定。空区間や不正な範囲は false です。 */
 public final class PalindromeNaive {
 
-	/**
-	 * 文字列が回文かどうかの判定をします。
-	 *
-	 * @param s String
-	 * @return boolean
-	 */
 	public static boolean isPalindrome(String s) {
 		int n = s.length();
 		for (int i = 0; i < n / 2; i++) {
@@ -19,12 +13,6 @@ public final class PalindromeNaive {
 		return true;
 	}
 
-	/**
-	 * 文字配列が回文かどうかの判定をします。
-	 *
-	 * @param c char[]
-	 * @return boolean
-	 */
 	public static boolean isPalindrome(char[] c) {
 		int n = c.length;
 		for (int i = 0; i < n / 2; i++) {
@@ -35,53 +23,31 @@ public final class PalindromeNaive {
 		return true;
 	}
 
-	/**
-	 * 文字列の指定された範囲が回文かどうかの判定をします。
-	 *
-	 * @param s     文字列
-	 * @param start 開始インデックス（含む）
-	 * @param end   終了インデックス（含まない）
-	 * @return 指定範囲が回文であれば true、そうでなければ false
-	 */
-	public static boolean isPalindromeRange(String s, int start, int end) {
-		if (start < 0 || end > s.length() || start >= end) {
+	public static boolean isPalindromeRange(String s, int l, int r) {
+		if (l < 0 || r > s.length() || l >= r) {
 			return false;
 		}
-		for (int i = 0; i < (end - start) / 2; i++) {
-			if (s.charAt(start + i) != s.charAt(end - 1 - i)) {
+		for (int i = 0; i < (r - l) / 2; i++) {
+			if (s.charAt(l + i) != s.charAt(r - 1 - i)) {
 				return false;
 			}
 		}
 		return true;
 	}
 
-	/**
-	 * 文字配列の指定された範囲が回文かどうかの判定をします。
-	 *
-	 * @param c     文字配列
-	 * @param start 開始インデックス（含む）
-	 * @param end   終了インデックス（含まない）
-	 * @return 指定範囲が回文であれば true、そうでなければ false
-	 */
-	public static boolean isPalindromeRange(char[] c, int start, int end) {
-		if (start < 0 || end > c.length || start >= end) {
+	public static boolean isPalindromeRange(char[] c, int l, int r) {
+		if (l < 0 || r > c.length || l >= r) {
 			return false;
 		}
-		for (int i = 0; i < (end - start) / 2; i++) {
-			if (c[start + i] != c[end - 1 - i]) {
+		for (int i = 0; i < (r - l) / 2; i++) {
+			if (c[l + i] != c[r - 1 - i]) {
 				return false;
 			}
 		}
 		return true;
 	}
 
-	/**
-	 * 文字列の最長回文部分文字列を見つけます。
-	 * 単純なO(n²)アルゴリズムを使用します。より効率的な実装にはManacherクラスを使用してください。
-	 *
-	 * @param s 文字列
-	 * @return 最長回文部分文字列
-	 */
+	/** 最長の回文部分文字列のうち先頭に最も近いものを O(n²) で求めます。 */
 	public static String findLongestPalindrome(String s) {
 		if (s == null || s.isEmpty()) return "";
 		int start = 0;
@@ -120,12 +86,7 @@ public final class PalindromeNaive {
 		return s.substring(start, start + maxLen);
 	}
 
-	/**
-	 * 文字列が回文になるように最小の文字を追加します。
-	 *
-	 * @param s 文字列
-	 * @return 回文に変換された文字列
-	 */
+	/** 末尾に最小限の文字を補って回文にします。 */
 	public static String makePalindrome(String s) {
 		if (s == null || s.isEmpty() || isPalindrome(s)) return s;
 		int sufStart = s.length() - 1;
@@ -135,10 +96,10 @@ public final class PalindromeNaive {
 				break;
 			}
 		}
-		StringBuilder result = new StringBuilder(s);
+		StringBuilder res = new StringBuilder(s);
 		for (int i = sufStart - 1; i >= 0; i--) {
-			result.append(s.charAt(i));
+			res.append(s.charAt(i));
 		}
-		return result.toString();
+		return res.toString();
 	}
 }

@@ -5,7 +5,6 @@ import java.util.stream.*;
 
 import static java.lang.Math.*;
 
-@SuppressWarnings("unused")
 public final class IntAVLMultiset implements Iterable<Integer> {
 	private Node root;
 	private int first, last;
@@ -141,18 +140,18 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		if (size == 0) return new int[0];
 		if (size > Integer.MAX_VALUE)
 			throw new IllegalStateException("Array too large: " + size + " elements (exceeds single-array limit)");
-		final int[] arr = new int[(int) size];
+		final int[] a = new int[(int) size];
 		final PrimitiveIterator.OfInt it = iterator();
-		for (int i = 0; it.hasNext(); i++) arr[i] = it.nextInt();
-		return arr;
+		for (int i = 0; it.hasNext(); i++) a[i] = it.nextInt();
+		return a;
 	}
 
 	public int[] toUniqueArray() {
 		if (uniqueSize == 0) return new int[0];
-		final int[] arr = new int[uniqueSize];
+		final int[] a = new int[uniqueSize];
 		final PrimitiveIterator.OfInt it = uniqueIterator();
-		for (int i = 0; it.hasNext(); i++) arr[i] = it.nextInt();
-		return arr;
+		for (int i = 0; it.hasNext(); i++) a[i] = it.nextInt();
+		return a;
 	}
 
 	public IntStream stream() {
@@ -416,30 +415,30 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 
 	public int pollFirst() {
 		if (size == 0) throw new NoSuchElementException();
-		final int temp = first;
+		final int tmp = first;
 		removeByIndex(0, false);
-		return temp;
+		return tmp;
 	}
 
 	public int pollLast() {
 		if (size == 0) throw new NoSuchElementException();
-		final int temp = last;
+		final int tmp = last;
 		removeByIndex(size - 1, false);
-		return temp;
+		return tmp;
 	}
 
 	public int pollFirstAll() {
 		if (size == 0) throw new NoSuchElementException();
-		final int temp = first;
+		final int tmp = first;
 		removeByIndex(0, true);
-		return temp;
+		return tmp;
 	}
 
 	public int pollLastAll() {
 		if (size == 0) throw new NoSuchElementException();
-		final int temp = last;
+		final int tmp = last;
 		removeByIndex(uniqueSize - 1, true);
-		return temp;
+		return tmp;
 	}
 
 	private boolean applyDeltaAndUpdate(final int t, final long delta, final boolean removeAll) {
@@ -562,30 +561,30 @@ public final class IntAVLMultiset implements Iterable<Integer> {
 		private Node removeInternal() {
 			if (left == null) return right;
 			if (right == null) return left;
-			final Node temp;
+			final Node tmp;
 			if (leftHeight() >= rightHeight()) {
-				temp = left.extractMax();
-				if (temp == left) {
-					setLeft(temp.left);
+				tmp = left.extractMax();
+				if (tmp == left) {
+					setLeft(tmp.left);
 				} else {
 					final int bf = left.leftHeight() - left.rightHeight();
 					setLeft(abs(bf) <= 1 ? left : left.rotate(bf));
 				}
 			} else {
-				temp = right.extractMin();
-				if (temp == right) {
-					setRight(temp.right);
+				tmp = right.extractMin();
+				if (tmp == right) {
+					setRight(tmp.right);
 				} else {
 					final int bf = right.leftHeight() - right.rightHeight();
 					setRight(abs(bf) <= 1 ? right : right.rotate(bf));
 				}
 			}
-			temp.parent = parent;
-			temp.setLeft(left);
-			temp.setRight(right);
-			temp.updateNode();
-			final int bf = temp.leftHeight() - temp.rightHeight();
-			return abs(bf) <= 1 ? temp : temp.rotate(bf);
+			tmp.parent = parent;
+			tmp.setLeft(left);
+			tmp.setRight(right);
+			tmp.updateNode();
+			final int bf = tmp.leftHeight() - tmp.rightHeight();
+			return abs(bf) <= 1 ? tmp : tmp.rotate(bf);
 		}
 
 		private Node extractMin() {

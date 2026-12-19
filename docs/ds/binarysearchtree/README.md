@@ -10,7 +10,7 @@
 | クラス             | 用途                                                                         | Guide                                               | ソース                                                            | 利用例                                                               | テスト                                                      |
 |--------------------|------------------------------------------------------------------------------|-----------------------------------------------------|-------------------------------------------------------------------|----------------------------------------------------------------------|-------------------------------------------------------------|
 | `BinarySearchTree` | 汎用的な二分探索木の実装で、要素の追加、検索、削除などの基本操作を提供       | [BinarySearchTreeGuide](./BinarySearchTreeGuide.md) | [BinarySearchTree](../../../src/lib/ds/set/BinarySearchTree.java) | [Example](../../../test/example/ds/set/BinarySearchTreeExample.java) | [Unit](../../../test/unit/ds/set/BinarySearchTreeTest.java) |
-| `BTree`            | 多分岐の平衡探索木であるB木を実装するためのTODO雛形です。                    | [BTreeGuide](./BTreeGuide.md)                       | [BTree](../../../src/lib/ds/set/BTree.java)                       | —                                                                    | —                                                           |
+| `BTree`            | 多分岐の平衡探索木であるB木を実装するためのひな形です。                      | [BTreeGuide](./BTreeGuide.md)                       | [BTree](../../../src/lib/ds/set/BTree.java)                       | —                                                                    | —                                                           |
 | `RedBlackTree`     | 自己平衡二分探索木の一種で、赤黒規則に従って平衡を維持                       | [RedBlackTreeGuide](./RedBlackTreeGuide.md)         | [RedBlackTree](../../../src/lib/ds/set/RedBlackTree.java)         | —                                                                    | —                                                           |
 | `Treap`            | 乱択優先度による平衡二分探索木。開発中のため使用しません。                   | —                                                   | [Treap](../../../src/lib/ds/set/Treap.java)                       | —                                                                    | —                                                           |
 | `IntTreap`         | int特化版のTreap。開発中のため使用しません。                                 | —                                                   | [IntTreap](../../../src/lib/ds/set/IntTreap.java)                 | —                                                                    | [Judge1](../../../test/judge/ds/set/inttreap/Judge1.java)   |
@@ -46,12 +46,13 @@
     - xorshiftによる軽量な乱数で優先度を割り当て
 - **時間計算量**：検索/挿入/削除/順位検索 期待 $\mathcal{O}(\log n)$
 - **空間計算量**：$\mathcal{O}(n)$
-- **注意**：開発中のため使用しません。`merge`・`split` 系は未実装
+- `IntTreap` と同じ併合・分割操作と、そのガイド・テストを追加する予定です。
 
 ### [IntTreap](../../../src/lib/ds/set/IntTreap.java)（開発中）
 
 - **用途**：int特化版のTreap（ボクシング回避による高速化）
-- **注意**：開発中のため使用しません。`merge` の後に要素数が壊れ、`toArray` が範囲外アクセスになります。`split` 系は未検証
+- キーの範囲が重なる木を `merge` すると探索順が崩れます。併合後に要素数が合わず、`toArray` が範囲外にアクセスする場合もあります。
+- `splitHigher`・`splitCeiling`・`splitLower`・`splitFloor` は `UnsupportedOperationException` を投げます。キーを境に部分木を再帰的に分割し、併合にも利用する予定です。
 
 ### [VanEmdeBoasTree](../../../src/lib/ds/set/VanEmdeBoasTree.java) (計画中)
 
@@ -71,7 +72,7 @@
 ### [BTree](../../../src/lib/ds/set/BTree.java)（未実装）
 
 - **用途**：多分岐の自己平衡探索木で、ディスクアクセスを最小化
-- **状態**：クラスとTODOコメントのみで、公開API・内部ロジックはありません。
+- **状態**：公開 API は未実装です。
 
 ## アルゴリズム（データ構造）選択ガイド
 

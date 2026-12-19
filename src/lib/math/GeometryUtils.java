@@ -3,46 +3,20 @@ package lib.math;
 import static java.lang.Math.*;
 
 /**
- * 幾何学関連のユーティリティクラス（Geometry Utilities）
- * <p>
- * このクラスは2次元、3次元、およびN次元空間での幾何学的計算を提供します。
- * 直線の交差判定、長方形（直方体）の交差判定、点の包含判定、および
- * 様々な距離計算（ユークリッド距離、マンハッタン距離、チェビシェフ距離）を含みます。
- * <p>
- * すべてのメソッドは静的であり、数値誤差を考慮して実装されています（浮動小数点の比較には1e-10の許容誤差を使用）。
+ * 線分の交差、軸に平行な矩形・直方体と点の位置関係、点間距離を扱います。
+ * 座標は点ごとに x、y、z の順に渡します。矩形・直方体は対角の2頂点で指定します。
+ * 距離の N 次元版は両配列の先頭 n 要素を使います（{@code n >= 1}）。
  */
-@SuppressWarnings("unused")
 public final class GeometryUtils {
-	// TODO: 仕様を整理し直す。3次元の判定（crossLine3D が同一平面上の交差を判定できない、crossRect3D の辺のみの接触、containsPointTri の同一平面上の外部）が誤っている
 
 	private static final double EPSILON = 1e-10;
 
 	private GeometryUtils() {}
 
 	/**
-	 * 2次元空間での2つの直線（線分）の交差判定を行います。
-	 *
-	 * @param x11 1つ目の直線の始点のx座標
-	 * @param y11 1つ目の直線の始点のy座標
-	 * @param x12 1つ目の直線の終点のx座標
-	 * @param y12 1つ目の直線の終点のy座標
-	 * @param x21 2つ目の直線の始点のx座標
-	 * @param y21 2つ目の直線の始点のy座標
-	 * @param x22 2つ目の直線の終点のx座標
-	 * @param y22 2つ目の直線の終点のy座標
-	 * @return 交差状態を表す整数値：
-	 * <ul>
-	 * <li>2：垂直に交差している場合</li>
-	 * <li>1：交差している場合（垂直でない）</li>
-	 * <li>0：直線が完全に等しい場合（平行）</li>
-	 * <li>-1：直線の一部分を共有する（平行）</li>
-	 * <li>-2：一方の直線の端点ともう一方の直線の端点が接する場合（平行）</li>
-	 * <li>-3：一方の直線の端点がもう一方の直線に含まれる場合（垂直）</li>
-	 * <li>-4：一方の直線の端点がもう一方の直線に含まれる場合（非平行・非垂直）</li>
-	 * <li>-5：交差していない場合（平行）</li>
-	 * <li>-6：交差していない場合（垂直）</li>
-	 * <li>-7：交差していない場合（非平行・非垂直）</li>
-	 * </ul>
+	 * 線分の内部で交差すると垂直なら2、それ以外は1、端点で交わると順に -3、-4 を返します。
+	 * 平行なら一致は0、部分的な重なりは -1、端点だけの接触は -2 です。
+	 * 交差しない場合は平行なら -5、垂直なら -6、それ以外は -7 です。長さが許容誤差未満の線分があれば -7 です。
 	 */
 	public static int crossLine(double x11, double y11, double x12, double y12, double x21, double y21, double x22, double y22) {
 		double dx1 = x12 - x11, dy1 = y12 - y11;
@@ -96,17 +70,6 @@ public final class GeometryUtils {
 		return isVertical ? -6 : -7;
 	}
 
-	/**
-	 * 2次元空間で点が線分上にあるかを判定します。
-	 *
-	 * @param px 判定する点のx座標
-	 * @param py 判定する点のy座標
-	 * @param x1 線分の始点のx座標
-	 * @param y1 線分の始点のy座標
-	 * @param x2 線分の終点のx座標
-	 * @param y2 線分の終点のy座標
-	 * @return 点が線分上にある場合はtrue、そうでない場合はfalse
-	 */
 	private static boolean isPointOnLine(double px, double py, double x1, double y1, double x2, double y2) {
 		if (x1 == x2 && y1 == y2) {
 			return px == x1 && py == y1;
@@ -124,36 +87,9 @@ public final class GeometryUtils {
 		}
 	}
 
-	/**
-	 * 3次元空間での2つの直線（線分）の交差判定を行います。
-	 *
-	 * @param x11 1つ目の直線の始点のx座標
-	 * @param y11 1つ目の直線の始点のy座標
-	 * @param z11 1つ目の直線の始点のz座標
-	 * @param x12 1つ目の直線の終点のx座標
-	 * @param y12 1つ目の直線の終点のy座標
-	 * @param z12 1つ目の直線の終点のz座標
-	 * @param x21 2つ目の直線の始点のx座標
-	 * @param y21 2つ目の直線の始点のy座標
-	 * @param z21 2つ目の直線の始点のz座標
-	 * @param x22 2つ目の直線の終点のx座標
-	 * @param y22 2つ目の直線の終点のy座標
-	 * @param z22 2つ目の直線の終点のz座標
-	 * @return 交差状態を表す整数値：
-	 * <ul>
-	 * <li>2：垂直に交差している場合</li>
-	 * <li>1：交差している場合（垂直でない）</li>
-	 * <li>0：直線が完全に等しい場合（平行）</li>
-	 * <li>-1：直線の一部分を共有する（平行）</li>
-	 * <li>-2：一方の直線の端点ともう一方の直線の端点が接する場合（平行）</li>
-	 * <li>-3：一方の直線の端点がもう一方の直線に含まれる場合（垂直）</li>
-	 * <li>-4：一方の直線の端点がもう一方の直線に含まれる場合（非平行・非垂直）</li>
-	 * <li>-5：交差していない場合（平行）</li>
-	 * <li>-6：交差していない場合（垂直、ねじれの位置にある場合を含む）</li>
-	 * <li>-7：交差していない場合（非平行・非垂直、ねじれの位置にある場合を含む）</li>
-	 * </ul>
-	 */
+	/** 戻り値は {@code crossLine} と共通です。ねじれの位置では方向が直交すれば -6、それ以外は -7 です。 */
 	public static int crossLine3D(double x11, double y11, double z11, double x12, double y12, double z12, double x21, double y21, double z21, double x22, double y22, double z22) {
+		// TODO: 空間内の線分の交差を判定する
 
 		double dx1 = x12 - x11, dy1 = y12 - y11, dz1 = z12 - z11;
 		double dx2 = x22 - x21, dy2 = y22 - y21, dz2 = z22 - z21;
@@ -236,20 +172,6 @@ public final class GeometryUtils {
 		return isVertical ? -6 : -7;
 	}
 
-	/**
-	 * 3次元空間で点が線分上にあるかを判定します。
-	 *
-	 * @param px 判定する点のx座標
-	 * @param py 判定する点のy座標
-	 * @param pz 判定する点のz座標
-	 * @param x1 線分の始点のx座標
-	 * @param y1 線分の始点のy座標
-	 * @param z1 線分の始点のz座標
-	 * @param x2 線分の終点のx座標
-	 * @param y2 線分の終点のy座標
-	 * @param z2 線分の終点のz座標
-	 * @return 点が線分上にある場合はtrue、そうでない場合はfalse
-	 */
 	private static boolean isPointOnLine3D(double px, double py, double pz, double x1, double y1, double z1, double x2, double y2, double z2) {
 		// 直線の長さが0の場合
 		if (x1 == x2 && y1 == y2 && z1 == z2) {
@@ -288,48 +210,30 @@ public final class GeometryUtils {
 	}
 
 	/**
-	 * 2次元空間での2つの長方形（矩形）の交差判定を行います。
-	 *
-	 * @param x11 1つ目の長方形の左下点のx座標
-	 * @param y11 1つ目の長方形の左下点のy座標
-	 * @param x12 1つ目の長方形の右上点のx座標
-	 * @param y12 1つ目の長方形の右上点のy座標
-	 * @param x21 2つ目の長方形の左下点のx座標
-	 * @param y21 2つ目の長方形の左下点のy座標
-	 * @param x22 2つ目の長方形の右上点のx座標
-	 * @param y22 2つ目の長方形の右上点のy座標
-	 * @return 交差状態を表す整数値：
-	 * <ul>
-	 * <li>2：長方形が辺で交差している場合</li>
-	 * <li>1：長方形が交差している場合（一方が他方を含まない）</li>
-	 * <li>0：一方の長方形が他方の長方形と完全に等しい場合</li>
-	 * <li>-1：一方の長方形が他方の長方形を完全に含む場合</li>
-	 * <li>-2：長方形が頂点のみで接している場合</li>
-	 * <li>-3：長方形が辺で接している場合</li>
-	 * <li>-4：長方形が交差していない場合</li>
-	 * </ul>
+	 * 矩形の一致は0、包含は -1、頂点だけの接触は -2、辺での接触は -3、離れていれば -4 です。
+	 * 残る場合は、いずれかの軸で両区間の端点が交互に並べば2、それ以外は1です。
 	 */
 	public static int crossRect(double x11, double y11, double x12, double y12, double x21, double y21, double x22, double y22) {
 		// 座標が逆転している場合は修正
 		if (x11 > x12) {
-			double temp = x11;
+			double tmp = x11;
 			x11 = x12;
-			x12 = temp;
+			x12 = tmp;
 		}
 		if (y11 > y12) {
-			double temp = y11;
+			double tmp = y11;
 			y11 = y12;
-			y12 = temp;
+			y12 = tmp;
 		}
 		if (x21 > x22) {
-			double temp = x21;
+			double tmp = x21;
 			x21 = x22;
-			x22 = temp;
+			x22 = tmp;
 		}
 		if (y21 > y22) {
-			double temp = y21;
+			double tmp = y21;
 			y21 = y22;
-			y22 = temp;
+			y22 = tmp;
 		}
 
 		// 完全に等しいかを確認
@@ -377,62 +281,40 @@ public final class GeometryUtils {
 	}
 
 	/**
-	 * 3次元空間での2つの直方体（箱）の交差判定を行います。
-	 *
-	 * @param x11 1つ目の直方体の最小点のx座標
-	 * @param y11 1つ目の直方体の最小点のy座標
-	 * @param z11 1つ目の直方体の最小点のz座標
-	 * @param x12 1つ目の直方体の最大点のx座標
-	 * @param y12 1つ目の直方体の最大点のy座標
-	 * @param z12 1つ目の直方体の最大点のz座標
-	 * @param x21 2つ目の直方体の最小点のx座標
-	 * @param y21 2つ目の直方体の最小点のy座標
-	 * @param z21 2つ目の直方体の最小点のz座標
-	 * @param x22 2つ目の直方体の最大点のx座標
-	 * @param y22 2つ目の直方体の最大点のy座標
-	 * @param z22 2つ目の直方体の最大点のz座標
-	 * @return 交差状態を表す整数値：
-	 * <ul>
-	 * <li>2：直方体が面で交差している場合</li>
-	 * <li>1：直方体が交差している場合（一方が他方を含まない）</li>
-	 * <li>0：一方の直方体が他方の直方体と完全に等しい場合</li>
-	 * <li>-1：一方の直方体が他方の直方体を完全に含む場合</li>
-	 * <li>-2：直方体が頂点のみで接している場合</li>
-	 * <li>-3：直方体が辺のみで接している場合</li>
-	 * <li>-4：直方体が面のみで接している場合</li>
-	 * <li>-5：直方体が交差していない場合</li>
-	 * </ul>
+	 * 直方体の一致は0、包含は -1、頂点・辺・面での接触は順に -2、-3、-4、離れていれば -5 です。
+	 * 重なりの1と2の区別は {@code crossRect} と共通です。
 	 */
 	public static int crossRect3D(double x11, double y11, double z11, double x12, double y12, double z12, double x21, double y21, double z21, double x22, double y22, double z22) {
+		// TODO: 直方体の接触を判定する
 		if (x11 > x12) {
-			double temp = x11;
+			double tmp = x11;
 			x11 = x12;
-			x12 = temp;
+			x12 = tmp;
 		}
 		if (y11 > y12) {
-			double temp = y11;
+			double tmp = y11;
 			y11 = y12;
-			y12 = temp;
+			y12 = tmp;
 		}
 		if (z11 > z12) {
-			double temp = z11;
+			double tmp = z11;
 			z11 = z12;
-			z12 = temp;
+			z12 = tmp;
 		}
 		if (x21 > x22) {
-			double temp = x21;
+			double tmp = x21;
 			x21 = x22;
-			x22 = temp;
+			x22 = tmp;
 		}
 		if (y21 > y22) {
-			double temp = y21;
+			double tmp = y21;
 			y21 = y22;
-			y22 = temp;
+			y22 = tmp;
 		}
 		if (z21 > z22) {
-			double temp = z21;
+			double tmp = z21;
 			z21 = z22;
-			z22 = temp;
+			z22 = tmp;
 		}
 
 		// 完全に等しいかを確認
@@ -496,43 +378,23 @@ public final class GeometryUtils {
 		return 1;
 	}
 
-	/**
-	 * 3次元空間で点が直方体（箱）の内部に含まれるかを判定します。
-	 *
-	 * @param px 判定する点のx座標
-	 * @param py 判定する点のy座標
-	 * @param pz 判定する点のz座標
-	 * @param x1 直方体の最小点のx座標
-	 * @param y1 直方体の最小点のy座標
-	 * @param z1 直方体の最小点のz座標
-	 * @param x2 直方体の最大点のx座標
-	 * @param y2 直方体の最大点のy座標
-	 * @param z2 直方体の最大点のz座標
-	 * @return 点の位置を表す整数値：
-	 * <ul>
-	 * <li>1：点が直方体の内部に含まれる場合</li>
-	 * <li>0：点が直方体の境界上（面上）にある場合</li>
-	 * <li>-1：点が直方体の辺上にある場合</li>
-	 * <li>-2：点が直方体の頂点上にある場合</li>
-	 * <li>-3：点が直方体の外部にある場合</li>
-	 * </ul>
-	 */
+	/** 直方体の内部は1、面上は0、辺上は -1、頂点は -2、外部は -3 です。 */
 	public static int containsPoint(double px, double py, double pz, double x1, double y1, double z1, double x2, double y2, double z2) {
 		// 座標が逆転している場合は修正
 		if (x1 > x2) {
-			double temp = x1;
+			double tmp = x1;
 			x1 = x2;
-			x2 = temp;
+			x2 = tmp;
 		}
 		if (y1 > y2) {
-			double temp = y1;
+			double tmp = y1;
 			y1 = y2;
-			y2 = temp;
+			y2 = tmp;
 		}
 		if (z1 > z2) {
-			double temp = z1;
+			double tmp = z1;
 			z1 = z2;
-			z2 = temp;
+			z2 = tmp;
 		}
 
 		// 頂点上にある場合
@@ -572,31 +434,9 @@ public final class GeometryUtils {
 		return -3;
 	}
 
-	/**
-	 * 3次元空間で点が三角形の内部に含まれるかを判定します。
-	 *
-	 * @param px 判定する点のx座標
-	 * @param py 判定する点のy座標
-	 * @param pz 判定する点のz座標
-	 * @param x1 三角形の頂点1のx座標
-	 * @param y1 三角形の頂点1のy座標
-	 * @param z1 三角形の頂点1のz座標
-	 * @param x2 三角形の頂点2のx座標
-	 * @param y2 三角形の頂点2のy座標
-	 * @param z2 三角形の頂点2のz座標
-	 * @param x3 三角形の頂点3のx座標
-	 * @param y3 三角形の頂点3のy座標
-	 * @param z3 三角形の頂点3のz座標
-	 * @return 点の位置を表す整数値：
-	 * <ul>
-	 * <li>1：点が三角形の内部に含まれる場合</li>
-	 * <li>0：点が三角形の辺上にある場合</li>
-	 * <li>-1：点が三角形の頂点上にある場合</li>
-	 * <li>-2：点が三角形の平面上だが三角形の外部にある場合</li>
-	 * <li>-3：点が三角形の平面外にある場合</li>
-	 * </ul>
-	 */
+	/** 三角形の内部は1、辺上は0、頂点は -1、同一平面上の外部は -2、平面外は -3 です。 */
 	public static int containsPointTri(double px, double py, double pz, double x1, double y1, double z1, double x2, double y2, double z2, double x3, double y3, double z3) {
+		// TODO: 三角形と点の位置関係を判定する
 		// 点が頂点上にあるかを確認
 		boolean onVertex1 = abs(px - x1) < EPSILON && abs(py - y1) < EPSILON && abs(pz - z1) < EPSILON;
 		boolean onVertex2 = abs(px - x2) < EPSILON && abs(py - y2) < EPSILON && abs(pz - z2) < EPSILON;
@@ -688,32 +528,12 @@ public final class GeometryUtils {
 		return -2;
 	}
 
-	/**
-	 * 2次元空間での2点間のユークリッド距離を計算します。
-	 *
-	 * @param x1 1つ目の点のx座標
-	 * @param y1 1つ目の点のy座標
-	 * @param x2 2つ目の点のx座標
-	 * @param y2 2つ目の点のy座標
-	 * @return 2点間のユークリッド距離
-	 */
 	public static double euclidDist(double x1, double y1, double x2, double y2) {
 		double dx = x2 - x1;
 		double dy = y2 - y1;
 		return sqrt(dx * dx + dy * dy);
 	}
 
-	/**
-	 * 3次元空間での2点間のユークリッド距離を計算します。
-	 *
-	 * @param x1 1つ目の点のx座標
-	 * @param y1 1つ目の点のy座標
-	 * @param z1 1つ目の点のz座標
-	 * @param x2 2つ目の点のx座標
-	 * @param y2 2つ目の点のy座標
-	 * @param z2 2つ目の点のz座標
-	 * @return 2点間のユークリッド距離
-	 */
 	public static double euclidDist3D(double x1, double y1, double z1, double x2, double y2, double z2) {
 		double dx = x2 - x1;
 		double dy = y2 - y1;
@@ -721,15 +541,6 @@ public final class GeometryUtils {
 		return sqrt(dx * dx + dy * dy + dz * dz);
 	}
 
-	/**
-	 * N次元空間での2点間のユークリッド距離を計算します。
-	 *
-	 * @param n  次元数（1以上の整数）
-	 * @param p1 1つ目の点の座標配列（長さはn以上）
-	 * @param p2 2つ目の点の座標配列（長さはn以上）
-	 * @return 2点間のユークリッド距離
-	 * @throws IllegalArgumentException 次元数が1未満の場合、または配列の長さが不足している場合
-	 */
 	public static double euclidDistN(int n, double[] p1, double[] p2) {
 		if (n < 1) {
 			throw new IllegalArgumentException("次元数は1以上である必要があります");
@@ -746,32 +557,12 @@ public final class GeometryUtils {
 		return sqrt(d);
 	}
 
-	/**
-	 * 2次元空間での2点間のマンハッタン距離を計算します。
-	 *
-	 * @param x1 1つ目の点のx座標
-	 * @param y1 1つ目の点のy座標
-	 * @param x2 2つ目の点のx座標
-	 * @param y2 2つ目の点のy座標
-	 * @return 2点間のマンハッタン距離
-	 */
 	public static double manhattanDist(double x1, double y1, double x2, double y2) {
 		double dx = abs(x2 - x1);
 		double dy = abs(y2 - y1);
 		return dx + dy;
 	}
 
-	/**
-	 * 3次元空間での2点間のマンハッタン距離を計算します。
-	 *
-	 * @param x1 1つ目の点のx座標
-	 * @param y1 1つ目の点のy座標
-	 * @param z1 1つ目の点のz座標
-	 * @param x2 2つ目の点のx座標
-	 * @param y2 2つ目の点のy座標
-	 * @param z2 2つ目の点のz座標
-	 * @return 2点間のマンハッタン距離
-	 */
 	public static double manhattanDist3D(double x1, double y1, double z1, double x2, double y2, double z2) {
 		double dx = abs(x2 - x1);
 		double dy = abs(y2 - y1);
@@ -779,15 +570,6 @@ public final class GeometryUtils {
 		return dx + dy + dz;
 	}
 
-	/**
-	 * N次元空間での2点間のマンハッタン距離を計算します。
-	 *
-	 * @param n  次元数（1以上の整数）
-	 * @param p1 1つ目の点の座標配列（長さはn以上）
-	 * @param p2 2つ目の点の座標配列（長さはn以上）
-	 * @return 2点間のマンハッタン距離
-	 * @throws IllegalArgumentException 次元数が1未満の場合、または配列の長さが不足している場合
-	 */
 	public static double manhattanDistN(int n, double[] p1, double[] p2) {
 		if (n < 1) {
 			throw new IllegalArgumentException("次元数は1以上である必要があります");
@@ -803,32 +585,12 @@ public final class GeometryUtils {
 		return sum;
 	}
 
-	/**
-	 * 2次元空間での2点間のチェビシェフ距離を計算します。
-	 *
-	 * @param x1 1つ目の点のx座標
-	 * @param y1 1つ目の点のy座標
-	 * @param x2 2つ目の点のx座標
-	 * @param y2 2つ目の点のy座標
-	 * @return 2点間のチェビシェフ距離
-	 */
 	public static double chebyshevDist(double x1, double y1, double x2, double y2) {
 		double dx = abs(x2 - x1);
 		double dy = abs(y2 - y1);
 		return max(dx, dy);
 	}
 
-	/**
-	 * 3次元空間での2点間のチェビシェフ距離を計算します。
-	 *
-	 * @param x1 1つ目の点のx座標
-	 * @param y1 1つ目の点のy座標
-	 * @param z1 1つ目の点のz座標
-	 * @param x2 2つ目の点のx座標
-	 * @param y2 2つ目の点のy座標
-	 * @param z2 2つ目の点のz座標
-	 * @return 2点間のチェビシェフ距離
-	 */
 	public static double chebyshevDist3D(double x1, double y1, double z1, double x2, double y2, double z2) {
 		double dx = abs(x2 - x1);
 		double dy = abs(y2 - y1);
@@ -836,15 +598,6 @@ public final class GeometryUtils {
 		return max(dx, max(dy, dz));
 	}
 
-	/**
-	 * N次元空間での2点間のチェビシェフ距離を計算します。
-	 *
-	 * @param n  次元数（1以上の整数）
-	 * @param p1 1つ目の点の座標配列（長さはn以上）
-	 * @param p2 2つ目の点の座標配列（長さはn以上）
-	 * @return 2点間のチェビシェフ距離
-	 * @throws IllegalArgumentException 次元数が1未満の場合、または配列の長さが不足している場合
-	 */
 	public static double chebyshevDistN(int n, double[] p1, double[] p2) {
 		if (n < 1) {
 			throw new IllegalArgumentException("次元数は1以上である必要があります");

@@ -6,9 +6,8 @@ import java.util.function.*;
 import lib.ds.*;
 
 /**
- * int値の1次元累積和。構築後は変更できない。添字は0始まりとし、get は元の値を返す。
- * sum(i) は {@code [0, i]}、sum(i, j) は閉区間 {@code [i, j]} の和を返す。
- * 端点が範囲外なら IndexOutOfBoundsException を投げ、{@code i > j} の空区間は0を返す。和は long で計算する。
+ * 変更不可の累積和。get は元の値を返します。sum(i) は [0, i] の和です。逆順なら 0 です。
+ * 範囲外では IndexOutOfBoundsException を投げます。和は long で計算します。
  */
 public final class IntPrefixSum implements IntArray {
 	public final int size;

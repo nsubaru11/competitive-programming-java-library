@@ -55,9 +55,9 @@
 - [TernarySearchTree](../../../src/lib/ds/trie/TernarySearchTree.java)：三分探索木。文字比較の三方向分岐で省メモリにプレフィックス検索を提供
 - [DoubleArrayTrie](../../../src/lib/ds/trie/DoubleArrayTrie.java)：BASE/CHECK 2配列による静的構築Trie。検索が高速
 - [SuffixArray](../../../src/lib/string/suffix/SuffixArray.java)：接尾辞配列+LCP配列（簡易構築版、部分文字列検索 `contains` 付き）
-- [CompactTrie](../../../src/lib/ds/trie/CompactTrie.java)（未実装）：ビットマップ圧縮Trie（TODO）
-- [SuffixAutomaton](../../../src/lib/string/suffix/SuffixAutomaton.java)（未実装）：全ての部分文字列を線形個の状態で表すオートマトン（TODO）
-- [BinaryTrie](../../../src/lib/ds/trie/BinaryTrie.java)（未実装）：整数集合のXORクエリ向け二分Trie（TODO）
+- [CompactTrie](../../../src/lib/ds/trie/CompactTrie.java)（未実装）：ビットマップ圧縮Trie
+- [SuffixAutomaton](../../../src/lib/string/suffix/SuffixAutomaton.java)（未実装）：全ての部分文字列を線形個の状態で表すオートマトン
+- [BinaryTrie](../../../src/lib/ds/trie/BinaryTrie.java)（未実装）：整数集合のXORクエリ向け二分Trie
 
 ## アルゴリズム（データ構造）選択ガイド
 
@@ -69,6 +69,7 @@
 
 ## 注意事項
 
+- `PatriciaTrie` は、`a` と `ab` のように一方が他方の接頭辞になるキーを正しく検索できない場合があります。辺の分割と終端の扱いを見直し、ガイドとテストを整備する予定です。
 - いずれのクラスも引数に `null` を渡すことは想定していません（未定義動作）。
 - 空文字列は未対応である：`insert("")` は内部実装上例外を引き起こす可能性があります。`search("")` は常に `false`、
   `countPrefix("")` は `0` を返します。

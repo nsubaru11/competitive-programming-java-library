@@ -7,7 +7,6 @@ import java.util.*;
 import java.util.function.*;
 
 import org.junit.jupiter.api.*;
-
 import unit.support.*;
 
 import static org.junit.jupiter.api.Assertions.*;

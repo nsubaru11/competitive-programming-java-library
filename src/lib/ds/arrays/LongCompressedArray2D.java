@@ -9,9 +9,9 @@ import lib.sort.*;
 import static java.util.Arrays.*;
 
 /**
- * long値の2次元配列の全要素をまとめて座標圧縮した順位の配列。get・走査は各要素の順位を返す。順位は int で表す。
- * 座標は0始まりの (行 i, 列 j) とし、範囲外では IndexOutOfBoundsException を投げる。入力は1行以上の長方形配列とする。
- * 構築時に入力をコピーする。順位の付け方は RankType で選び（既定は DENSE）、順位は既定で0始まりとする。
+ * 1 行以上の長方形配列をコピーし、全要素をまとめて座標圧縮します。座標は 0 始まりの (行, 列) で、範囲外では IndexOutOfBoundsException を投げます。
+ * get・走査・toArray2D は int の順位を返します。既定は 0 始まりの DENSE、oneBased が true なら 1 始まりです。
+ * rankOfValue・valueOfRank には実在する値・順位を指定します。restore は元の配列、sorted は重複込みの昇順列、ranks はその順位列を返します。
  */
 public final class LongCompressedArray2D implements IntCollection {
 	public final int h, w, size, uniqueSize;
@@ -26,9 +26,6 @@ public final class LongCompressedArray2D implements IntCollection {
 		this(a, rankType, false);
 	}
 
-	/**
-	 * oneBased が true なら順位を1始まりにする。
-	 */
 	public LongCompressedArray2D(final long[][] a, final RankType rankType, final boolean oneBased) {
 		h = a.length;
 		w = a[0].length;
@@ -107,16 +104,10 @@ public final class LongCompressedArray2D implements IntCollection {
 		return inRange(i, j) ? compressed[i * w + j] : defaultValue;
 	}
 
-	/**
-	 * 値 v の順位を返す。v は入力に含まれる値とする。
-	 */
 	public int rankOfValue(final long v) {
 		return ranks[binarySearch(sorted, v)];
 	}
 
-	/**
-	 * 順位 rank を持つ値を返す。rank は実在する順位とする。
-	 */
 	public long valueOfRank(final int rank) {
 		return sorted[binarySearch(ranks, rank)];
 	}
@@ -125,16 +116,10 @@ public final class LongCompressedArray2D implements IntCollection {
 		return binarySearch(sorted, v) >= 0;
 	}
 
-	/**
-	 * 入力に含まれる値 v の個数を返す。
-	 */
 	public int count(final long v) {
 		return ArrayBinarySearch.count(sorted, v);
 	}
 
-	/**
-	 * 圧縮前の値の2次元配列を返す。
-	 */
 	public long[][] restore() {
 		final long[][] res = new long[h][w];
 		for (int i = 0, p = 0; i < h; i++) {
@@ -145,25 +130,16 @@ public final class LongCompressedArray2D implements IntCollection {
 		return res;
 	}
 
-	/**
-	 * 各要素の順位を元の形の2次元配列で返す。
-	 */
 	public int[][] toArray2D() {
 		final int[][] res = new int[h][w];
 		for (int i = 0; i < h; i++) System.arraycopy(compressed, i * w, res[i], 0, w);
 		return res;
 	}
 
-	/**
-	 * 全要素を昇順に並べた配列を返す。重複は除かない。
-	 */
 	public long[] sorted() {
 		return sorted.clone();
 	}
 
-	/**
-	 * sorted() の各要素の順位を返す。
-	 */
 	public int[] ranks() {
 		return ranks.clone();
 	}

@@ -5,8 +5,8 @@ import java.util.function.*;
 import lib.util.function.*;
 
 /**
- * int の組 (a, b) をキー、int を値とするハッシュマップ。キーを1つの long にまとめて LongIntMap へ委譲する。
- * 既定値と戻り値の規約は LongIntMap と同じである。
+ * int の組 (a, b) を long にまとめます。既定値・戻り値は LongIntMap に従います。
+ * keys は各行にキーの各成分を順に並べ、entries は末尾に値の行を加えます。
  */
 public final class IntPairIntMap {
 	private static final long KEY_MASK = (1L << 32) - 1;
@@ -108,9 +108,6 @@ public final class IntPairIntMap {
 		baseMap.clear();
 	}
 
-	/**
-	 * {@code [0]} に a、{@code [1]} に b を並べた配列を返す。
-	 */
 	public int[][] keys() {
 		final int[][] res = new int[2][baseMap.size()];
 		final int stamp = baseMap.currentStamp();
@@ -128,9 +125,6 @@ public final class IntPairIntMap {
 		return baseMap.values();
 	}
 
-	/**
-	 * {@code [0]} に a、{@code [1]} に b、{@code [2]} に値を並べた配列を返す。
-	 */
 	public int[][] entries() {
 		final int[][] res = new int[3][baseMap.size()];
 		final int stamp = baseMap.currentStamp();
@@ -169,16 +163,12 @@ public final class IntPairIntMap {
 		return baseMap.reduceValues(identity, accumulator);
 	}
 
-	/**
-	 * 現在の累積値と2成分のキーを受け取り、次の累積値を返す。
-	 */
+	/** 累積値とキーから次の累積値を求めます。 */
 	public interface KeysToLongAccumulator {
 		long apply(long accumulator, int key1, int key2);
 	}
 
-	/**
-	 * 現在の累積値とエントリを受け取り、次の累積値を返す。
-	 */
+	/** 累積値とエントリから次の累積値を求めます。 */
 	public interface EntryToLongAccumulator {
 		long apply(long accumulator, int key1, int key2, int value);
 	}

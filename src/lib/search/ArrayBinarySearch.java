@@ -7,12 +7,10 @@ import lib.ds.arrays.*;
 import static java.util.Arrays.*;
 
 /**
- * 昇順にソートされた配列に対する二分探索。添字は0始まりとし、区間指定版は半開区間 {@code [l, r)} を探索する。
- * lowerBound は最初の一致位置、upperBound は最後の一致位置を返し、一致する要素がなければ {@code ~(挿入位置)} を返す。
- * 区間が {@code [0, 長さ)} に収まらなければ IndexOutOfBoundsException を投げる。
- * contains は値の有無、count は値の出現数を返す。count(a, l, r) の l, r は添字ではなく値であり、l <= r のとき、値が {@code [l, r)} に入る要素数を返す。
+ * 昇順配列の二分探索。添字は 0 始まりです。範囲外では IndexOutOfBoundsException を投げます。
+ * lowerBound は最初、upperBound は最後の一致位置を返し、不一致ならともに ~(挿入位置) を返します。
+ * count(a, l, r) の l と r は値域の端点です（{@code l <= r}）。
  */
-@SuppressWarnings("unused")
 public final class ArrayBinarySearch {
 
 	private ArrayBinarySearch() {}
@@ -282,200 +280,200 @@ public final class ArrayBinarySearch {
 	// endregion
 
 	// region private binary search methods
-	private static int binarySearchLowerBound(final int[] a, int l, int r, final int v) {
+	private static int binarySearchLowerBound(final int[] a, int i, int j, final int v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			if (a[m] < v) {
-				l = m + 1;
+				i = m + 1;
 			} else {
 				if (a[m] == v) ans = m;
-				r = m - 1;
+				j = m - 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static int binarySearchUpperBound(final int[] a, int l, int r, final int v) {
+	private static int binarySearchUpperBound(final int[] a, int i, int j, final int v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			if (a[m] > v) {
-				r = m - 1;
+				j = m - 1;
 			} else {
 				if (a[m] == v) ans = m;
-				l = m + 1;
+				i = m + 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static int binarySearchLowerBound(final long[] a, int l, int r, final long v) {
+	private static int binarySearchLowerBound(final long[] a, int i, int j, final long v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			if (a[m] < v) {
-				l = m + 1;
+				i = m + 1;
 			} else {
 				if (a[m] == v) ans = m;
-				r = m - 1;
+				j = m - 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static int binarySearchUpperBound(final long[] a, int l, int r, final long v) {
+	private static int binarySearchUpperBound(final long[] a, int i, int j, final long v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			if (a[m] > v) {
-				r = m - 1;
+				j = m - 1;
 			} else {
 				if (a[m] == v) ans = m;
-				l = m + 1;
+				i = m + 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static int binarySearchLowerBound(final double[] a, int l, int r, final double v) {
+	private static int binarySearchLowerBound(final double[] a, int i, int j, final double v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			if (a[m] < v) {
-				l = m + 1;
+				i = m + 1;
 			} else {
 				if (a[m] == v) ans = m;
-				r = m - 1;
+				j = m - 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static int binarySearchUpperBound(final double[] a, int l, int r, final double v) {
+	private static int binarySearchUpperBound(final double[] a, int i, int j, final double v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			if (a[m] > v) {
-				r = m - 1;
+				j = m - 1;
 			} else {
 				if (a[m] == v) ans = m;
-				l = m + 1;
+				i = m + 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static <T extends Comparable<? super T>> int binarySearchLowerBound(final T[] a, int l, int r, final T v) {
+	private static <T extends Comparable<? super T>> int binarySearchLowerBound(final T[] a, int i, int j, final T v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			final int c = a[m].compareTo(v);
 			if (c < 0) {
-				l = m + 1;
+				i = m + 1;
 			} else {
 				if (c == 0) ans = m;
-				r = m - 1;
+				j = m - 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static <T extends Comparable<? super T>> int binarySearchUpperBound(final T[] a, int l, int r, final T v) {
+	private static <T extends Comparable<? super T>> int binarySearchUpperBound(final T[] a, int i, int j, final T v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			final int c = a[m].compareTo(v);
 			if (c > 0) {
-				r = m - 1;
+				j = m - 1;
 			} else {
 				if (c == 0) ans = m;
-				l = m + 1;
+				i = m + 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static boolean binarySearchNormal(final IntArray a, int l, int r, final int v) {
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+	private static boolean binarySearchNormal(final IntArray a, int i, int j, final int v) {
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			final int x = a.get(m);
-			if (x > v) r = m - 1;
-			else if (x < v) l = m + 1;
+			if (x > v) j = m - 1;
+			else if (x < v) i = m + 1;
 			else return true;
 		}
 		return false;
 	}
 
-	private static int binarySearchLowerBound(final IntArray a, int l, int r, final int v) {
+	private static int binarySearchLowerBound(final IntArray a, int i, int j, final int v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			final int x = a.get(m);
 			if (x < v) {
-				l = m + 1;
+				i = m + 1;
 			} else {
 				if (x == v) ans = m;
-				r = m - 1;
+				j = m - 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static int binarySearchUpperBound(final IntArray a, int l, int r, final int v) {
+	private static int binarySearchUpperBound(final IntArray a, int i, int j, final int v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			final int x = a.get(m);
 			if (x > v) {
-				r = m - 1;
+				j = m - 1;
 			} else {
 				if (x == v) ans = m;
-				l = m + 1;
+				i = m + 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static boolean binarySearchNormal(final LongArray a, int l, int r, final long v) {
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+	private static boolean binarySearchNormal(final LongArray a, int i, int j, final long v) {
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			final long x = a.get(m);
-			if (x > v) r = m - 1;
-			else if (x < v) l = m + 1;
+			if (x > v) j = m - 1;
+			else if (x < v) i = m + 1;
 			else return true;
 		}
 		return false;
 	}
 
-	private static int binarySearchLowerBound(final LongArray a, int l, int r, final long v) {
+	private static int binarySearchLowerBound(final LongArray a, int i, int j, final long v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			final long x = a.get(m);
 			if (x < v) {
-				l = m + 1;
+				i = m + 1;
 			} else {
 				if (x == v) ans = m;
-				r = m - 1;
+				j = m - 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 
-	private static int binarySearchUpperBound(final LongArray a, int l, int r, final long v) {
+	private static int binarySearchUpperBound(final LongArray a, int i, int j, final long v) {
 		int ans = -1;
-		while (l <= r) {
-			final int m = (l + r) >>> 1;
+		while (i <= j) {
+			final int m = (i + j) >>> 1;
 			final long x = a.get(m);
 			if (x > v) {
-				r = m - 1;
+				j = m - 1;
 			} else {
 				if (x == v) ans = m;
-				l = m + 1;
+				i = m + 1;
 			}
 		}
-		return ans == -1 ? ~l : ans;
+		return ans == -1 ? ~i : ans;
 	}
 	// endregion
 }

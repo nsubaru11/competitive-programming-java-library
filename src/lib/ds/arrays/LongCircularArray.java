@@ -6,19 +6,18 @@ import java.util.function.*;
 import lib.ds.*;
 
 /**
- * 固定長で回転できる long 配列。回転は要素を移動せずに O(1) で行う。長さは1以上とする。
- * 添字は現在の先頭を0とし、範囲外では IndexOutOfBoundsException を投げる。
- * set は更新前の値を返し、配列全体を変更するメソッドは自身を返す。rotateLeft は要素を左へ、rotateRight は右へずらす。
+ * 長さ 1 以上の固定長配列を O(1) で回転します。現在の先頭が 0 で、範囲外では IndexOutOfBoundsException を投げます。set は旧値、全体の更新は自身を返します。
+ * rotation は左を正、右を負とする総回転数です。剰余は取らず、fill・setAll・resetRotation で 0 に戻ります。
  */
 public final class LongCircularArray implements LongMutableArray {
 	public final int size;
-	private final long[] arr;
+	private final long[] a;
 	private long rotation;
 	private int offset;
 
 	public LongCircularArray(final int n) {
 		size = n;
-		arr = new long[n];
+		a = new long[n];
 	}
 
 	public LongCircularArray(final int n, final long v) {
@@ -28,17 +27,17 @@ public final class LongCircularArray implements LongMutableArray {
 
 	public LongCircularArray(final long[] a) {
 		size = a.length;
-		arr = a.clone();
+		this.a = a.clone();
 	}
 
 	public LongCircularArray(final LongCollection a) {
 		size = a.size();
-		arr = a.toArray();
+		this.a = a.toArray();
 	}
 
 	public LongCircularArray(final LongCircularArray other) {
 		size = other.size;
-		arr = other.arr.clone();
+		a = other.a.clone();
 		rotation = other.rotation;
 		offset = other.offset;
 	}
@@ -47,9 +46,6 @@ public final class LongCircularArray implements LongMutableArray {
 		return size;
 	}
 
-	/**
-	 * 左回転を正、右回転を負とした総回転数を返す。剰余は取らない。fill・setAll・resetRotation で0に戻る。
-	 */
 	public long rotation() {
 		return rotation;
 	}
@@ -57,26 +53,26 @@ public final class LongCircularArray implements LongMutableArray {
 	public long get(final int i) {
 		int p = offset + Objects.checkIndex(i, size);
 		if (p >= size) p -= size;
-		return arr[p];
+		return a[p];
 	}
 
 	public long set(final int i, final long v) {
 		int p = offset + Objects.checkIndex(i, size);
 		if (p >= size) p -= size;
-		final long old = arr[p];
-		arr[p] = v;
+		final long old = a[p];
+		a[p] = v;
 		return old;
 	}
 
 	public LongCircularArray fill(final long v) {
-		Arrays.fill(arr, v);
+		Arrays.fill(a, v);
 		rotation = 0;
 		offset = 0;
 		return this;
 	}
 
 	public LongCircularArray setAll(final IntToLongFunction init) {
-		for (int i = 0; i < size; i++) arr[i] = init.applyAsLong(i);
+		for (int i = 0; i < size; i++) a[i] = init.applyAsLong(i);
 		rotation = 0;
 		offset = 0;
 		return this;
@@ -126,9 +122,6 @@ public final class LongCircularArray implements LongMutableArray {
 		return this;
 	}
 
-	/**
-	 * 回転を取り消し、総回転数を0に戻す。
-	 */
 	public LongCircularArray resetRotation() {
 		rotation = 0;
 		offset = 0;
@@ -138,8 +131,8 @@ public final class LongCircularArray implements LongMutableArray {
 	public long[] toArray() {
 		final long[] res = new long[size];
 		final int n = size - offset;
-		System.arraycopy(arr, offset, res, 0, n);
-		System.arraycopy(arr, 0, res, n, offset);
+		System.arraycopy(a, offset, res, 0, n);
+		System.arraycopy(a, 0, res, n, offset);
 		return res;
 	}
 
@@ -161,7 +154,7 @@ public final class LongCircularArray implements LongMutableArray {
 	public String toString() {
 		if (isEmpty()) return "";
 		final StringBuilder sb = new StringBuilder(21 * size - 1);
-		sb.append(arr[offset]);
+		sb.append(a[offset]);
 		for (int i = 1; i < size; i++) sb.append(' ').append(get(i));
 		return sb.toString();
 	}

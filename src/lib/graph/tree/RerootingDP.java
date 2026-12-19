@@ -3,25 +3,12 @@ package lib.graph.tree;
 import lib.util.function.*;
 
 /**
- * 全方位木DPで使う、子から親・親から子への走査を提供する。
- * <p>
- * DP状態の結合や辺をまたぐ変換は呼び出し側で行う。
+ * 全方位木 DP の走査。子孫から順に (子, 親, 論理辺ID) を渡した後、根から順に (親, 子, 論理辺ID) を渡します。
+ * 状態の結合や辺をまたぐ変換は呼び出し側で行います。
  */
-@SuppressWarnings("unused")
 public final class RerootingDP {
 	private RerootingDP() {}
 
-	/**
-	 * 全方位木DP用の2方向の走査を実行する。
-	 * <p>
-	 * {@code bottomUpConsumer} は根以外の各頂点について、子孫から親へ処理できる順序で
-	 * {@code (頂点, 親, 親辺の論理ID)} を受け取る。その後 {@code topDownConsumer} は
-	 * 各親子辺について、親から子へ処理できる順序で {@code (親, 子, 辺の論理ID)} を受け取る。
-	 *
-	 * @param tree             対象の根付き木
-	 * @param bottomUpConsumer 子から親への遷移を処理するコールバック
-	 * @param topDownConsumer  親から子への遷移を処理するコールバック
-	 */
 	public static void run(final RootedTree tree, final IntTernaryConsumer bottomUpConsumer, final IntTernaryConsumer topDownConsumer) {
 		tree.ensureBuild();
 		bottomUp(tree, bottomUpConsumer);

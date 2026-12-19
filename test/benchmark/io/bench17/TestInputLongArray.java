@@ -42,7 +42,6 @@ public class TestInputLongArray {
 		return (t1 - t0) / 1_000_000.0;
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastScanner implements AutoCloseable {
 		private static final int DEFAULT_BUFFER_SIZE = 65536;
 		private final InputStream in;

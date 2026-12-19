@@ -11,7 +11,7 @@ import sun.misc.*;
 import static java.lang.Math.*;
 import static java.util.Arrays.*;
 
-@SuppressWarnings("unused")
+@SuppressWarnings("removal")
 public final class FastPrinter implements AutoCloseable {
 	private static final int MAX_INT_DIGITS = 11;
 	private static final int MAX_LONG_DIGITS = 20;
@@ -246,20 +246,20 @@ public final class FastPrinter implements AutoCloseable {
 			return println(bd.toString());
 		} else if (o instanceof String s) {
 			return println(s);
-		} else if (o instanceof boolean[] arr) {
-			return println(arr);
-		} else if (o instanceof char[] arr) {
-			return println(arr);
-		} else if (o instanceof int[] arr) {
-			return println(arr);
-		} else if (o instanceof long[] arr) {
-			return println(arr);
-		} else if (o instanceof double[] arr) {
-			return println(arr);
-		} else if (o instanceof String[] arr) {
-			return println(arr);
-		} else if (o instanceof Object[] arr) {
-			return println(arr);
+		} else if (o instanceof boolean[] a) {
+			return println(a);
+		} else if (o instanceof char[] a) {
+			return println(a);
+		} else if (o instanceof int[] a) {
+			return println(a);
+		} else if (o instanceof long[] a) {
+			return println(a);
+		} else if (o instanceof double[] a) {
+			return println(a);
+		} else if (o instanceof String[] a) {
+			return println(a);
+		} else if (o instanceof Object[] a) {
+			return println(a);
 		} else {
 			return println(o.toString());
 		}
@@ -346,20 +346,20 @@ public final class FastPrinter implements AutoCloseable {
 			return print(bd.toString());
 		} else if (o instanceof String s) {
 			return print(s);
-		} else if (o instanceof boolean[] arr) {
-			return print(arr);
-		} else if (o instanceof char[] arr) {
-			return print(arr);
-		} else if (o instanceof int[] arr) {
-			return print(arr);
-		} else if (o instanceof long[] arr) {
-			return print(arr);
-		} else if (o instanceof double[] arr) {
-			return print(arr);
-		} else if (o instanceof String[] arr) {
-			return print(arr);
-		} else if (o instanceof Object[] arr) {
-			return print(arr);
+		} else if (o instanceof boolean[] a) {
+			return print(a);
+		} else if (o instanceof char[] a) {
+			return print(a);
+		} else if (o instanceof int[] a) {
+			return print(a);
+		} else if (o instanceof long[] a) {
+			return print(a);
+		} else if (o instanceof double[] a) {
+			return print(a);
+		} else if (o instanceof String[] a) {
+			return print(a);
+		} else if (o instanceof Object[] a) {
+			return print(a);
 		} else {
 			return print(o.toString());
 		}
@@ -617,216 +617,216 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter println(final boolean[] arr) {
-		return print(arr, 0, arr.length, '\n').println();
+	public FastPrinter println(final boolean[] a) {
+		return print(a, 0, a.length, '\n').println();
 	}
 
-	public FastPrinter println(final char[] arr) {
-		return print(arr, 0, arr.length, '\n').println();
+	public FastPrinter println(final char[] a) {
+		return print(a, 0, a.length, '\n').println();
 	}
 
-	public FastPrinter println(final int[] arr) {
-		return print(arr, 0, arr.length, '\n').println();
+	public FastPrinter println(final int[] a) {
+		return print(a, 0, a.length, '\n').println();
 	}
 
-	public FastPrinter println(final long[] arr) {
-		return print(arr, 0, arr.length, '\n').println();
+	public FastPrinter println(final long[] a) {
+		return print(a, 0, a.length, '\n').println();
 	}
 
-	public FastPrinter println(final double[] arr) {
-		return print(arr, 0, arr.length, '\n').println();
+	public FastPrinter println(final double[] a) {
+		return print(a, 0, a.length, '\n').println();
 	}
 
-	public FastPrinter println(final String[] arr) {
-		return print(arr, 0, arr.length, '\n').println();
+	public FastPrinter println(final String[] a) {
+		return print(a, 0, a.length, '\n').println();
 	}
 
-	public FastPrinter println(final Object... arr) {
-		for (final Object o : arr) println(o);
+	public FastPrinter println(final Object... a) {
+		for (final Object o : a) println(o);
 		return this;
 	}
 
-	public FastPrinter println(final boolean[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter).println();
+	public FastPrinter println(final boolean[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter).println();
 	}
 
-	public FastPrinter println(final char[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter).println();
+	public FastPrinter println(final char[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter).println();
 	}
 
-	public FastPrinter println(final int[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter).println();
+	public FastPrinter println(final int[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter).println();
 	}
 
-	public FastPrinter println(final long[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter).println();
+	public FastPrinter println(final long[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter).println();
 	}
 
-	public FastPrinter println(final double[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter).println();
+	public FastPrinter println(final double[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter).println();
 	}
 
-	public FastPrinter println(final String[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter).println();
+	public FastPrinter println(final String[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter).println();
 	}
 
-	public FastPrinter println(final boolean[] arr, final int from, final int to) {
-		return print(arr, from, to, '\n').println();
+	public FastPrinter println(final boolean[] a, final int l, final int r) {
+		return print(a, l, r, '\n').println();
 	}
 
-	public FastPrinter println(final char[] arr, final int from, final int to) {
-		return print(arr, from, to, '\n').println();
+	public FastPrinter println(final char[] a, final int l, final int r) {
+		return print(a, l, r, '\n').println();
 	}
 
-	public FastPrinter println(final int[] arr, final int from, final int to) {
-		return print(arr, from, to, '\n').println();
+	public FastPrinter println(final int[] a, final int l, final int r) {
+		return print(a, l, r, '\n').println();
 	}
 
-	public FastPrinter println(final long[] arr, final int from, final int to) {
-		return print(arr, from, to, '\n').println();
+	public FastPrinter println(final long[] a, final int l, final int r) {
+		return print(a, l, r, '\n').println();
 	}
 
-	public FastPrinter println(final double[] arr, final int from, final int to) {
-		return print(arr, from, to, '\n').println();
+	public FastPrinter println(final double[] a, final int l, final int r) {
+		return print(a, l, r, '\n').println();
 	}
 
-	public FastPrinter println(final String[] arr, final int from, final int to) {
-		return print(arr, from, to, '\n').println();
+	public FastPrinter println(final String[] a, final int l, final int r) {
+		return print(a, l, r, '\n').println();
 	}
 
-	public FastPrinter println(final boolean[] arr, final int from, final int to, final char delimiter) {
-		return print(arr, from, to, delimiter).println();
+	public FastPrinter println(final boolean[] a, final int l, final int r, final char delimiter) {
+		return print(a, l, r, delimiter).println();
 	}
 
-	public FastPrinter println(final char[] arr, final int from, final int to, final char delimiter) {
-		return print(arr, from, to, delimiter).println();
+	public FastPrinter println(final char[] a, final int l, final int r, final char delimiter) {
+		return print(a, l, r, delimiter).println();
 	}
 
-	public FastPrinter println(final int[] arr, final int from, final int to, final char delimiter) {
-		return print(arr, from, to, delimiter).println();
+	public FastPrinter println(final int[] a, final int l, final int r, final char delimiter) {
+		return print(a, l, r, delimiter).println();
 	}
 
-	public FastPrinter println(final long[] arr, final int from, final int to, final char delimiter) {
-		return print(arr, from, to, delimiter).println();
+	public FastPrinter println(final long[] a, final int l, final int r, final char delimiter) {
+		return print(a, l, r, delimiter).println();
 	}
 
-	public FastPrinter println(final double[] arr, final int from, final int to, final char delimiter) {
-		return print(arr, from, to, delimiter).println();
+	public FastPrinter println(final double[] a, final int l, final int r, final char delimiter) {
+		return print(a, l, r, delimiter).println();
 	}
 
-	public FastPrinter println(final String[] arr, final int from, final int to, final char delimiter) {
-		return print(arr, from, to, delimiter).println();
+	public FastPrinter println(final String[] a, final int l, final int r, final char delimiter) {
+		return print(a, l, r, delimiter).println();
 	}
 
-	public FastPrinter print(final boolean[] arr) {
-		return print(arr, 0, arr.length, ' ');
+	public FastPrinter print(final boolean[] a) {
+		return print(a, 0, a.length, ' ');
 	}
 
-	public FastPrinter print(final char[] arr) {
-		return print(arr, 0, arr.length, ' ');
+	public FastPrinter print(final char[] a) {
+		return print(a, 0, a.length, ' ');
 	}
 
-	public FastPrinter print(final int[] arr) {
-		return print(arr, 0, arr.length, ' ');
+	public FastPrinter print(final int[] a) {
+		return print(a, 0, a.length, ' ');
 	}
 
-	public FastPrinter print(final long[] arr) {
-		return print(arr, 0, arr.length, ' ');
+	public FastPrinter print(final long[] a) {
+		return print(a, 0, a.length, ' ');
 	}
 
-	public FastPrinter print(final double[] arr) {
-		return print(arr, 0, arr.length, ' ');
+	public FastPrinter print(final double[] a) {
+		return print(a, 0, a.length, ' ');
 	}
 
-	public FastPrinter print(final String[] arr) {
-		return print(arr, 0, arr.length, ' ');
+	public FastPrinter print(final String[] a) {
+		return print(a, 0, a.length, ' ');
 	}
 
-	public FastPrinter print(final Object... arr) {
-		final int len = arr.length;
-		if (len > 0) print(arr[0]);
+	public FastPrinter print(final Object... a) {
+		final int len = a.length;
+		if (len > 0) print(a[0]);
 		for (int i = 1; i < len; i++) {
 			ensureCapacity(1);
 			buffer[pos++] = SPACE;
-			print(arr[i]);
+			print(a[i]);
 		}
 		return this;
 	}
 
-	public FastPrinter print(final boolean[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter);
+	public FastPrinter print(final boolean[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter);
 	}
 
-	public FastPrinter print(final char[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter);
+	public FastPrinter print(final char[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter);
 	}
 
-	public FastPrinter print(final int[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter);
+	public FastPrinter print(final int[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter);
 	}
 
-	public FastPrinter print(final long[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter);
+	public FastPrinter print(final long[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter);
 	}
 
-	public FastPrinter print(final double[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter);
+	public FastPrinter print(final double[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter);
 	}
 
-	public FastPrinter print(final String[] arr, final char delimiter) {
-		return print(arr, 0, arr.length, delimiter);
+	public FastPrinter print(final String[] a, final char delimiter) {
+		return print(a, 0, a.length, delimiter);
 	}
 
-	public FastPrinter print(final boolean[] arr, final int from, final int to) {
-		return print(arr, from, to, ' ');
+	public FastPrinter print(final boolean[] a, final int l, final int r) {
+		return print(a, l, r, ' ');
 	}
 
-	public FastPrinter print(final char[] arr, final int from, final int to) {
-		return print(arr, from, to, ' ');
+	public FastPrinter print(final char[] a, final int l, final int r) {
+		return print(a, l, r, ' ');
 	}
 
-	public FastPrinter print(final int[] arr, final int from, final int to) {
-		return print(arr, from, to, ' ');
+	public FastPrinter print(final int[] a, final int l, final int r) {
+		return print(a, l, r, ' ');
 	}
 
-	public FastPrinter print(final long[] arr, final int from, final int to) {
-		return print(arr, from, to, ' ');
+	public FastPrinter print(final long[] a, final int l, final int r) {
+		return print(a, l, r, ' ');
 	}
 
-	public FastPrinter print(final double[] arr, final int from, final int to) {
-		return print(arr, from, to, ' ');
+	public FastPrinter print(final double[] a, final int l, final int r) {
+		return print(a, l, r, ' ');
 	}
 
-	public FastPrinter print(final String[] arr, final int from, final int to) {
-		return print(arr, from, to, ' ');
+	public FastPrinter print(final String[] a, final int l, final int r) {
+		return print(a, l, r, ' ');
 	}
 
-	public FastPrinter print(final boolean[] arr, final int from, final int to, final char delimiter) {
-		if (from >= to) return this;
-		ensureCapacity((to - from) * (MAX_BOOL_DIGITS + 1));
+	public FastPrinter print(final boolean[] a, final int l, final int r, final char delimiter) {
+		if (l >= r) return this;
+		ensureCapacity((r - l) * (MAX_BOOL_DIGITS + 1));
 		final byte[] buf = buffer;
 		int p = pos;
-		p = write(arr[from], p);
+		p = write(a[l], p);
 		final byte d = (byte) delimiter;
-		for (int i = from + 1; i < to; i++) {
+		for (int i = l + 1; i < r; i++) {
 			buf[p] = d;
-			p = write(arr[i], p + 1);
+			p = write(a[i], p + 1);
 		}
 		pos = p;
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter print(final char[] arr, final int from, final int to, final char delimiter) {
-		if (from >= to) return this;
-		ensureCapacity(((to - from) << 1) - 1);
+	public FastPrinter print(final char[] a, final int l, final int r, final char delimiter) {
+		if (l >= r) return this;
+		ensureCapacity(((r - l) << 1) - 1);
 		final byte[] buf = buffer;
 		int p = pos;
-		buf[p++] = (byte) arr[from];
+		buf[p++] = (byte) a[l];
 		final byte d = (byte) delimiter;
-		for (int i = from + 1; i < to; i++) {
+		for (int i = l + 1; i < r; i++) {
 			buf[p] = d;
-			buf[p + 1] = (byte) arr[i];
+			buf[p + 1] = (byte) a[i];
 			p += 2;
 		}
 		pos = p;
@@ -834,319 +834,319 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter print(final int[] arr, final int from, final int to, final char delimiter) {
-		if (from >= to) return this;
-		ensureCapacity((to - from) * (MAX_INT_DIGITS + 1));
+	public FastPrinter print(final int[] a, final int l, final int r, final char delimiter) {
+		if (l >= r) return this;
+		ensureCapacity((r - l) * (MAX_INT_DIGITS + 1));
 		final byte[] buf = buffer;
 		int p = pos;
-		p = write(arr[from], p);
+		p = write(a[l], p);
 		final byte d = (byte) delimiter;
-		for (int i = from + 1; i < to; i++) {
+		for (int i = l + 1; i < r; i++) {
 			buf[p] = d;
-			p = write(arr[i], p + 1);
+			p = write(a[i], p + 1);
 		}
 		pos = p;
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter print(final long[] arr, final int from, final int to, final char delimiter) {
-		if (from >= to) return this;
-		ensureCapacity((to - from) * (MAX_LONG_DIGITS + 1));
+	public FastPrinter print(final long[] a, final int l, final int r, final char delimiter) {
+		if (l >= r) return this;
+		ensureCapacity((r - l) * (MAX_LONG_DIGITS + 1));
 		final byte[] buf = buffer;
 		int p = pos;
-		p = write(arr[from], p);
+		p = write(a[l], p);
 		final byte d = (byte) delimiter;
-		for (int i = from + 1; i < to; i++) {
+		for (int i = l + 1; i < r; i++) {
 			buf[p] = d;
-			p = write(arr[i], p + 1);
+			p = write(a[i], p + 1);
 		}
 		pos = p;
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter print(final double[] arr, final int from, final int to, final char delimiter) {
-		if (from >= to) return this;
-		print(arr[from]);
+	public FastPrinter print(final double[] a, final int l, final int r, final char delimiter) {
+		if (l >= r) return this;
+		print(a[l]);
 		final byte d = (byte) delimiter;
-		for (int i = from + 1; i < to; i++) {
+		for (int i = l + 1; i < r; i++) {
 			print(d);
-			print(arr[i]);
+			print(a[i]);
 		}
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter print(final String[] arr, final int from, final int to, final char delimiter) {
-		if (from >= to) return this;
+	public FastPrinter print(final String[] a, final int l, final int r, final char delimiter) {
+		if (l >= r) return this;
 		int totalLen = 0;
-		for (int i = from; i < to; i++) totalLen += arr[i].length();
-		ensureCapacity(totalLen + (to - from - 1));
+		for (int i = l; i < r; i++) totalLen += a[i].length();
+		ensureCapacity(totalLen + (r - l - 1));
 
 		final byte[] buf = buffer;
 		int p = pos;
-		p = write(arr[from], p);
+		p = write(a[l], p);
 		final byte d = (byte) delimiter;
-		for (int i = from + 1; i < to; i++) {
+		for (int i = l + 1; i < r; i++) {
 			buf[p] = d;
-			p = write(arr[i], p + 1);
+			p = write(a[i], p + 1);
 		}
 		pos = p;
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public <T> FastPrinter println(final boolean[] arr, final Function<Boolean, T> function) {
-		for (final boolean b : arr) println(function.apply(b));
+	public <T> FastPrinter println(final boolean[] a, final Function<Boolean, T> function) {
+		for (final boolean b : a) println(function.apply(b));
 		return this;
 	}
 
-	public <T> FastPrinter println(final char[] arr, final IntFunction<T> function) {
-		for (final char c : arr) println(function.apply(c));
+	public <T> FastPrinter println(final char[] a, final IntFunction<T> function) {
+		for (final char c : a) println(function.apply(c));
 		return this;
 	}
 
-	public <T> FastPrinter println(final int[] arr, final IntFunction<T> function) {
-		for (final int i : arr) println(function.apply(i));
+	public <T> FastPrinter println(final int[] a, final IntFunction<T> function) {
+		for (final int i : a) println(function.apply(i));
 		return this;
 	}
 
-	public <T> FastPrinter println(final long[] arr, final LongFunction<T> function) {
-		for (final long l : arr) println(function.apply(l));
+	public <T> FastPrinter println(final long[] a, final LongFunction<T> function) {
+		for (final long l : a) println(function.apply(l));
 		return this;
 	}
 
-	public <T> FastPrinter println(final double[] arr, final DoubleFunction<T> function) {
-		for (final double l : arr) println(function.apply(l));
+	public <T> FastPrinter println(final double[] a, final DoubleFunction<T> function) {
+		for (final double l : a) println(function.apply(l));
 		return this;
 	}
 
-	public <T> FastPrinter println(final String[] arr, final Function<String, T> function) {
-		for (final String s : arr) println(function.apply(s));
+	public <T> FastPrinter println(final String[] a, final Function<String, T> function) {
+		for (final String s : a) println(function.apply(s));
 		return this;
 	}
 
-	public <T> FastPrinter print(final boolean[] arr, final Function<Boolean, T> function) {
-		final int len = arr.length;
-		if (len > 0) print(function.apply(arr[0]));
+	public <T> FastPrinter print(final boolean[] a, final Function<Boolean, T> function) {
+		final int len = a.length;
+		if (len > 0) print(function.apply(a[0]));
 		for (int i = 1; i < len; i++) {
 			print(SPACE);
-			print(function.apply(arr[i]));
+			print(function.apply(a[i]));
 		}
 		return this;
 	}
 
-	public <T> FastPrinter print(final char[] arr, final IntFunction<T> function) {
-		final int len = arr.length;
-		if (len > 0) print(function.apply(arr[0]));
+	public <T> FastPrinter print(final char[] a, final IntFunction<T> function) {
+		final int len = a.length;
+		if (len > 0) print(function.apply(a[0]));
 		for (int i = 1; i < len; i++) {
 			print(SPACE);
-			print(function.apply(arr[i]));
+			print(function.apply(a[i]));
 		}
 		return this;
 	}
 
-	public <T> FastPrinter print(final int[] arr, final IntFunction<T> function) {
-		final int len = arr.length;
-		if (len > 0) print(function.apply(arr[0]));
+	public <T> FastPrinter print(final int[] a, final IntFunction<T> function) {
+		final int len = a.length;
+		if (len > 0) print(function.apply(a[0]));
 		for (int i = 1; i < len; i++) {
 			print(SPACE);
-			print(function.apply(arr[i]));
+			print(function.apply(a[i]));
 		}
 		return this;
 	}
 
-	public <T> FastPrinter print(final long[] arr, final LongFunction<T> function) {
-		final int len = arr.length;
-		if (len > 0) print(function.apply(arr[0]));
+	public <T> FastPrinter print(final long[] a, final LongFunction<T> function) {
+		final int len = a.length;
+		if (len > 0) print(function.apply(a[0]));
 		for (int i = 1; i < len; i++) {
 			print(SPACE);
-			print(function.apply(arr[i]));
+			print(function.apply(a[i]));
 		}
 		return this;
 	}
 
-	public <T> FastPrinter print(final double[] arr, final DoubleFunction<T> function) {
-		final int len = arr.length;
-		if (len > 0) print(function.apply(arr[0]));
+	public <T> FastPrinter print(final double[] a, final DoubleFunction<T> function) {
+		final int len = a.length;
+		if (len > 0) print(function.apply(a[0]));
 		for (int i = 1; i < len; i++) {
 			print(SPACE);
-			print(function.apply(arr[i]));
+			print(function.apply(a[i]));
 		}
 		return this;
 	}
 
-	public <T> FastPrinter print(final String[] arr, final Function<String, T> function) {
-		final int len = arr.length;
-		if (len > 0) print(function.apply(arr[0]));
+	public <T> FastPrinter print(final String[] a, final Function<String, T> function) {
+		final int len = a.length;
+		if (len > 0) print(function.apply(a[0]));
 		for (int i = 1; i < len; i++) {
 			print(SPACE);
-			print(function.apply(arr[i]));
+			print(function.apply(a[i]));
 		}
 		return this;
 	}
 
-	public FastPrinter println(final boolean[][] arr2d) {
-		return println(arr2d, ' ');
+	public FastPrinter println(final boolean[][] a) {
+		return println(a, ' ');
 	}
 
-	public FastPrinter println(final char[][] arr2d) {
-		return println(arr2d, ' ');
+	public FastPrinter println(final char[][] a) {
+		return println(a, ' ');
 	}
 
-	public FastPrinter println(final int[][] arr2d) {
-		return println(arr2d, ' ');
+	public FastPrinter println(final int[][] a) {
+		return println(a, ' ');
 	}
 
-	public FastPrinter println(final long[][] arr2d) {
-		return println(arr2d, ' ');
+	public FastPrinter println(final long[][] a) {
+		return println(a, ' ');
 	}
 
-	public FastPrinter println(final double[][] arr2d) {
-		return println(arr2d, ' ');
+	public FastPrinter println(final double[][] a) {
+		return println(a, ' ');
 	}
 
-	public FastPrinter println(final String[][] arr2d) {
-		return println(arr2d, ' ');
+	public FastPrinter println(final String[][] a) {
+		return println(a, ' ');
 	}
 
-	public FastPrinter println(final Object[][] arr2d) {
-		return println(arr2d, ' ');
+	public FastPrinter println(final Object[][] a) {
+		return println(a, ' ');
 	}
 
-	public FastPrinter println(final boolean[][] arr2d, final char delimiter) {
-		for (final boolean[] arr : arr2d) println(arr, delimiter);
+	public FastPrinter println(final boolean[][] a, final char delimiter) {
+		for (final boolean[] row : a) println(row, delimiter);
 		return this;
 	}
 
-	public FastPrinter println(final char[][] arr2d, final char delimiter) {
-		for (final char[] arr : arr2d) println(arr, delimiter);
+	public FastPrinter println(final char[][] a, final char delimiter) {
+		for (final char[] row : a) println(row, delimiter);
 		return this;
 	}
 
-	public FastPrinter println(final int[][] arr2d, final char delimiter) {
-		for (final int[] arr : arr2d) println(arr, delimiter);
+	public FastPrinter println(final int[][] a, final char delimiter) {
+		for (final int[] row : a) println(row, delimiter);
 		return this;
 	}
 
-	public FastPrinter println(final long[][] arr2d, final char delimiter) {
-		for (final long[] arr : arr2d) println(arr, delimiter);
+	public FastPrinter println(final long[][] a, final char delimiter) {
+		for (final long[] row : a) println(row, delimiter);
 		return this;
 	}
 
-	public FastPrinter println(final double[][] arr2d, final char delimiter) {
-		for (final double[] arr : arr2d) println(arr, delimiter);
+	public FastPrinter println(final double[][] a, final char delimiter) {
+		for (final double[] row : a) println(row, delimiter);
 		return this;
 	}
 
-	public FastPrinter println(final String[][] arr2d, final char delimiter) {
-		for (final String[] arr : arr2d) println(arr, delimiter);
+	public FastPrinter println(final String[][] a, final char delimiter) {
+		for (final String[] row : a) println(row, delimiter);
 		return this;
 	}
 
-	public FastPrinter println(final Object[][] arr2d, final char delimiter) {
-		for (final Object[] arr : arr2d) {
-			final int len = arr.length;
-			if (len > 0) print(arr[0]);
+	public FastPrinter println(final Object[][] a, final char delimiter) {
+		for (final Object[] row : a) {
+			final int len = row.length;
+			if (len > 0) print(row[0]);
 			for (int i = 1; i < len; i++) {
 				print(delimiter);
-				print(arr[i]);
+				print(row[i]);
 			}
 			println();
 		}
 		return this;
 	}
 
-	public <T> FastPrinter println(final boolean[][] arr2d, final Function<Boolean, T> function) {
-		for (final boolean[] arr : arr2d) print(arr, function).println();
+	public <T> FastPrinter println(final boolean[][] a, final Function<Boolean, T> function) {
+		for (final boolean[] row : a) print(row, function).println();
 		return this;
 	}
 
-	public <T> FastPrinter println(final char[][] arr2d, final IntFunction<T> function) {
-		for (final char[] arr : arr2d) print(arr, function).println();
+	public <T> FastPrinter println(final char[][] a, final IntFunction<T> function) {
+		for (final char[] row : a) print(row, function).println();
 		return this;
 	}
 
-	public <T> FastPrinter println(final int[][] arr2d, final IntFunction<T> function) {
-		for (final int[] arr : arr2d) print(arr, function).println();
+	public <T> FastPrinter println(final int[][] a, final IntFunction<T> function) {
+		for (final int[] row : a) print(row, function).println();
 		return this;
 	}
 
-	public <T> FastPrinter println(final long[][] arr2d, final LongFunction<T> function) {
-		for (final long[] arr : arr2d) print(arr, function).println();
+	public <T> FastPrinter println(final long[][] a, final LongFunction<T> function) {
+		for (final long[] row : a) print(row, function).println();
 		return this;
 	}
 
-	public <T> FastPrinter println(final double[][] arr2d, final DoubleFunction<T> function) {
-		for (final double[] arr : arr2d) print(arr, function).println();
+	public <T> FastPrinter println(final double[][] a, final DoubleFunction<T> function) {
+		for (final double[] row : a) print(row, function).println();
 		return this;
 	}
 
-	public <T> FastPrinter println(final String[][] arr2d, final Function<String, T> function) {
-		for (final String[] arr : arr2d) print(arr, function).println();
+	public <T> FastPrinter println(final String[][] a, final Function<String, T> function) {
+		for (final String[] row : a) print(row, function).println();
 		return this;
 	}
 
-	public FastPrinter printChars(final char[] arr) {
-		return printChars(arr, 0, arr.length);
+	public FastPrinter printChars(final char[] a) {
+		return printChars(a, 0, a.length);
 	}
 
-	public FastPrinter printChars(final char[] arr, final int from, final int to) {
-		final int len = to - from;
+	public FastPrinter printChars(final char[] a, final int l, final int r) {
+		final int len = r - l;
 		ensureCapacity(len);
 		final byte[] buf = buffer;
-		int p = pos, i = from;
-		final int limit8 = from + (len & ~7);
+		int p = pos, i = l;
+		final int limit8 = l + (len & ~7);
 		while (i < limit8) {
-			buf[p] = (byte) arr[i];
-			buf[p + 1] = (byte) arr[i + 1];
-			buf[p + 2] = (byte) arr[i + 2];
-			buf[p + 3] = (byte) arr[i + 3];
-			buf[p + 4] = (byte) arr[i + 4];
-			buf[p + 5] = (byte) arr[i + 5];
-			buf[p + 6] = (byte) arr[i + 6];
-			buf[p + 7] = (byte) arr[i + 7];
+			buf[p] = (byte) a[i];
+			buf[p + 1] = (byte) a[i + 1];
+			buf[p + 2] = (byte) a[i + 2];
+			buf[p + 3] = (byte) a[i + 3];
+			buf[p + 4] = (byte) a[i + 4];
+			buf[p + 5] = (byte) a[i + 5];
+			buf[p + 6] = (byte) a[i + 6];
+			buf[p + 7] = (byte) a[i + 7];
 			p += 8;
 			i += 8;
 		}
-		while (i < to) buf[p++] = (byte) arr[i++];
+		while (i < r) buf[p++] = (byte) a[i++];
 		pos = p;
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter printChars(final char[] arr, final IntUnaryOperator function) {
-		final int len = arr.length;
+	public FastPrinter printChars(final char[] a, final IntUnaryOperator function) {
+		final int len = a.length;
 		ensureCapacity(len);
 		final byte[] buf = buffer;
 		int p = pos, i = 0;
 		final int limit = len & ~7;
 		while (i < limit) {
-			buf[p] = (byte) function.applyAsInt(arr[i]);
-			buf[p + 1] = (byte) function.applyAsInt(arr[i + 1]);
-			buf[p + 2] = (byte) function.applyAsInt(arr[i + 2]);
-			buf[p + 3] = (byte) function.applyAsInt(arr[i + 3]);
-			buf[p + 4] = (byte) function.applyAsInt(arr[i + 4]);
-			buf[p + 5] = (byte) function.applyAsInt(arr[i + 5]);
-			buf[p + 6] = (byte) function.applyAsInt(arr[i + 6]);
-			buf[p + 7] = (byte) function.applyAsInt(arr[i + 7]);
+			buf[p] = (byte) function.applyAsInt(a[i]);
+			buf[p + 1] = (byte) function.applyAsInt(a[i + 1]);
+			buf[p + 2] = (byte) function.applyAsInt(a[i + 2]);
+			buf[p + 3] = (byte) function.applyAsInt(a[i + 3]);
+			buf[p + 4] = (byte) function.applyAsInt(a[i + 4]);
+			buf[p + 5] = (byte) function.applyAsInt(a[i + 5]);
+			buf[p + 6] = (byte) function.applyAsInt(a[i + 6]);
+			buf[p + 7] = (byte) function.applyAsInt(a[i + 7]);
 			p += 8;
 			i += 8;
 		}
-		while (i < len) buf[p++] = (byte) function.applyAsInt(arr[i++]);
+		while (i < len) buf[p++] = (byte) function.applyAsInt(a[i++]);
 		pos = p;
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter printChars(final char[][] arr2d) {
-		for (final char[] arr : arr2d) printChars(arr).println();
+	public FastPrinter printChars(final char[][] a) {
+		for (final char[] row : a) printChars(row).println();
 		return this;
 	}
 
-	public FastPrinter printChars(final char[][] arr2d, final IntUnaryOperator function) {
-		for (final char[] arr : arr2d) printChars(arr, function).println();
+	public FastPrinter printChars(final char[][] a, final IntUnaryOperator function) {
+		for (final char[] row : a) printChars(row, function).println();
 		return this;
 	}
 
@@ -1282,14 +1282,14 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter printlnReverse(final boolean[] arr) {
-		final int len = arr.length;
+	public FastPrinter printlnReverse(final boolean[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
 		ensureCapacity(len * (MAX_BOOL_DIGITS + 1));
 		final byte[] buf = buffer;
 		int p = pos;
 		for (int i = len - 1; i >= 0; i--) {
-			p = write(arr[i], p);
+			p = write(a[i], p);
 			buf[p++] = LINE;
 		}
 		pos = p;
@@ -1297,14 +1297,14 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter printlnReverse(final char[] arr) {
-		final int len = arr.length;
+	public FastPrinter printlnReverse(final char[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
 		ensureCapacity(len << 1);
 		final byte[] buf = buffer;
 		int p = pos;
 		for (int i = len - 1; i >= 0; i--) {
-			buf[p] = (byte) arr[i];
+			buf[p] = (byte) a[i];
 			buf[p + 1] = LINE;
 			p += 2;
 		}
@@ -1313,14 +1313,14 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter printlnReverse(final int[] arr) {
-		final int len = arr.length;
+	public FastPrinter printlnReverse(final int[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
 		ensureCapacity(len * (MAX_INT_DIGITS + 1));
 		final byte[] buf = buffer;
 		int p = pos;
 		for (int i = len - 1; i >= 0; i--) {
-			p = write(arr[i], p);
+			p = write(a[i], p);
 			buf[p++] = LINE;
 		}
 		pos = p;
@@ -1328,14 +1328,14 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter printlnReverse(final long[] arr) {
-		final int len = arr.length;
+	public FastPrinter printlnReverse(final long[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
 		ensureCapacity(len * (MAX_LONG_DIGITS + 1));
 		final byte[] buf = buffer;
 		int p = pos;
 		for (int i = len - 1; i >= 0; i--) {
-			p = write(arr[i], p);
+			p = write(a[i], p);
 			buf[p++] = LINE;
 		}
 		pos = p;
@@ -1343,10 +1343,10 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter printlnReverse(final double[] arr) {
-		final int len = arr.length;
+	public FastPrinter printlnReverse(final double[] a) {
+		final int len = a.length;
 		for (int i = len - 1; i >= 0; i--) {
-			final String s = Double.toString(arr[i]);
+			final String s = Double.toString(a[i]);
 			ensureCapacity(s.length() + 1);
 			pos = write(s, pos);
 			buffer[pos++] = LINE;
@@ -1355,10 +1355,10 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter printlnReverse(final String[] arr) {
-		final int len = arr.length;
+	public FastPrinter printlnReverse(final String[] a) {
+		final int len = a.length;
 		for (int i = len - 1; i >= 0; i--) {
-			final String s = arr[i];
+			final String s = a[i];
 			ensureCapacity(s.length() + 1);
 			pos = write(s, pos);
 			buffer[pos++] = LINE;
@@ -1367,39 +1367,39 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter printlnReverse(final Object[] arr) {
-		final int len = arr.length;
-		for (int i = len - 1; i >= 0; i--) println(arr[i]);
+	public FastPrinter printlnReverse(final Object[] a) {
+		final int len = a.length;
+		for (int i = len - 1; i >= 0; i--) println(a[i]);
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter printReverse(final boolean[] arr) {
-		final int len = arr.length;
+	public FastPrinter printReverse(final boolean[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
 		ensureCapacity(len * (MAX_BOOL_DIGITS + 1) - 1);
 		final byte[] buf = buffer;
 		int p = pos;
-		p = write(arr[len - 1], p);
+		p = write(a[len - 1], p);
 		for (int i = len - 2; i >= 0; i--) {
 			buf[p] = SPACE;
-			p = write(arr[i], p + 1);
+			p = write(a[i], p + 1);
 		}
 		pos = p;
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter printReverse(final char[] arr) {
-		final int len = arr.length;
+	public FastPrinter printReverse(final char[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
 		ensureCapacity((len << 1) - 1);
 		final byte[] buf = buffer;
 		int p = pos;
-		buf[p++] = (byte) arr[len - 1];
+		buf[p++] = (byte) a[len - 1];
 		for (int i = len - 2; i >= 0; i--) {
 			buf[p] = SPACE;
-			buf[p + 1] = (byte) arr[i];
+			buf[p + 1] = (byte) a[i];
 			p += 2;
 		}
 		pos = p;
@@ -1407,46 +1407,46 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter printReverse(final int[] arr) {
-		final int len = arr.length;
+	public FastPrinter printReverse(final int[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
 		ensureCapacity(len * (MAX_INT_DIGITS + 1) - 1);
 		final byte[] buf = buffer;
 		int p = pos;
-		p = write(arr[len - 1], p);
+		p = write(a[len - 1], p);
 		for (int i = len - 2; i >= 0; i--) {
 			buf[p] = SPACE;
-			p = write(arr[i], p + 1);
+			p = write(a[i], p + 1);
 		}
 		pos = p;
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter printReverse(final long[] arr) {
-		final int len = arr.length;
+	public FastPrinter printReverse(final long[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
 		ensureCapacity(len * (MAX_LONG_DIGITS + 1) - 1);
 		final byte[] buf = buffer;
 		int p = pos;
-		p = write(arr[len - 1], p);
+		p = write(a[len - 1], p);
 		for (int i = len - 2; i >= 0; i--) {
 			buf[p] = SPACE;
-			p = write(arr[i], p + 1);
+			p = write(a[i], p + 1);
 		}
 		pos = p;
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter printReverse(final double[] arr) {
-		final int len = arr.length;
+	public FastPrinter printReverse(final double[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
-		final String s0 = Double.toString(arr[len - 1]);
+		final String s0 = Double.toString(a[len - 1]);
 		ensureCapacity(s0.length());
 		pos = write(s0, pos);
 		for (int i = len - 2; i >= 0; i--) {
-			final String s = Double.toString(arr[i]);
+			final String s = Double.toString(a[i]);
 			ensureCapacity(s.length() + 1);
 			buffer[pos] = SPACE;
 			pos = write(s, pos + 1);
@@ -1455,28 +1455,28 @@ public final class FastPrinter implements AutoCloseable {
 		return this;
 	}
 
-	public FastPrinter printReverse(final String[] arr) {
-		final int len = arr.length;
+	public FastPrinter printReverse(final String[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
-		ensureCapacity(arr[len - 1].length());
-		pos = write(arr[len - 1], pos);
+		ensureCapacity(a[len - 1].length());
+		pos = write(a[len - 1], pos);
 		for (int i = len - 2; i >= 0; i--) {
-			ensureCapacity(arr[i].length() + 1);
+			ensureCapacity(a[i].length() + 1);
 			buffer[pos] = SPACE;
-			pos = write(arr[i], pos + 1);
+			pos = write(a[i], pos + 1);
 		}
 		if (autoFlush) flush();
 		return this;
 	}
 
-	public FastPrinter printReverse(final Object[] arr) {
-		final int len = arr.length;
+	public FastPrinter printReverse(final Object[] a) {
+		final int len = a.length;
 		if (len == 0) return this;
-		print(arr[len - 1]);
+		print(a[len - 1]);
 		for (int i = len - 2; i >= 0; i--) {
 			ensureCapacity(1);
 			buffer[pos++] = SPACE;
-			print(arr[i]);
+			print(a[i]);
 		}
 		if (autoFlush) flush();
 		return this;

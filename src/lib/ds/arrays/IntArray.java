@@ -4,11 +4,7 @@ import java.util.*;
 
 import lib.ds.*;
 
-/**
- * int値の配列を読み取る共通インターフェース。添字は0始まりとする。
- * 範囲外の添字に対する get の動作は実装による。getFirst・getLast は空のとき NoSuchElementException を投げ、
- * OrDefault 系は範囲外または空のとき指定した既定値を返す。
- */
+/** 0 始まりの配列参照。範囲外の get は実装に依存し、空の getFirst・getLast は NoSuchElementException を投げます。OrDefault 系は範囲外や空のとき既定値を返します。 */
 public interface IntArray extends IntCollection {
 
 	int get(int i);

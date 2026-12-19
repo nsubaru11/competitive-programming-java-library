@@ -12,6 +12,7 @@ import lib.io.compat17.*;
 
 import static java.lang.Math.*;
 
+@SuppressWarnings("removal")
 public class TestOutputStrings {
 
 	public static void main(String[] args) throws FileNotFoundException {
@@ -56,7 +57,6 @@ public class TestOutputStrings {
 		return (t1 - t0) / 1_000_000.0;
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastPrinter0 implements AutoCloseable {
 		private static final int MAX_INT_DIGITS = 11;
 		private static final int MAX_LONG_DIGITS = 20;
@@ -236,7 +236,6 @@ public class TestOutputStrings {
 
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastPrinter1 implements AutoCloseable {
 		private static final int MAX_INT_DIGITS = 11;
 		private static final int MAX_LONG_DIGITS = 20;

@@ -6,9 +6,9 @@ import lib.ds.*;
 import lib.util.function.*;
 
 /**
- * int値の3次元累積和。構築後は変更できない。座標は0始まりの (i, j, k) とし、各次元の長さは1以上とする。
- * sum(i, j, k) は {@code [0, i] x [0, j] x [0, k]}、sum(i1, j1, k1, i2, j2, k2) は閉直方体 {@code [i1, i2] x [j1, j2] x [k1, k2]} の和を返す。
- * 座標が範囲外なら IndexOutOfBoundsException を投げ、始点が終点を超える軸があれば0を返す。和は long で計算する。
+ * 各軸の長さが 1 以上の変更不可の 3 次元累積和。座標は 0 始まりです。
+ * sum は両端を含む直方体を集計します。始点の既定は原点で、逆順の軸があれば和は 0 です。
+ * 範囲外では IndexOutOfBoundsException を投げます。和は long で計算します。
  */
 public final class IntPrefixSum3D implements IntCollection {
 	public final int d, h, w, size;

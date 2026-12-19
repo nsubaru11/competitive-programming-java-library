@@ -2,7 +2,6 @@ package lib.math.linearalgebra;
 
 import static java.util.Arrays.*;
 
-@SuppressWarnings("unused")
 public final class IntMatrixUtils {
 	private IntMatrixUtils() {}
 
@@ -273,12 +272,12 @@ public final class IntMatrixUtils {
 		checkSquare(a);
 		if (exp < 0) throw new ArithmeticException("not defined.");
 		final int n = a.length;
-		int[][] result = identity(n);
+		int[][] res = identity(n);
 		for (int[][] base = copy(a); exp > 0; exp >>= 1) {
-			if ((exp & 1) == 1) result = mul(result, base);
+			if ((exp & 1) == 1) res = mul(res, base);
 			if (exp > 1) base = mul(base, base);
 		}
-		return result;
+		return res;
 	}
 
 	public static void powRaw(final int[][] a, final long exp) {
@@ -290,12 +289,12 @@ public final class IntMatrixUtils {
 		checkSquare(a);
 		if (exp < 0) throw new ArithmeticException("not defined.");
 		final int n = a.length;
-		int[][] result = identity(n);
+		int[][] res = identity(n);
 		for (int[][] base = copy(a); exp > 0; exp >>= 1) {
-			if ((exp & 1) == 1) result = modMul(result, base, mod);
+			if ((exp & 1) == 1) res = modMul(res, base, mod);
 			if (exp > 1) base = modMul(base, base, mod);
 		}
-		return result;
+		return res;
 	}
 
 	public static void modPowRaw(final int[][] a, final long exp, final int mod) {

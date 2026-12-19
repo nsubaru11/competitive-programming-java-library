@@ -6,14 +6,12 @@ import java.util.function.*;
 import lib.ds.*;
 
 /**
- * int値の2次元配列。回転・転置・反転を要素の移動なしで行う。
- * 座標は現在の向きでの0始まりの (行 i, 列 j) とし、範囲外では IndexOutOfBoundsException を投げる。
- * set は更新前の値、add・multiply・affine・apply は更新後の値を返し、配列全体を変更するメソッドは自身を返す。
- * rotateLeft は反時計回り、rotateRight は時計回りに90度ずつ回転する。走査は現在の向きの行優先順とする。
+ * 要素を移動せずに90 度単位で左右に回転でき、転置・反転もできます。現在の向きで 0 始まりの (行, 列) を使い、範囲外では IndexOutOfBoundsException を投げます。
+ * set は旧値、他の点更新は新値、全体の更新は自身を返します。現在の向きで行優先順に走査します。
  */
 public final class IntArray2D implements IntCollection {
 	public final int size;
-	private final int[] arr;
+	private final int[] a;
 	private int h, w, base, di, dj;
 
 	public IntArray2D(final int h, final int w) {
@@ -22,7 +20,7 @@ public final class IntArray2D implements IntCollection {
 		di = w;
 		dj = 1;
 		size = h * w;
-		arr = new int[size];
+		a = new int[size];
 	}
 
 	public IntArray2D(final int h, final int w, final int v) {
@@ -30,17 +28,15 @@ public final class IntArray2D implements IntCollection {
 		fill(v);
 	}
 
-	/**
-	 * 配列の先頭 {@code h * w} 要素を行優先順でコピーする。
-	 */
+	/** 先頭 h × w 要素を行優先順にコピーします。 */
 	public IntArray2D(final int h, final int w, final int[] a) {
 		this(h, w);
-		System.arraycopy(a, 0, arr, 0, size);
+		System.arraycopy(a, 0, this.a, 0, size);
 	}
 
 	public IntArray2D(final int[][] a) {
 		this(a.length, a[0].length);
-		for (int i = 0, p = 0; i < h; i++, p += w) System.arraycopy(a[i], 0, arr, p, w);
+		for (int i = 0, p = 0; i < h; i++, p += w) System.arraycopy(a[i], 0, this.a, p, w);
 	}
 
 	public IntArray2D(final IntArray2D other) {
@@ -50,7 +46,7 @@ public final class IntArray2D implements IntCollection {
 		di = other.di;
 		dj = other.dj;
 		size = other.size;
-		arr = other.arr.clone();
+		a = other.a.clone();
 	}
 
 	public int size() {
@@ -70,17 +66,17 @@ public final class IntArray2D implements IntCollection {
 	}
 
 	public int get(final int i, final int j) {
-		return arr[checkedIndex(i, j)];
+		return a[checkedIndex(i, j)];
 	}
 
 	public int getOrDefault(final int i, final int j, final int defaultValue) {
-		return inRange(i, j) ? arr[index(i, j)] : defaultValue;
+		return inRange(i, j) ? a[index(i, j)] : defaultValue;
 	}
 
 	public int set(final int i, final int j, final int v) {
 		final int p = checkedIndex(i, j);
-		final int old = arr[p];
-		arr[p] = v;
+		final int old = a[p];
+		a[p] = v;
 		return old;
 	}
 
@@ -94,23 +90,23 @@ public final class IntArray2D implements IntCollection {
 
 	public int affine(final int i, final int j, final int m, final int d) {
 		final int p = checkedIndex(i, j);
-		return arr[p] = arr[p] * m + d;
+		return a[p] = a[p] * m + d;
 	}
 
 	public int apply(final int i, final int j, final int x, final IntBinaryOperator f) {
 		final int p = checkedIndex(i, j);
-		return arr[p] = f.applyAsInt(arr[p], x);
+		return a[p] = f.applyAsInt(a[p], x);
 	}
 
 	public IntArray2D fill(final int v) {
-		Arrays.fill(arr, v);
+		Arrays.fill(a, v);
 		return this;
 	}
 
 	public IntArray2D setAll(final IntBinaryOperator init) {
 		for (int i = 0; i < h; i++) {
 			for (int j = 0; j < w; j++) {
-				arr[index(i, j)] = init.applyAsInt(i, j);
+				a[index(i, j)] = init.applyAsInt(i, j);
 			}
 		}
 		return this;
@@ -174,7 +170,7 @@ public final class IntArray2D implements IntCollection {
 		final int[][] res = new int[h][w];
 		for (int i = 0; i < h; i++) {
 			for (int j = 0; j < w; j++) {
-				res[i][j] = arr[index(i, j)];
+				res[i][j] = a[index(i, j)];
 			}
 		}
 		return res;
@@ -191,7 +187,7 @@ public final class IntArray2D implements IntCollection {
 			public int nextInt() {
 				if (!hasNext()) throw new NoSuchElementException();
 				k++;
-				final int v = arr[p];
+				final int v = a[p];
 				if (++j == w) {
 					j = 0;
 					s += di;
@@ -213,8 +209,8 @@ public final class IntArray2D implements IntCollection {
 		final StringBuilder sb = new StringBuilder(12 * size - 1);
 		for (int i = 0; i < h; i++) {
 			if (i > 0) sb.append('\n');
-			sb.append(arr[index(i, 0)]);
-			for (int j = 1; j < w; j++) sb.append(' ').append(arr[index(i, j)]);
+			sb.append(a[index(i, 0)]);
+			for (int j = 1; j < w; j++) sb.append(' ').append(a[index(i, j)]);
 		}
 		return sb.toString();
 	}

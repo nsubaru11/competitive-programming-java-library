@@ -7,11 +7,12 @@ import lib.ds.*;
 import lib.util.function.*;
 
 /**
- * 添字 {@code 0 <= i < n} に int のコストを対応付ける優先度キュー。Dijkstra 法などで、添字ごとのコストを更新しながら優先されるものから取り出す用途に使う。
- * n は構築時に決め、添字の範囲は検査しない。比較順は昇順・降順・IntComparator・IntIntComparator から選ぶ。コストが同順位の添字は、添字の小さい方を先に取り出す。
- * 各添字は「未追加」「キュー内」「取り出し済み」のいずれかの状態を持つ。poll 系と remove で取り出した添字は取り出し済みになり、clear で全添字が未追加に戻る。
- * 空の peek・poll 系は NoSuchElementException を投げ、OrDefault 系は指定した既定値を返す。走査と toString はキュー内のコストを内部配列の順に返す。
- * 内部は4分ヒープで、コストと添字を1つの long にまとめて持つ。
+ * 添字 {@code 0 <= i < n} ごとにコストを持つ4分ヒープです。同順位では小さい添字を優先します。
+ * 配列・コレクションから構築すると走査順に全添字を登録します。
+ * <p>{@code poll}・{@code remove} 後も最後のコストを保持し、{@code clear} で全添字を未追加に戻します。
+ * {@code get} はキュー内、{@code getCost}・{@code hasCost} は取り出し済みも対象です。
+ * <p>対象のない取得・取り出しは {@code NoSuchElementException} を投げ、{@code OrDefault} 版は既定値を返します。
+ * 走査と {@code toString} は内部配列の順です。
  */
 public final class IntIndexedPriorityQueue implements IntCollection {
 	public final int indexCount;
@@ -33,16 +34,10 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		this(n, false, adapt(comparator));
 	}
 
-	/**
-	 * コストと添字の両方を見る比較関数で構築する。比較関数が 0 を返したときは、添字の小さい方を先に取り出す。
-	 */
 	public IntIndexedPriorityQueue(final int n, final IntIntComparator comparator) {
 		this(n, false, Objects.requireNonNull(comparator));
 	}
 
-	/**
-	 * costs[i] を添字 i のコストとして、全添字をキューに入れる。
-	 */
 	public IntIndexedPriorityQueue(final int[] costs) {
 		this(costs, false);
 	}
@@ -65,9 +60,6 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		build();
 	}
 
-	/**
-	 * iterator の j 番目の値を添字 j のコストとして、全添字をキューに入れる。
-	 */
 	public IntIndexedPriorityQueue(final IntCollection costs) {
 		this(costs, false);
 	}
@@ -114,37 +106,23 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return (a, i, b, j) -> comparator.compare(a, b);
 	}
 
-	/**
-	 * キュー内にある添字の数を返す。
-	 */
 	public int size() {
 		return size;
 	}
 
-	/**
-	 * 使用できる添字の数 n を返す。
-	 */
+	/** キューの要素数にかかわらず、使用できる添字の総数 n を返します。 */
 	public int indexCount() {
 		return indexCount;
 	}
 
-	/**
-	 * 添字 i がキュー内にあるか判定する。コストを探す contains とは異なる。
-	 */
 	public boolean containsIndex(final int i) {
 		return isActive(i);
 	}
 
-	/**
-	 * 添字 i がキュー内にあるか、取り出し済みか判定する。true なら getCost でコストを取得できる。
-	 */
 	public boolean hasCost(final int i) {
 		return !isUnseen(i);
 	}
 
-	/**
-	 * キュー内にある添字 i のコストを返す。キュー内になければ NoSuchElementException を投げる。
-	 */
 	public int get(final int i) {
 		if (!isActive(i)) throw new NoSuchElementException();
 		return cost[i];
@@ -154,10 +132,6 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return isActive(i) ? cost[i] : defaultValue;
 	}
 
-	/**
-	 * 添字 i が最後に持っていたコストを返す。取り出し済みの添字にも使え、Dijkstra 法の確定距離の取得に使える。
-	 * 未追加の添字では NoSuchElementException を投げる。
-	 */
 	public int getCost(final int i) {
 		if (isUnseen(i)) throw new NoSuchElementException();
 		return cost[i];
@@ -187,9 +161,6 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return isEmpty() ? defaultIndex : peekIndex();
 	}
 
-	/**
-	 * 2番目に優先されるコストを返す。要素数は2以上とする。
-	 */
 	public int peekSecond() {
 		return cost[peekSecondIndex()];
 	}
@@ -198,9 +169,6 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return size < 2 ? defaultValue : peekSecond();
 	}
 
-	/**
-	 * 2番目に優先される添字を返す。要素数は2以上とする。
-	 */
 	public int peekSecondIndex() {
 		if (size < 2) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();
@@ -214,9 +182,7 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return size < 2 ? defaultIndex : peekSecondIndex();
 	}
 
-	/**
-	 * 添字 i のコストを c にする。キュー内になければ c でキューに入れる。キューに入れた場合に true を返す。
-	 */
+	/** コストを設定し、キューに追加した場合だけ true を返します。 */
 	public boolean set(final int i, final int c) {
 		if (!isActive(i)) {
 			append(i, c);
@@ -226,19 +192,14 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return false;
 	}
 
-	/**
-	 * 添字 i がキュー内になければ c でキューに入れて true を返す。キュー内なら何もせず false を返す。取り出し済みの添字も入れ直す。
-	 */
+	/** キュー内なら変更せず false、そうでなければ追加して true を返します。 */
 	public boolean add(final int i, final int c) {
 		if (isActive(i)) return false;
 		append(i, c);
 		return true;
 	}
 
-	/**
-	 * c が添字 i の現在のコストより優先される場合だけ更新し、未追加の添字はキューに入れる。更新した場合に true を返す。
-	 * 取り出し済みの添字は入れ直さずに false を返す。
-	 */
+	/** 未追加か、優先度が上がる場合に更新して true を返します。取り出し済みなら更新しません。 */
 	public boolean relax(final int i, final int c) {
 		if (isRemoved(i)) return false;
 		if (!isActive(i)) {
@@ -254,30 +215,20 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return true;
 	}
 
-	/**
-	 * 添字 i のコストに 1 を加え、加えた後のコストを返す。キュー内になければ、コスト 1 でキューに入れる。
-	 */
 	public int increment(final int i) {
 		return addCostOrDefault(i, 1, 1);
 	}
 
-	/**
-	 * 添字 i のコストから 1 を引き、引いた後のコストを返す。キュー内になければ、コスト -1 でキューに入れる。
-	 */
 	public int decrement(final int i) {
 		return addCostOrDefault(i, -1, -1);
 	}
 
-	/**
-	 * 添字 i のコストに delta を加え、加えた後のコストを返す。キュー内になければ、コスト delta でキューに入れる。
-	 */
+	/** 加算後のコストを返します。キュー外では increment・decrement も含めて0から加算します。 */
 	public int addCost(final int i, final int delta) {
 		return addCostOrDefault(i, delta, delta);
 	}
 
-	/**
-	 * 添字 i のコストに delta を加え、加えた後のコストを返す。キュー内になければ、コスト absentCost でキューに入れる。取り出し済みの添字も入れ直す。
-	 */
+	/** キュー内では加算後の値、キュー外では新たに登録した absentCost を返します。 */
 	public int addCostOrDefault(final int i, final int delta, final int absentCost) {
 		if (!isActive(i)) {
 			append(i, absentCost);
@@ -314,9 +265,7 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return isEmpty() ? defaultIndex : pollIndex();
 	}
 
-	/**
-	 * 最優先の添字のコストを c に置き換え、置き換える前のコストを返す。poll と set を続けて呼ぶより速い。
-	 */
+	/** 先頭の添字のコストを置き換え、元のコストを返します。 */
 	public int replaceTop(final int c) {
 		if (isEmpty()) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();
@@ -327,9 +276,6 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return old;
 	}
 
-	/**
-	 * 添字 i がキュー内にあれば取り出し済みにして true、なければ false を返す。
-	 */
 	public boolean remove(final int i) {
 		if (!isActive(i)) return false;
 		if (position[i] >= size - unsortedCount) {
@@ -348,9 +294,6 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return true;
 	}
 
-	/**
-	 * 全添字の状態を消去し、全添字をコスト c でキューに入れる。
-	 */
 	public IntIndexedPriorityQueue fill(final int c) {
 		clear();
 		Arrays.fill(cost, c);
@@ -358,9 +301,7 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		return this;
 	}
 
-	/**
-	 * 全添字の状態を消去し、{@code init(i)} を添字 i のコストとして全添字をキューに入れる。
-	 */
+	/** 全添字を {@code init(i)} のコストで登録し直します。 */
 	public IntIndexedPriorityQueue setAll(final IntUnaryOperator init) {
 		clear();
 		for (int i = 0; i < indexCount; i++) cost[i] = init.applyAsInt(i);
@@ -373,18 +314,14 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		stamp--;
 	}
 
-	/**
-	 * 全添字のコストを添字順に並べた配列を返す。未追加の添字には defaultValue を入れる。取り出し済みの添字は最後に持っていたコストになる。
-	 */
+	/** 取り出し済みも含む最終コストを添字順に返し、未追加の位置には defaultValue を入れます。 */
 	public int[] getCosts(final int defaultValue) {
 		final int[] res = new int[indexCount];
 		for (int i = 0; i < indexCount; i++) res[i] = isUnseen(i) ? defaultValue : cost[i];
 		return res;
 	}
 
-	/**
-	 * キュー内の各添字について、{@code action(添字, コスト)} を内部配列の順に呼ぶ。
-	 */
+	/** 内部配列の順に {@code action(添字, コスト)} を呼びます。 */
 	public void forEachEntry(final IntBinaryConsumer action) {
 		for (int p = 0; p < size; p++) {
 			final int i = (int) heap[p];
@@ -429,9 +366,7 @@ public final class IntIndexedPriorityQueue implements IntCollection {
 		build();
 	}
 
-	/**
-	 * コストを上位32bit、添字を下位32bitに入れた並べ替え用の値。Comparator を使わなければ、この値の大小がそのまま優先順になる（降順はコストのビットを反転する）。
-	 */
+	/** 上位32ビットに比較用コスト、下位32ビットに添字を格納します。 */
 	private long key(final int i, final int c) {
 		return ((long) (c ^ flip) << 32) | i;
 	}

@@ -47,16 +47,16 @@ public final class SuffixArray {
 	}
 
 	public boolean contains(String pattern) {
-		int left = 0, right = sa.length;
-		while (left < right) {
-			int mid = (left + right) / 2;
+		int l = 0, r = sa.length;
+		while (l < r) {
+			int mid = (l + r) / 2;
 			String suffix = text.substring(sa[mid]);
 			if (suffix.compareTo(pattern) < 0) {
-				left = mid + 1;
+				l = mid + 1;
 			} else {
-				right = mid;
+				r = mid;
 			}
 		}
-		return left < sa.length && text.substring(sa[left]).startsWith(pattern);
+		return l < sa.length && text.substring(sa[l]).startsWith(pattern);
 	}
 }

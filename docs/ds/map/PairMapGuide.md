@@ -149,3 +149,4 @@
 | **バージョン 5.0** | 2026-08-08 | `computeIfAbsent`、`mergeMin`、`mergeMax` を追加。走査・通常変換は汎用 function 型、reduce は用途固有の Accumulator 型へ整理                                         |
 | **バージョン 6.0** | 2026-10-28 | `put`・`putIfAbsent`・`remove` が操作前の値（未存在なら `defaultValue`）を返すよう変更し、`remove` の戻り値を `boolean` から値の型へ変更。コピーコンストラクタを追加 |
 | **バージョン 6.1** | 2026-10-29 | 全クラス: `merge`・`computeIfAbsent` の関数の引数名を op から f へ変更                                                                                               |
+| **バージョン 6.2** | 2026-12-19 | キーの格納方法と配列の各行の意味を Javadoc に集約                                                                                                                    |

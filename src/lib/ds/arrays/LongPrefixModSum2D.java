@@ -6,10 +6,9 @@ import lib.ds.*;
 import lib.util.function.*;
 
 /**
- * long値の2次元累積和を法 mod で保持する。構築後は変更できない。座標は0始まりの (行 i, 列 j) とし、各次元の長さは1以上とする。
- * sum(i, j) は {@code [0, i] x [0, j]}、sum(i1, j1, i2, j2) は閉矩形 {@code [i1, i2] x [j1, j2]} の和を返す。
- * 座標が範囲外なら IndexOutOfBoundsException を投げ、始点が終点を超える軸があれば0を返す。
- * mod は正、入力値は {@code [0, mod)} とし、結果も {@code [0, mod)} で返す。
+ * 各軸の長さが 1 以上の変更不可の 2 次元累積和。座標は 0 始まりです。
+ * sum は両端を含む矩形を集計します。始点の既定は原点で、逆順の軸があれば和は 0 です。
+ * 範囲外では IndexOutOfBoundsException を投げます。法は正とし、入力値・結果は [0, mod) に収めます。
  */
 public final class LongPrefixModSum2D implements LongCollection {
 	public final int h, w, size;

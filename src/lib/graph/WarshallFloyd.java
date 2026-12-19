@@ -2,25 +2,13 @@ package lib.graph;
 
 import static java.util.Arrays.*;
 
-/**
- * Warshall-Floyd法により全頂点対間の最短距離を求めるユーティリティクラス。
- * <p>
- * 到達不能な頂点対は {@link Long#MAX_VALUE}、負閉路の影響を受ける頂点対は
- * {@link Long#MIN_VALUE} です。
- * 計算量は {@code O(n^3)}、追加メモリは {@code O(n^2)} です。
- */
+/** 全頂点対の最短距離を時間 O(n³)、追加領域 O(n²) で求めます。 */
 public final class WarshallFloyd {
 	private static final long INF = Long.MAX_VALUE;
 	private static final long NINF = Long.MIN_VALUE;
 
 	private WarshallFloyd() {}
 
-	/**
-	 * 全頂点対間の最短距離を計算します。
-	 *
-	 * @param graph 探索対象のグラフ
-	 * @return 計算結果
-	 */
 	public static Result solve(final Graph graph) {
 		final int n = graph.n;
 		final int[] dest = graph.dest, next = graph.next, first = graph.first;
@@ -72,9 +60,7 @@ public final class WarshallFloyd {
 		return new Result(hasNegCycle, dist);
 	}
 
-	/**
-	 * Warshall-Floyd法による全頂点対最短距離の計算結果。
-	 */
+	/** 距離は到達不能なら {@link Long#MAX_VALUE}、負閉路の影響下では {@link Long#MIN_VALUE} です。後者でも reachable は true です。 */
 	public static final class Result {
 		public final boolean hasNegCycle;
 		public final long[][] dist;
@@ -84,25 +70,10 @@ public final class WarshallFloyd {
 			this.dist = dist;
 		}
 
-		/**
-		 * 頂点 {@code u} から頂点 {@code v} への距離を返します。
-		 *
-		 * @param u 始点
-		 * @param v 終点
-		 * @return 距離。到達不能は {@link Long#MAX_VALUE}、負閉路の影響下は {@link Long#MIN_VALUE}
-		 */
 		public long dist(final int u, final int v) {
 			return dist[u][v];
 		}
 
-		/**
-		 * 頂点 {@code u} から頂点 {@code v} へ到達可能かを返します。
-		 * 負閉路の影響下でも到達可能なら {@code true} です。
-		 *
-		 * @param u 始点
-		 * @param v 終点
-		 * @return 到達可能なら {@code true}
-		 */
 		public boolean reachable(final int u, final int v) {
 			return dist[u][v] != INF;
 		}

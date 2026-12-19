@@ -5,12 +5,9 @@ import java.util.*;
 import static java.lang.Math.*;
 
 /**
- * 可変長の優先度キュー（二分ヒープ）。比較順で先頭となる要素を優先し、同順位の要素の取り出し順は規定しない。
- * Comparator を省略すると自然順序（降順を指定した場合は逆順）で比較する。null は追加しない。
- * 追加時のヒープ化は遅延し、peek・poll などの直前にまとめて行う。空の peek・poll・replaceTop は NoSuchElementException を投げ、OrDefault 系は指定した既定値を返す。
- * 走査と toString は優先順ではなく内部配列の順に行う。
- *
- * @param <T> 要素型
+ * 追加分を peek・poll などの直前にまとめてヒープ化します。既定は自然順で、null は使えません。
+ * 同順位の取り出し順は未定義です。走査と toString は内部配列順です。
+ * 空の peek・poll・replaceTop は NoSuchElementException を投げ、OrDefault 系は既定値を返します。peekSecond には 2 要素以上必要です。
  */
 @SuppressWarnings("unchecked")
 public final class PriorityQueue<T> implements Iterable<T> {
@@ -57,9 +54,7 @@ public final class PriorityQueue<T> implements Iterable<T> {
 		addAll(values);
 	}
 
-	/**
-	 * values の全要素を自然順序で持つキューを構築する。values が持つ比較順は引き継がない。
-	 */
+	/** 元の比較順を引き継がず、自然順で構築します。 */
 	public PriorityQueue(final Collection<? extends T> values) {
 		this(values, false);
 	}
@@ -106,9 +101,6 @@ public final class PriorityQueue<T> implements Iterable<T> {
 		return isEmpty() ? defaultValue : peek();
 	}
 
-	/**
-	 * 2番目に優先される要素を返す。要素数は2以上とする。
-	 */
 	public T peekSecond() {
 		if (size < 2) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();
@@ -166,9 +158,7 @@ public final class PriorityQueue<T> implements Iterable<T> {
 		return isEmpty() ? defaultValue : poll();
 	}
 
-	/**
-	 * 先頭の要素を v に置き換え、置き換え前の要素を返す。poll と add を続けて呼ぶより速い。
-	 */
+	/** 先頭を v に置き換え、元の先頭を返します。 */
 	public T replaceTop(final T v) {
 		if (isEmpty()) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();

@@ -5,57 +5,26 @@ import lib.ds.priorityqueue.*;
 import static java.util.Arrays.*;
 
 /**
- * Prim法により無向グラフの最小または最大全域森を求めるユーティリティクラス。
- * <p>
- * 頂点番号が小さい未訪問頂点から各連結成分の探索を開始します。
- * グラフが連結なら結果は全域木、非連結なら各連結成分の全域木を合わせた全域森になります。
- * 辺IDを含む結果が必要な場合は {@link #minimum(UndirectedGraph)} または
- * {@link #maximum(UndirectedGraph)}、総コストだけが必要な場合は
- * {@link #minimumCost(UndirectedGraph)} または {@link #maximumCost(UndirectedGraph)} を使用します。
- * 計算量は {@code O((|V| + |E|) log |V|)}、追加メモリは {@code O(|V|)} です。
+ * 無向グラフの各連結成分で最小・最大全域木を求めます。各成分の最小番号の頂点から始めます。
+ * minimum・maximum は総コスト、採用辺ID、成分数を返します。総コストだけを求める場合は採用辺と親辺の配列を確保しません。
+ * 時間 O((V + E) log V)、追加領域 O(V)。
  */
 public final class Prim {
 
 	private Prim() {}
 
-	/**
-	 * 最小全域森を求めます。
-	 *
-	 * @param graph 対象の無向グラフ
-	 * @return 最小全域森の総コスト、採用辺ID、連結成分数
-	 */
 	public static SpanningForestResult minimum(final UndirectedGraph graph) {
 		return solve(graph, true);
 	}
 
-	/**
-	 * 最大全域森を求めます。
-	 *
-	 * @param graph 対象の無向グラフ
-	 * @return 最大全域森の総コスト、採用辺ID、連結成分数
-	 */
 	public static SpanningForestResult maximum(final UndirectedGraph graph) {
 		return solve(graph, false);
 	}
 
-	/**
-	 * 最小全域森の総コストだけを求めます。
-	 * 採用辺IDと親辺の配列を確保しません。
-	 *
-	 * @param graph 対象の無向グラフ
-	 * @return 最小全域森の総コスト
-	 */
 	public static long minimumCost(final UndirectedGraph graph) {
 		return solveCost(graph, true);
 	}
 
-	/**
-	 * 最大全域森の総コストだけを求めます。
-	 * 採用辺IDと親辺の配列を確保しません。
-	 *
-	 * @param graph 対象の無向グラフ
-	 * @return 最大全域森の総コスト
-	 */
 	public static long maximumCost(final UndirectedGraph graph) {
 		return solveCost(graph, false);
 	}

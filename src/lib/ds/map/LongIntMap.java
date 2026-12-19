@@ -8,10 +8,9 @@ import lib.util.function.*;
 import static java.lang.Math.*;
 
 /**
- * long キー・int 値のハッシュマップ（オープンアドレス法・線形探索）。clear は O(1) で行う。
- * 存在しないキーの get は既定値 defaultValue を返し、キーを挿入しない。add・increment・decrement は、キーがなければ defaultValue に加算した値で挿入する。
- * put・putIfAbsent・remove は操作前の値（キーがなければ defaultValue）を返し、それ以外の更新は操作後の値を返す。
- * 走査はハッシュの配置順であり、挿入順ではない。
+ * 線形探索法のハッシュマップ。clear は O(1)、走査はハッシュの配置順です。
+ * 未登録のキーに対し、get は挿入せず defaultValue を返し、add・increment・decrement は既定値から計算します。
+ * put・putIfAbsent・remove は旧値（未登録なら既定値）、他の値更新は新値を返します。
  */
 public final class LongIntMap {
 	private static final int DEFAULT_EXPECTED_SIZE = 1024;
@@ -24,9 +23,7 @@ public final class LongIntMap {
 		this(DEFAULT_EXPECTED_SIZE, 0);
 	}
 
-	/**
-	 * expectedSize 個の要素をリサイズせずに保持できる容量で構築する。
-	 */
+	/** expectedSize 件まで再確保を避けます。 */
 	public LongIntMap(final int expectedSize) {
 		this(expectedSize, 0);
 	}
@@ -141,9 +138,7 @@ public final class LongIntMap {
 		return defaultValue;
 	}
 
-	/**
-	 * キーがなければ {@code f(key)} を挿入し、キーの値を返す。f の中で同じマップを変更した場合は、適用後にキーを探し直す。
-	 */
+	/** 未登録なら f(key) を挿入します。f がマップを変更した場合はキーを再検索します。 */
 	public int computeIfAbsent(final long key, final LongToIntFunction f) {
 		int hash = hash(key);
 		for (; stamps[hash] == stamp; hash = (hash + 1) & mask) {
@@ -200,9 +195,7 @@ public final class LongIntMap {
 		return addOrDefault(key, delta, defaultValue + delta);
 	}
 
-	/**
-	 * キーがあれば値に delta を加え、なければ absentValue を挿入する。操作後の値を返す。
-	 */
+	/** 登録済みなら delta を加え、未登録なら absentValue を挿入します。 */
 	public int addOrDefault(final long key, final int delta, final int absentValue) {
 		int hash = hash(key);
 		for (; stamps[hash] == stamp; hash = (hash + 1) & mask) {
@@ -254,9 +247,7 @@ public final class LongIntMap {
 		return values[hash] = value;
 	}
 
-	/**
-	 * キーがあれば {@code f(現在値, value)}、なければ value を格納し、操作後の値を返す。
-	 */
+	/** 登録済みなら f(旧値, value)、未登録なら value を格納します。 */
 	public int merge(final long key, final int value, final IntBinaryOperator f) {
 		int hash = hash(key);
 		for (; stamps[hash] == stamp; hash = (hash + 1) & mask) {
@@ -298,9 +289,7 @@ public final class LongIntMap {
 		return res;
 	}
 
-	/**
-	 * {@code [0]} にキー、{@code [1]} に値を並べた配列を返す。
-	 */
+	/** キーを第 0 行、値を第 1 行に並べます。 */
 	public long[][] entries() {
 		final long[][] res = new long[2][size];
 		for (int i = 0, idx = 0; i < capacity; i++) {
@@ -334,30 +323,30 @@ public final class LongIntMap {
 	}
 
 	public long reduce(final long identity, final EntryToLongAccumulator accumulator) {
-		long result = identity;
+		long res = identity;
 		for (int i = 0; i < capacity; i++) {
 			if (stamps[i] != stamp) continue;
-			result = accumulator.apply(result, keys[i], values[i]);
+			res = accumulator.apply(res, keys[i], values[i]);
 		}
-		return result;
+		return res;
 	}
 
 	public long reduceKeys(final long identity, final LongBinaryOperator accumulator) {
-		long result = identity;
+		long res = identity;
 		for (int i = 0; i < capacity; i++) {
 			if (stamps[i] != stamp) continue;
-			result = accumulator.applyAsLong(result, keys[i]);
+			res = accumulator.applyAsLong(res, keys[i]);
 		}
-		return result;
+		return res;
 	}
 
 	public long reduceValues(final long identity, final LongBinaryOperator accumulator) {
-		long result = identity;
+		long res = identity;
 		for (int i = 0; i < capacity; i++) {
 			if (stamps[i] != stamp) continue;
-			result = accumulator.applyAsLong(result, values[i]);
+			res = accumulator.applyAsLong(res, values[i]);
 		}
-		return result;
+		return res;
 	}
 
 	int currentStamp() {
@@ -393,9 +382,7 @@ public final class LongIntMap {
 		return (int) h & mask;
 	}
 
-	/**
-	 * 現在の累積値とエントリを受け取り、次の累積値を返す。
-	 */
+	/** 累積値とエントリから次の累積値を求めます。 */
 	public interface EntryToLongAccumulator {
 		long apply(long accumulator, long key, int value);
 	}

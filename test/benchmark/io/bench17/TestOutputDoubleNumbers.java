@@ -10,6 +10,7 @@ import lib.io.compat17.*;
 
 import static java.lang.Math.*;
 
+@SuppressWarnings("removal")
 public class TestOutputDoubleNumbers {
 
 	public static void main(String[] args) throws FileNotFoundException {
@@ -108,7 +109,6 @@ public class TestOutputDoubleNumbers {
 		return (t1 - t0) / 1_000_000.0;
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastPrinter1 implements AutoCloseable {
 		private static final int MAX_INT_DIGITS = 11;
 		private static final int MAX_LONG_DIGITS = 20;
@@ -294,7 +294,6 @@ public class TestOutputDoubleNumbers {
 
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastPrinter2 implements AutoCloseable {
 		private static final int MAX_INT_DIGITS = 11;
 		private static final int MAX_LONG_DIGITS = 20;

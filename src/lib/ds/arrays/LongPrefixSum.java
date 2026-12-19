@@ -6,9 +6,8 @@ import java.util.function.*;
 import lib.ds.*;
 
 /**
- * long値の1次元累積和。構築後は変更できない。添字は0始まりとし、get は元の値を返す。
- * sum(i) は {@code [0, i]}、sum(i, j) は閉区間 {@code [i, j]} の和を返す。
- * 端点が範囲外なら IndexOutOfBoundsException を投げ、{@code i > j} の空区間は0を返す。和は long の範囲に収まるものとする。
+ * 変更不可の累積和。get は元の値を返します。sum(i) は [0, i] の和です。逆順なら 0 です。
+ * 範囲外では IndexOutOfBoundsException を投げます。
  */
 public final class LongPrefixSum implements LongArray {
 	public final int size;

@@ -4,20 +4,17 @@ import java.util.*;
 import java.util.function.*;
 
 /**
- * 素因数分解と約数列挙を提供するユーティリティです。
- * 配列版と順序を保持するコレクション版では、素因数を昇順で返します。
+ * 素因数分解と正の約数の列挙を行います。
+ * <p>{@code primeFactors} は重複を含めて昇順に列挙し、{@code uniquePrimeFactorCount} は異なる素因数だけを数えます。
+ * {@code primeFactors2D} は0行目に昇順の素因数、1行目に指数を格納します。Map 版のキーは素因数、値は指数です。
+ * {@code n <= 1} の素因数は0個です。コレクションの反復順と重複の扱いは指定した型に従います。
+ * <p>{@code divisors} は正の整数の約数を昇順に列挙します。{@code divisorCount} は {@code n <= 0} で0を返します。
  */
 public final class FactorUtils {
 	private FactorUtils() {}
 
 	// region <prime factorize>
 
-	/**
-	 * 異なる素因数の個数を返します。
-	 *
-	 * @param n 素因数を数える整数
-	 * @return 異なる素因数の個数。{@code n <= 1} では 0
-	 */
 	public static int uniquePrimeFactorCount(long n) {
 		if (n <= 1) return 0;
 		int cnt = 0, e = 0;
@@ -38,12 +35,7 @@ public final class FactorUtils {
 		return n > 1 ? cnt + 1 : cnt;
 	}
 
-	/**
-	 * 重複を含む素因数の個数を返します。
-	 *
-	 * @param n 素因数を数える整数
-	 * @return 重複を含む素因数の個数。{@code n <= 1} では 0
-	 */
+	/** 素因数を重複込みで数えます。 */
 	public static int primeFactorCount(long n) {
 		if (n <= 1) return 0;
 		int cnt = 0;
@@ -57,13 +49,6 @@ public final class FactorUtils {
 		return n > 1 ? cnt + 1 : cnt;
 	}
 
-	/**
-	 * 素因数分解を行い、素因数を昇順の配列で返します。
-	 * {@code n <= 1} の場合は空配列を返します。
-	 *
-	 * @param n 分解する正の整数
-	 * @return 素因数の昇順配列
-	 */
 	public static int[] primeFactors(final int n) {
 		if (n <= 1) return new int[0];
 		final List<Integer> factors = primeFactors(n, () -> new ArrayList<Integer>(32));
@@ -73,13 +58,6 @@ public final class FactorUtils {
 		return res;
 	}
 
-	/**
-	 * 素因数分解を行い、素因数を昇順の配列で返します。
-	 * {@code n <= 1} の場合は空配列を返します。
-	 *
-	 * @param n 分解する正の整数
-	 * @return 素因数の昇順配列
-	 */
 	public static long[] primeFactors(final long n) {
 		if (n <= 1) return new long[0];
 		final List<Long> factors = primeFactors(n, () -> new ArrayList<>(32));
@@ -89,16 +67,6 @@ public final class FactorUtils {
 		return res;
 	}
 
-	/**
-	 * 素因数を昇順で指定されたコレクションへ追加します。
-	 * 同じ素因数は重複して追加されます。重複と挿入順を保持する
-	 * {@link List} などのコレクションを指定してください。
-	 *
-	 * @param n        分解する正の整数
-	 * @param supplier 結果コレクションの生成器
-	 * @param <T>      コレクション型
-	 * @return 素因数を格納したコレクション。{@code n <= 1} では空
-	 */
 	public static <T extends Collection<Integer>> T primeFactors(int n, final Supplier<T> supplier) {
 		final T factors = supplier.get();
 		if (n <= 1) return factors;
@@ -113,16 +81,6 @@ public final class FactorUtils {
 		return factors;
 	}
 
-	/**
-	 * 素因数を昇順で指定されたコレクションへ追加します。
-	 * 同じ素因数は重複して追加されます。重複と挿入順を保持する
-	 * {@link List} などのコレクションを指定してください。
-	 *
-	 * @param n        分解する正の整数
-	 * @param supplier 結果コレクションの生成器
-	 * @param <T>      コレクション型
-	 * @return 素因数を格納したコレクション。{@code n <= 1} では空
-	 */
 	public static <T extends Collection<Long>> T primeFactors(long n, final Supplier<T> supplier) {
 		final T factors = supplier.get();
 		if (n <= 1) return factors;
@@ -137,14 +95,6 @@ public final class FactorUtils {
 		return factors;
 	}
 
-	/**
-	 * 素因数分解を行い、素因数と指数の対応を 2xN の2次元配列で返します。
-	 * result[0] には昇順にソートされた素因数が、
-	 * result[1] には対応する指数が格納されます。
-	 *
-	 * @param n 分解する正の整数
-	 * @return {素因数の配列, 指数の配列} の2次元配列。 n <= 1 の場合は要素数0の配列を返す。
-	 */
 	public static int[][] primeFactors2D(int n) {
 		if (n <= 1) return new int[2][0];
 		final int count = uniquePrimeFactorCount(n);
@@ -183,14 +133,6 @@ public final class FactorUtils {
 		return res;
 	}
 
-	/**
-	 * 素因数分解を行い、素因数と指数の対応を 2xN の2次元配列で返します。
-	 * result[0] には昇順にソートされた素因数が、
-	 * result[1] には対応する指数が格納されます。
-	 *
-	 * @param n 分解する正の整数
-	 * @return {素因数の配列, 指数の配列} の2次元配列。 n <= 1 の場合は要素数0の配列を返す。
-	 */
 	public static long[][] primeFactors2D(long n) {
 		if (n <= 1) return new long[2][0];
 		final int count = uniquePrimeFactorCount(n);
@@ -229,15 +171,6 @@ public final class FactorUtils {
 		return res;
 	}
 
-	/**
-	 * 素因数と指数の対応を指定された Map に格納します。
-	 * 素因数は昇順に処理されますが、反復順序は指定された Map に従います。
-	 *
-	 * @param n        分解する正の整数
-	 * @param supplier 結果 Map の生成器
-	 * @param <T>      Map 型
-	 * @return 素因数をキー、指数を値とする Map
-	 */
 	public static <T extends Map<Long, Integer>> T primeFactorsMap(long n, final Supplier<T> supplier) {
 		final T factors = supplier.get();
 		if (n <= 1) return factors;
@@ -260,15 +193,6 @@ public final class FactorUtils {
 		return factors;
 	}
 
-	/**
-	 * 素因数と指数の対応を指定された Map に格納します。
-	 * 素因数は昇順に処理されますが、反復順序は指定された Map に従います。
-	 *
-	 * @param n        分解する正の整数
-	 * @param supplier 結果 Map の生成器
-	 * @param <T>      Map 型
-	 * @return 素因数をキー、指数を値とする Map
-	 */
 	public static <T extends Map<Integer, Integer>> T primeFactorsMap(int n, final Supplier<T> supplier) {
 		final T factors = supplier.get();
 		if (n <= 1) return factors;
@@ -294,12 +218,6 @@ public final class FactorUtils {
 
 	// region <divisors>
 
-	/**
-	 * 正の約数の個数を返します。
-	 *
-	 * @param n 約数を数える整数
-	 * @return 正の約数の個数。{@code n <= 0} では 0
-	 */
 	public static int divisorCount(final long n) {
 		int cnt = 0;
 		long p = 1;
@@ -310,12 +228,6 @@ public final class FactorUtils {
 		return cnt;
 	}
 
-	/**
-	 * 正の整数の約数を昇順の配列で返します。
-	 *
-	 * @param n 約数を列挙する正の整数。{@code n > 0} を前提とします
-	 * @return 約数の昇順配列
-	 */
 	public static int[] divisors(final int n) {
 		final ArrayList<Integer> values = divisorsInner(n);
 		int[] divisors = new int[values.size()];
@@ -325,12 +237,6 @@ public final class FactorUtils {
 		return divisors;
 	}
 
-	/**
-	 * 正の整数の約数を昇順の配列で返します。
-	 *
-	 * @param n 約数を列挙する正の整数。{@code n > 0} を前提とします
-	 * @return 約数の昇順配列
-	 */
 	public static long[] divisors(final long n) {
 		final ArrayList<Long> values = divisorsInner(n);
 		long[] divisors = new long[values.size()];
@@ -340,32 +246,12 @@ public final class FactorUtils {
 		return divisors;
 	}
 
-	/**
-	 * 約数を昇順で指定されたコレクションへ追加します。
-	 * {@link List} や {@link LinkedHashSet} など挿入順を保持するコレクションでは
-	 * 昇順になります。{@link HashSet} では反復順序は保証されません。
-	 *
-	 * @param n        約数を列挙する正の整数。{@code n > 0} を前提とします
-	 * @param supplier 結果コレクションの生成器
-	 * @param <T>      コレクション型
-	 * @return 約数を格納したコレクション
-	 */
 	public static <T extends Collection<Integer>> T divisors(final int n, final Supplier<T> supplier) {
 		final T collection = supplier.get();
 		collection.addAll(divisorsInner(n));
 		return collection;
 	}
 
-	/**
-	 * 約数を昇順で指定されたコレクションへ追加します。
-	 * {@link List} や {@link LinkedHashSet} など挿入順を保持するコレクションでは
-	 * 昇順になります。{@link HashSet} では反復順序は保証されません。
-	 *
-	 * @param n        約数を列挙する正の整数。{@code n > 0} を前提とします
-	 * @param supplier 結果コレクションの生成器
-	 * @param <T>      コレクション型
-	 * @return 約数を格納したコレクション
-	 */
 	public static <T extends Collection<Long>> T divisors(final long n, final Supplier<T> supplier) {
 		final T collection = supplier.get();
 		collection.addAll(divisorsInner(n));

@@ -5,24 +5,13 @@ import lib.math.*;
 import static java.lang.Math.*;
 import static java.util.Arrays.*;
 
-/**
- * ±1 RMQ（Farach-Colton and Bender のアルゴリズム）を用いた最小共通祖先（LCA）クエリ。
- * <p>
- * オイラーツアーにより木上の LCA を隣接要素の深さの差が ±1 の静的区間最小値（RMQ）に帰着します。
- * 前処理 {@code O(N)}、クエリ {@code O(1)}。
- */
-@SuppressWarnings("unused")
+/** オイラーツアーの深さに対する ±1 RMQ で最小共通祖先を求めます。前処理は O(n)、問い合わせは O(1) です。distance は重み付き距離です。 */
 public final class LCA {
 	private final RootedTree tree;
 	private final int shift, mask;
 	private final int[][] table;
 	private final int[] position, order, depth, patterns, lookup, logTable;
 
-	/**
-	 * 根付き木から LCA クエリ用の構造を前処理します。
-	 *
-	 * @param tree 根付き木
-	 */
 	public LCA(final RootedTree tree) {
 		tree.ensureBuild();
 		this.tree = tree;
@@ -97,13 +86,6 @@ public final class LCA {
 		for (int i = 2; i <= blockCnt; i++) logTable[i] = logTable[i >> 1] + 1;
 	}
 
-	/**
-	 * 2頂点 {@code u} と {@code v} の最小共通祖先（LCA）を返します。
-	 *
-	 * @param u 頂点番号
-	 * @param v 頂点番号
-	 * @return 最小共通祖先
-	 */
 	public int lca(final int u, final int v) {
 		int i = position[u], j = position[v];
 		if (i > j) {
@@ -125,13 +107,6 @@ public final class LCA {
 		return ans;
 	}
 
-	/**
-	 * 根からの重み付き距離とLCAから2頂点間の距離を返します。
-	 *
-	 * @param u 始点
-	 * @param v 終点
-	 * @return 2頂点間の重み付き距離
-	 */
 	public long distance(final int u, final int v) {
 		final long[] rootDistance = tree.rootDistance;
 		return rootDistance[u] + rootDistance[v] - (rootDistance[lca(u, v)] << 1);

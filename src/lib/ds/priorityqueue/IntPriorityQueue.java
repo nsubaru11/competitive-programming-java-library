@@ -8,10 +8,9 @@ import lib.util.function.*;
 import static java.lang.Math.*;
 
 /**
- * int値の可変長の優先度キュー（二分ヒープ）。比較順で先頭となる値を優先し、同順位の値の取り出し順は規定しない。
- * 比較順は昇順・降順・IntComparator から選ぶ。
- * 追加時のヒープ化は遅延し、peek・poll などの直前にまとめて行う。空の peek・poll・replaceTop は NoSuchElementException を投げ、OrDefault 系は指定した既定値を返す。
- * 走査と toString は優先順ではなく内部配列の順に行う。
+ * 追加分を peek・poll などの直前にまとめてヒープ化します。昇順・降順・比較関数を指定できます。
+ * 同順位の取り出し順は未定義です。走査と toString は内部配列順です。
+ * 空の peek・poll・replaceTop は NoSuchElementException を投げ、OrDefault 系は既定値を返します。peekSecond には 2 要素以上必要です。
  */
 public final class IntPriorityQueue implements IntCollection {
 	private static final int DEFAULT_INITIAL_CAPACITY = 1024;
@@ -104,9 +103,6 @@ public final class IntPriorityQueue implements IntCollection {
 		return isEmpty() ? defaultValue : peek();
 	}
 
-	/**
-	 * 2番目に優先される値を返す。要素数は2以上とする。
-	 */
 	public int peekSecond() {
 		if (size < 2) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();
@@ -175,9 +171,7 @@ public final class IntPriorityQueue implements IntCollection {
 		return isEmpty() ? defaultValue : poll();
 	}
 
-	/**
-	 * 先頭の値を v に置き換え、置き換え前の値を返す。poll と add を続けて呼ぶより速い。
-	 */
+	/** 先頭を v に置き換え、元の先頭を返します。 */
 	public int replaceTop(final int v) {
 		if (isEmpty()) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();

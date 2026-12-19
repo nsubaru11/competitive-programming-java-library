@@ -6,30 +6,22 @@ import static java.lang.Math.*;
 import static java.util.Arrays.*;
 
 /**
- * Kruskal法により無向グラフの最小または最大全域森を求めるユーティリティクラス。
- * <p>
- * グラフが連結なら結果は全域木、非連結なら各連結成分の全域木を合わせた全域森になります。
- * 辺IDを含む結果が必要な場合は {@link #minimum(UndirectedGraph)} または
- * {@link #maximum(UndirectedGraph)}、総コストだけが必要な場合は
- * {@link #minimumCost(UndirectedGraph)} または {@link #maximumCost(UndirectedGraph)} を使用します。
- * 計算量は {@code O(|E| log |E|)}、追加メモリは {@code O(|V| + |E|)} です。
+ * 無向グラフの各連結成分で最小・最大全域木を求めます。
+ * minimum・maximum は総コスト、採用辺ID、成分数を返します。総コストだけを求める場合は採用辺の配列を確保しません。
+ * 時間 O(E log E)、追加領域 O(V + E)。
  */
 public final class Kruskal {
 	private Kruskal() {}
 
-	/**
-	 * Kruskal法の辺インデックスを、対応するコストに基づいてソートします。
-	 * Dual-Pivot Quicksortのエッセンスを採用したプリミティブ実装です。
-	 */
-	private static void sortEdges(final int[] edges, final long[] cost, final int left, final int right) {
-		final int size = right - left;
+	private static void sortEdges(final int[] edges, final long[] cost, final int l, final int r) {
+		final int size = r - l;
 
 		if (size < 47) {
-			for (int i = left + 1; i < right; i++) {
+			for (int i = l + 1; i < r; i++) {
 				final int pivotEdge = edges[i];
 				final long pivotCost = cost[pivotEdge];
 				int j = i - 1;
-				while (j >= left && cost[edges[j]] > pivotCost) {
+				while (j >= l && cost[edges[j]] > pivotCost) {
 					edges[j + 1] = edges[j];
 					j--;
 				}
@@ -39,7 +31,7 @@ public final class Kruskal {
 		}
 
 		final int step = (size >> 3) * 3 + 3;
-		final int e1 = left + step, e5 = right - 1 - step, e3 = (left + right) >>> 1, e2 = (e1 + e3) >>> 1, e4 = (e3 + e5) >>> 1;
+		final int e1 = l + step, e5 = r - 1 - step, e3 = (l + r) >>> 1, e2 = (e1 + e3) >>> 1, e4 = (e3 + e5) >>> 1;
 
 		if (cost[edges[e5]] < cost[edges[e2]]) swap(edges, e2, e5);
 		if (cost[edges[e4]] < cost[edges[e1]]) swap(edges, e1, e4);
@@ -50,14 +42,14 @@ public final class Kruskal {
 		final int p1 = edges[e2], p2 = edges[e4];
 		final long v1 = cost[p1], v2 = cost[p2];
 
-		int less = left, greater = right - 2;
+		int less = l, greater = r - 2;
 
-		edges[e2] = edges[left];
-		edges[e4] = edges[right - 1];
-		edges[left] = p1;
-		edges[right - 1] = p2;
+		edges[e2] = edges[l];
+		edges[e4] = edges[r - 1];
+		edges[l] = p1;
+		edges[r - 1] = p2;
 
-		for (int k = left + 1; k <= greater; k++) {
+		for (int k = l + 1; k <= greater; k++) {
 			if (cost[edges[k]] < v1) {
 				swap(edges, k, ++less);
 			} else if (cost[edges[k]] > v2) {
@@ -68,14 +60,14 @@ public final class Kruskal {
 			}
 		}
 
-		edges[left] = edges[less];
+		edges[l] = edges[less];
 		edges[less] = p1;
-		edges[right - 1] = edges[greater + 1];
+		edges[r - 1] = edges[greater + 1];
 		edges[greater + 1] = p2;
 
-		sortEdges(edges, cost, left, less);
+		sortEdges(edges, cost, l, less);
 		if (v1 < v2) sortEdges(edges, cost, less + 1, greater + 1);
-		sortEdges(edges, cost, greater + 2, right);
+		sortEdges(edges, cost, greater + 2, r);
 	}
 
 	private static void swap(final int[] a, final int i, final int j) {
@@ -84,44 +76,18 @@ public final class Kruskal {
 		a[j] = t;
 	}
 
-	/**
-	 * 最小全域森を求めます。
-	 *
-	 * @param graph 対象の無向グラフ
-	 * @return 最小全域森の総コスト、採用辺ID、連結成分数
-	 */
 	public static SpanningForestResult minimum(final UndirectedGraph graph) {
 		return solve(graph, true);
 	}
 
-	/**
-	 * 最大全域森を求めます。
-	 *
-	 * @param graph 対象の無向グラフ
-	 * @return 最大全域森の総コスト、採用辺ID、連結成分数
-	 */
 	public static SpanningForestResult maximum(final UndirectedGraph graph) {
 		return solve(graph, false);
 	}
 
-	/**
-	 * 最小全域森の総コストだけを求めます。
-	 * 採用辺IDの配列を確保しません。
-	 *
-	 * @param graph 対象の無向グラフ
-	 * @return 最小全域森の総コスト
-	 */
 	public static long minimumCost(final UndirectedGraph graph) {
 		return solveCost(graph, true);
 	}
 
-	/**
-	 * 最大全域森の総コストだけを求めます。
-	 * 採用辺IDの配列を確保しません。
-	 *
-	 * @param graph 対象の無向グラフ
-	 * @return 最大全域森の総コスト
-	 */
 	public static long maximumCost(final UndirectedGraph graph) {
 		return solveCost(graph, false);
 	}

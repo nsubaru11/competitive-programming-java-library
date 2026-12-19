@@ -3,7 +3,8 @@ package lib.util;
 import java.math.*;
 
 /**
- * 数値や配列を出力用の文字列へ変換するユーティリティです。
+ * 数値や配列を文字列に変換します。要素の区切りは既定で半角空白です。
+ * {@code joinLines} は空行と最終行を含む各行の末尾に行区切り（既定は LF）を付けます。
  */
 public final class FormatUtils {
 	private static final long[] POW10 = {1, 10, 100, 1_000, 10_000, 100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000, 10_000_000_000L, 100_000_000_000L, 1_000_000_000_000L, 10_000_000_000_000L, 100_000_000_000_000L, 1_000_000_000_000_000L, 10_000_000_000_000_000L, 100_000_000_000_000_000L, 1_000_000_000_000_000_000L};
@@ -12,68 +13,43 @@ public final class FormatUtils {
 
 	// region join
 
-	/**
-	 * {@code int[]} を半角スペース区切りの文字列へ変換します。
-	 */
-	public static String join(final int[] arr) {
-		return join(arr, " ");
+	public static String join(final int[] a) {
+		return join(a, " ");
 	}
 
-	/**
-	 * {@code int[]} を指定した区切り文字列で連結します。
-	 */
-	public static String join(final int[] arr, final String delimiter) {
-		final int len = arr.length;
+	public static String join(final int[] a, final String delimiter) {
+		final int len = a.length;
 		if (len == 0) return "";
 		final StringBuilder sb = new StringBuilder(len * 11 + delimiter.length() * (len - 1));
-		sb.append(arr[0]);
-		for (int i = 1; i < len; i++) sb.append(delimiter).append(arr[i]);
+		sb.append(a[0]);
+		for (int i = 1; i < len; i++) sb.append(delimiter).append(a[i]);
 		return sb.toString();
 	}
 
-	/**
-	 * {@code long[]} を半角スペース区切りの文字列へ変換します。
-	 */
-	public static String join(final long[] arr) {
-		return join(arr, " ");
+	public static String join(final long[] a) {
+		return join(a, " ");
 	}
 
-	/**
-	 * {@code long[]} を指定した区切り文字列で連結します。
-	 */
-	public static String join(final long[] arr, final String delimiter) {
-		final int len = arr.length;
+	public static String join(final long[] a, final String delimiter) {
+		final int len = a.length;
 		if (len == 0) return "";
 		final StringBuilder sb = new StringBuilder(len * 20 + delimiter.length() * (len - 1));
-		sb.append(arr[0]);
-		for (int i = 1; i < len; i++) sb.append(delimiter).append(arr[i]);
+		sb.append(a[0]);
+		for (int i = 1; i < len; i++) sb.append(delimiter).append(a[i]);
 		return sb.toString();
 	}
 
-	/**
-	 * {@code int[][]} を各行の半角スペース区切り・改行区切りの文字列へ変換します。
-	 */
-	public static String joinLines(final int[][] arr) {
-		return joinLines(arr, " ", "\n");
+	public static String joinLines(final int[][] a) {
+		return joinLines(a, " ", "\n");
 	}
 
-	/**
-	 * {@code int[][]} を指定した要素間区切り・改行区切りの文字列へ変換します。
-	 */
-	public static String joinLines(final int[][] arr, final String delimiter) {
-		return joinLines(arr, delimiter, "\n");
+	public static String joinLines(final int[][] a, final String delimiter) {
+		return joinLines(a, delimiter, "\n");
 	}
 
-	/**
-	 * {@code int[][]} を指定した要素間区切り・行間区切りの文字列へ変換します。
-	 *
-	 * @param arr           連結する配列
-	 * @param delimiter     同じ行の要素間に挿入する文字列
-	 * @param lineDelimiter 行間に挿入する文字列
-	 */
-	public static String joinLines(final int[][] arr, final String delimiter, final String lineDelimiter) {
+	public static String joinLines(final int[][] a, final String delimiter, final String lineDelimiter) {
 		final StringBuilder sb = new StringBuilder();
-		for (final int[] row : arr) {
+		for (final int[] row : a) {
 			if (row.length > 0) {
 				sb.append(row[0]);
 				for (int i = 1; i < row.length; i++) sb.append(delimiter).append(row[i]);
@@ -83,30 +59,17 @@ public final class FormatUtils {
 		return sb.toString();
 	}
 
-	/**
-	 * {@code long[][]} を各行の半角スペース区切り・改行区切りの文字列へ変換します。
-	 */
-	public static String joinLines(final long[][] arr) {
-		return joinLines(arr, " ", "\n");
+	public static String joinLines(final long[][] a) {
+		return joinLines(a, " ", "\n");
 	}
 
-	/**
-	 * {@code long[][]} を指定した要素間区切り・改行区切りの文字列へ変換します。
-	 */
-	public static String joinLines(final long[][] arr, final String delimiter) {
-		return joinLines(arr, delimiter, "\n");
+	public static String joinLines(final long[][] a, final String delimiter) {
+		return joinLines(a, delimiter, "\n");
 	}
 
-	/**
-	 * {@code long[][]} を指定した要素間区切り・行間区切りの文字列へ変換します。
-	 *
-	 * @param arr           連結する配列
-	 * @param delimiter     同じ行の要素間に挿入する文字列
-	 * @param lineDelimiter 行間に挿入する文字列
-	 */
-	public static String joinLines(final long[][] arr, final String delimiter, final String lineDelimiter) {
+	public static String joinLines(final long[][] a, final String delimiter, final String lineDelimiter) {
 		final StringBuilder sb = new StringBuilder();
-		for (final long[] row : arr) {
+		for (final long[] row : a) {
 			if (row.length > 0) {
 				sb.append(row[0]);
 				for (int i = 1; i < row.length; i++) sb.append(delimiter).append(row[i]);
@@ -120,27 +83,13 @@ public final class FormatUtils {
 	// region format double
 
 	/**
-	 * {@code double} を小数点以下 {@code digits} 桁の固定形式へ変換します。
-	 * {@link RoundingMode#HALF_UP} で丸めます。
-	 *
-	 * <p>{@link #formatDouble(double, int, RoundingMode)} の簡略版です。
+	 * 有限値を小数点以下0～18桁に丸めます。桁を移して丸めた絶対値が {@code long} に収まることが前提です。
+	 * 既定は {@code HALF_UP} です。{@code UNNECESSARY} で丸めが必要なら {@code ArithmeticException} を投げます。
 	 */
 	public static String formatDouble(double x, int digits) {
 		return formatDouble(x, digits, RoundingMode.HALF_UP);
 	}
 
-	/**
-	 * {@code double} を小数点以下 {@code digits} 桁の固定形式へ変換します。
-	 *
-	 * <p>{@code digits} は {@code 0} 以上 {@code 18} 以下、{@code x} は有限値、
-	 * 丸め後の値は {@code long} で表現可能であることを前提とします。
-	 * {@code HALF_UP} は、ちょうど中間の値を絶対値が大きくなる方向へ丸めます。
-	 * {@code UNNECESSARY} で丸めが必要になる場合は {@link ArithmeticException} を投げます。
-	 *
-	 * @param x            変換する値
-	 * @param digits       小数点以下の桁数
-	 * @param roundingMode 丸め方法
-	 */
 	public static String formatDouble(final double x, final int digits, final RoundingMode roundingMode) {
 		final long scale = POW10[digits];
 		final boolean negative = x < 0;
@@ -180,34 +129,19 @@ public final class FormatUtils {
 
 	// region to padded string
 
-	/**
-	 * 数値を指定した最小幅まで左側から指定文字で埋めた文字列へ変換します。
-	 * 符号付きの場合、符号は先頭に残します。指定幅を超える値は切り詰めません。
-	 */
+	/** 符号を先頭に残し、幅が足りない分だけ数字の左側を埋めます。基数は2～36で、既定は10進・0埋めです。 */
 	public static String toPaddedString(final long num, final int width) {
 		return toPaddedString(num, width, 10, '0');
 	}
 
-	/**
-	 * 数値を指定した最小幅まで左側から指定文字で埋めた文字列へ変換します。
-	 */
 	public static String toPaddedString(final long num, final int width, final char padding) {
 		return toPaddedString(num, width, 10, padding);
 	}
 
-	/**
-	 * 数値を指定した基数の文字列へ変換し、指定した最小幅まで {@code 0} で埋めます。
-	 * 基数は {@code 2} 以上 {@code 36} 以下を前提とします。
-	 */
 	public static String toPaddedString(final long num, final int width, final int radix) {
 		return toPaddedString(num, width, radix, '0');
 	}
 
-	/**
-	 * 数値を指定した基数の文字列へ変換し、指定した最小幅まで指定文字で埋めます。
-	 * 符号付きの場合、符号は先頭に残します。指定幅を超える値は切り詰めません。
-	 * 基数は {@code 2} 以上 {@code 36} 以下を前提とします。
-	 */
 	public static String toPaddedString(final long num, final int width, final int radix, final char padding) {
 		final String str = Long.toString(num, radix);
 		final int paddingLength = width - str.length();

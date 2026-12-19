@@ -38,4 +38,4 @@
 
 ## 関連実装
 
-[`OfflineDynamicConnectivity`](../../../src/lib/graph/OfflineDynamicConnectivity.java)は動的連結性をオフラインで扱うための実装予定クラスです。現在はTODOのみで、利用できません。
+[`OfflineDynamicConnectivity`](../../../src/lib/graph/OfflineDynamicConnectivity.java)は動的連結性をオフラインで扱うための実装予定クラスです。公開 API は未実装です。

@@ -1,21 +1,11 @@
 package lib.graph;
 
-/**
- * 無向グラフの連結性解析。橋・関節点の検出を提供する。
- */
-@SuppressWarnings("unused")
+/** 無向グラフの橋と関節点をスタックによる DFS で求めます。 */
 public final class Connectivity {
 	// TODO: 二重辺連結成分分解（2-edge-connected components）の実装を行う
 	// TODO: 二重頂点連結成分分解（2-vertex-connected components）の実装を行う
 	private Connectivity() {}
 
-	/**
-	 * 無向グラフのlow-link値を計算し、橋と関節点を検出します。
-	 * DFSは再帰を使わず、明示的なスタックで実行します。
-	 *
-	 * @param graph 解析対象の無向グラフ。自己ループを含まないこと
-	 * @return DFS順、low-link値、橋および関節点の判定結果
-	 */
 	public static Result lowLink(final UndirectedGraph graph) {
 		final int n = graph.n;
 		final int[] dest = graph.dest, next = graph.next, edgeIter = graph.first.clone();
@@ -57,25 +47,11 @@ public final class Connectivity {
 		return new Result(ord, low, bridge, articulation);
 	}
 
-	/**
-	 * low-linkの計算結果。配列は結果を直接参照するために公開されています。
-	 */
+	/** DFS 順 ord、low-link 値 low、関節点 articulation は頂点番号、橋 bridge は論理辺IDで直接参照します。 */
 	public static class Result {
-		/**
-		 * 各頂点のDFS訪問順。未訪問の頂点はありません。
-		 */
 		public final int[] ord;
-		/**
-		 * 各頂点のlow-link値。
-		 */
 		public final int[] low;
-		/**
-		 * 論理辺IDごとの橋の判定。
-		 */
 		public final boolean[] bridge;
-		/**
-		 * 頂点番号ごとの関節点の判定。
-		 */
 		public final boolean[] articulation;
 
 		private Result(final int[] ord, final int[] low, final boolean[] bridge, final boolean[] articulation) {
@@ -85,22 +61,10 @@ public final class Connectivity {
 			this.articulation = articulation;
 		}
 
-		/**
-		 * 指定した論理辺が橋か判定します。
-		 *
-		 * @param e {@link UndirectedGraph}の論理辺ID
-		 * @return 橋なら{@code true}
-		 */
 		public boolean isBridge(final int e) {
 			return bridge[e];
 		}
 
-		/**
-		 * 指定した頂点が関節点か判定します。
-		 *
-		 * @param u 頂点番号
-		 * @return 関節点なら{@code true}
-		 */
 		public boolean isArticulation(final int u) {
 			return articulation[u];
 		}

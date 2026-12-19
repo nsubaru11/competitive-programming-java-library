@@ -6,14 +6,12 @@ import java.util.function.*;
 import lib.ds.*;
 
 /**
- * char値の2次元配列。回転・転置・反転を要素の移動なしで行う。
- * 座標は現在の向きでの0始まりの (行 i, 列 j) とし、範囲外では IndexOutOfBoundsException を投げる。
- * set は更新前の値、apply は更新後の値を返し、配列全体を変更するメソッドは自身を返す。
- * rotateLeft は反時計回り、rotateRight は時計回りに90度ずつ回転する。toString は各行の文字を区切らずに連結し、行を改行で区切る。
+ * 要素を移動せずに左右 90 度の回転・転置・反転ができます。現在の向きで 0 始まりの (行, 列) を使い、範囲外では IndexOutOfBoundsException を投げます。
+ * set は旧値、他の点更新は新値、全体の更新は自身を返します。apply と setAll は関数の結果を char に変換します。toString は行間だけ改行します。
  */
 public final class CharArray2D implements IntCollection {
 	public final int size;
-	private final char[] arr;
+	private final char[] a;
 	private int h, w, base, di, dj;
 
 	public CharArray2D(final int h, final int w) {
@@ -22,7 +20,7 @@ public final class CharArray2D implements IntCollection {
 		di = w;
 		dj = 1;
 		size = h * w;
-		arr = new char[size];
+		a = new char[size];
 	}
 
 	public CharArray2D(final int h, final int w, final char v) {
@@ -30,25 +28,21 @@ public final class CharArray2D implements IntCollection {
 		fill(v);
 	}
 
-	/**
-	 * 配列の先頭 {@code h * w} 文字を行優先順でコピーする。
-	 */
+	/** 先頭 h × w 要素を行優先順にコピーします。 */
 	public CharArray2D(final int h, final int w, final char[] a) {
 		this(h, w);
-		System.arraycopy(a, 0, arr, 0, size);
+		System.arraycopy(a, 0, this.a, 0, size);
 	}
 
 	public CharArray2D(final char[][] a) {
 		this(a.length, a[0].length);
-		for (int i = 0, p = 0; i < h; i++, p += w) System.arraycopy(a[i], 0, arr, p, w);
+		for (int i = 0, p = 0; i < h; i++, p += w) System.arraycopy(a[i], 0, this.a, p, w);
 	}
 
-	/**
-	 * 各文字列を1行としてコピーする。各文字列の長さは先頭の文字列の長さ以上とする。
-	 */
+	/** 各文字列を 1 行とし、先頭行の長さまでコピーします。各行は先頭行以上の長さが必要です。 */
 	public CharArray2D(final String[] s) {
 		this(s.length, s[0].length());
-		for (int i = 0, p = 0; i < h; i++, p += w) s[i].getChars(0, w, arr, p);
+		for (int i = 0, p = 0; i < h; i++, p += w) s[i].getChars(0, w, a, p);
 	}
 
 	public CharArray2D(final CharArray2D other) {
@@ -58,7 +52,7 @@ public final class CharArray2D implements IntCollection {
 		di = other.di;
 		dj = other.dj;
 		size = other.size;
-		arr = other.arr.clone();
+		a = other.a.clone();
 	}
 
 	public int size() {
@@ -78,40 +72,34 @@ public final class CharArray2D implements IntCollection {
 	}
 
 	public char get(final int i, final int j) {
-		return arr[checkedIndex(i, j)];
+		return a[checkedIndex(i, j)];
 	}
 
 	public char getOrDefault(final int i, final int j, final char defaultValue) {
-		return inRange(i, j) ? arr[index(i, j)] : defaultValue;
+		return inRange(i, j) ? a[index(i, j)] : defaultValue;
 	}
 
 	public char set(final int i, final int j, final char v) {
 		final int p = checkedIndex(i, j);
-		final char old = arr[p];
-		arr[p] = v;
+		final char old = a[p];
+		a[p] = v;
 		return old;
 	}
 
-	/**
-	 * {@code f(現在値, x)} を char に変換して格納し、更新後の値を返す。
-	 */
 	public char apply(final int i, final int j, final char x, final IntBinaryOperator f) {
 		final int p = checkedIndex(i, j);
-		return arr[p] = (char) f.applyAsInt(arr[p], x);
+		return a[p] = (char) f.applyAsInt(a[p], x);
 	}
 
 	public CharArray2D fill(final char v) {
-		Arrays.fill(arr, v);
+		Arrays.fill(a, v);
 		return this;
 	}
 
-	/**
-	 * 各座標を {@code init(i, j)} を char に変換した値にする。
-	 */
 	public CharArray2D setAll(final IntBinaryOperator init) {
 		for (int i = 0; i < h; i++) {
 			for (int j = 0; j < w; j++) {
-				arr[index(i, j)] = (char) init.applyAsInt(i, j);
+				a[index(i, j)] = (char) init.applyAsInt(i, j);
 			}
 		}
 		return this;
@@ -175,7 +163,7 @@ public final class CharArray2D implements IntCollection {
 		final char[][] res = new char[h][w];
 		for (int i = 0; i < h; i++) {
 			for (int j = 0; j < w; j++) {
-				res[i][j] = arr[index(i, j)];
+				res[i][j] = a[index(i, j)];
 			}
 		}
 		return res;
@@ -192,7 +180,7 @@ public final class CharArray2D implements IntCollection {
 			public int nextInt() {
 				if (!hasNext()) throw new NoSuchElementException();
 				k++;
-				final int v = arr[p];
+				final int v = a[p];
 				if (++j == w) {
 					j = 0;
 					s += di;
@@ -212,11 +200,11 @@ public final class CharArray2D implements IntCollection {
 	public String toString() {
 		if (isEmpty()) return "";
 		final StringBuilder sb = new StringBuilder(size + h - 1);
-		for (int j = 0; j < w; j++) sb.append(arr[index(0, j)]);
+		for (int j = 0; j < w; j++) sb.append(a[index(0, j)]);
 		for (int i = 1; i < h; i++) {
 			sb.append('\n');
 			for (int j = 0; j < w; j++) {
-				sb.append(arr[index(i, j)]);
+				sb.append(a[index(i, j)]);
 			}
 		}
 		return sb.toString();

@@ -3,143 +3,99 @@ package lib.util;
 import lib.math.*;
 
 /**
- * 順列の辞書順位置と列挙に関するクラスです。
+ * 重複を除いた辞書順の順列を扱います。
+ * 2次元配列では列 {@code idx} の値だけを比べ、行ごと移動します。
+ *
+ * <p>{@code index} は配列を変えずに0始まりの順位を返します。途中の計算も含めて {@code long} に収まることが前提です。
+ * <p>{@code next}・{@code prev} はそれぞれ次・前の順列に並べ替えて {@code true} を返します。
+ * 該当する順列がなければ配列を変えずに {@code false} を返します。
  */
-@SuppressWarnings("unused")
 public final class Permutation {
 	private Permutation() {}
 
-	/**
-	 * 重複を除いた辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr 対象の配列
-	 * @return 辞書順における位置
-	 */
-	public static long index(final int[] arr) {
-		return index(arr, 0, arr.length);
+	public static long index(final int[] a) {
+		return index(a, 0, a.length);
 	}
 
-	/**
-	 * 指定範囲の、重複を除いた辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr     対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順における位置
-	 */
-	public static long index(final int[] arr, final int fromIdx, final int toIdx) {
+	public static long index(final int[] a, final int l, final int r) {
 		long permutations = 1;
-		for (int i = fromIdx; i < toIdx; i++) {
+		for (int i = l; i < r; i++) {
 			int cnt = 1;
-			for (int j = fromIdx; j < i; j++) if (arr[j] == arr[i]) cnt++;
-			permutations = mulDiv(permutations, i - fromIdx + 1, cnt);
+			for (int j = l; j < i; j++) if (a[j] == a[i]) cnt++;
+			permutations = mulDiv(permutations, i - l + 1, cnt);
 		}
 		long index = 0;
-		for (int i = fromIdx; i < toIdx; i++) {
+		for (int i = l; i < r; i++) {
 			int smaller = 0, same = 0;
-			for (int j = i; j < toIdx; j++) {
-				if (arr[j] < arr[i]) smaller++;
-				else if (arr[j] == arr[i]) same++;
+			for (int j = i; j < r; j++) {
+				if (a[j] < a[i]) smaller++;
+				else if (a[j] == a[i]) same++;
 			}
-			final int rem = toIdx - i;
+			final int rem = r - i;
 			index += mulDiv(permutations, smaller, rem);
 			permutations = mulDiv(permutations, same, rem);
 		}
 		return index;
 	}
 
-	/**
-	 * 重複を除いた辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr 対象の配列
-	 * @return 辞書順における位置
-	 */
-	public static long index(final long[] arr) {
-		return index(arr, 0, arr.length);
+	public static long index(final long[] a) {
+		return index(a, 0, a.length);
 	}
 
-	/**
-	 * 指定範囲の、重複を除いた辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr     対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順における位置
-	 */
-	public static long index(final long[] arr, final int fromIdx, final int toIdx) {
+	public static long index(final long[] a, final int l, final int r) {
 		long permutations = 1;
-		for (int i = fromIdx; i < toIdx; i++) {
+		for (int i = l; i < r; i++) {
 			int cnt = 1;
-			for (int j = fromIdx; j < i; j++) if (arr[j] == arr[i]) cnt++;
-			permutations = mulDiv(permutations, i - fromIdx + 1, cnt);
+			for (int j = l; j < i; j++) if (a[j] == a[i]) cnt++;
+			permutations = mulDiv(permutations, i - l + 1, cnt);
 		}
 		long index = 0;
-		for (int i = fromIdx; i < toIdx; i++) {
+		for (int i = l; i < r; i++) {
 			int smaller = 0, same = 0;
-			for (int j = i; j < toIdx; j++) {
-				if (arr[j] < arr[i]) smaller++;
-				else if (arr[j] == arr[i]) same++;
+			for (int j = i; j < r; j++) {
+				if (a[j] < a[i]) smaller++;
+				else if (a[j] == a[i]) same++;
 			}
-			final int rem = toIdx - i;
+			final int rem = r - i;
 			index += mulDiv(permutations, smaller, rem);
 			permutations = mulDiv(permutations, same, rem);
 		}
 		return index;
 	}
 
-	/**
-	 * 重複を除いた辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr 対象の配列
-	 * @return 辞書順における位置
-	 */
-	public static long index(final char[] arr) {
-		return index(arr, 0, arr.length);
+	public static long index(final char[] a) {
+		return index(a, 0, a.length);
 	}
 
-	/**
-	 * 指定範囲の、重複を除いた辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr     対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順における位置
-	 */
-	public static long index(final char[] arr, final int fromIdx, final int toIdx) {
+	public static long index(final char[] a, final int l, final int r) {
 		long permutations = 1;
-		for (int i = fromIdx; i < toIdx; i++) {
+		for (int i = l; i < r; i++) {
 			int cnt = 1;
-			for (int j = fromIdx; j < i; j++) if (arr[j] == arr[i]) cnt++;
-			permutations = mulDiv(permutations, i - fromIdx + 1, cnt);
+			for (int j = l; j < i; j++) if (a[j] == a[i]) cnt++;
+			permutations = mulDiv(permutations, i - l + 1, cnt);
 		}
 		long index = 0;
-		for (int i = fromIdx; i < toIdx; i++) {
+		for (int i = l; i < r; i++) {
 			int smaller = 0, same = 0;
-			for (int j = i; j < toIdx; j++) {
-				if (arr[j] < arr[i]) smaller++;
-				else if (arr[j] == arr[i]) same++;
+			for (int j = i; j < r; j++) {
+				if (a[j] < a[i]) smaller++;
+				else if (a[j] == a[i]) same++;
 			}
-			final int rem = toIdx - i;
+			final int rem = r - i;
 			index += mulDiv(permutations, smaller, rem);
 			permutations = mulDiv(permutations, same, rem);
 		}
 		return index;
 	}
 
-	/**
-	 * 辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final int[] arr) {
-		final int len = arr.length;
+	public static boolean next(final int[] a) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i] < arr[i + 1]) {
+			if (a[i] < a[i + 1]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i] < arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i] < a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -148,21 +104,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final int[] arr, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i] < arr[i + 1]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i] < arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean next(final int[] a, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i] < a[i + 1]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i] < a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -171,20 +119,14 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final int[] arr) {
-		final int len = arr.length;
+	public static boolean prev(final int[] a) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i] > arr[i + 1]) {
+			if (a[i] > a[i + 1]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i] > arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i] > a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -193,21 +135,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final int[] arr, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i] > arr[i + 1]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i] > arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean prev(final int[] a, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i] > a[i + 1]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i] > a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -216,20 +150,14 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final long[] arr) {
-		final int len = arr.length;
+	public static boolean next(final long[] a) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i] < arr[i + 1]) {
+			if (a[i] < a[i + 1]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i] < arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i] < a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -238,21 +166,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final long[] arr, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i] < arr[i + 1]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i] < arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean next(final long[] a, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i] < a[i + 1]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i] < a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -261,20 +181,14 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final long[] arr) {
-		final int len = arr.length;
+	public static boolean prev(final long[] a) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i] > arr[i + 1]) {
+			if (a[i] > a[i + 1]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i] > arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i] > a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -283,21 +197,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final long[] arr, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i] > arr[i + 1]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i] > arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean prev(final long[] a, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i] > a[i + 1]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i] > a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -306,20 +212,14 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final char[] arr) {
-		final int len = arr.length;
+	public static boolean next(final char[] a) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i] < arr[i + 1]) {
+			if (a[i] < a[i + 1]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i] < arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i] < a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -328,21 +228,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final char[] arr, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i] < arr[i + 1]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i] < arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean next(final char[] a, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i] < a[i + 1]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i] < a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -351,20 +243,14 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final char[] arr) {
-		final int len = arr.length;
+	public static boolean prev(final char[] a) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i] > arr[i + 1]) {
+			if (a[i] > a[i + 1]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i] > arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i] > a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -373,21 +259,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final char[] arr, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i] > arr[i + 1]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i] > arr[j]) {
-						ArrayUtils.swap(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean prev(final char[] a, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i] > a[i + 1]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i] > a[j]) {
+						ArrayUtils.swap(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -396,98 +274,44 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定列を基準とする、重複を除いた辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr 対象の配列
-	 * @param idx 比較する列
-	 * @return 辞書順における位置
-	 */
-	public static long index(final int[][] arr, final int idx) {
-		return index(arr, idx, 0, arr.length);
+	public static long index(final int[][] a, final int idx) {
+		return index(a, idx, 0, a.length);
 	}
 
-	/**
-	 * 指定範囲を指定列で比較した、重複を除く辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr     対象の配列
-	 * @param idx     比較する列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順における位置
-	 */
-	public static long index(final int[][] arr, final int idx, final int fromIdx, final int toIdx) {
-		final int[] key = new int[toIdx - fromIdx];
-		for (int i = fromIdx; i < toIdx; i++) key[i - fromIdx] = arr[i][idx];
+	public static long index(final int[][] a, final int idx, final int l, final int r) {
+		final int[] key = new int[r - l];
+		for (int i = l; i < r; i++) key[i - l] = a[i][idx];
 		return index(key);
 	}
 
-	/**
-	 * 指定列を基準とする、重複を除いた辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr 対象の配列
-	 * @param idx 比較する列
-	 * @return 辞書順における位置
-	 */
-	public static long index(final long[][] arr, final int idx) {
-		return index(arr, idx, 0, arr.length);
+	public static long index(final long[][] a, final int idx) {
+		return index(a, idx, 0, a.length);
 	}
 
-	/**
-	 * 指定範囲を指定列で比較した、重複を除く辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr     対象の配列
-	 * @param idx     比較する列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順における位置
-	 */
-	public static long index(final long[][] arr, final int idx, final int fromIdx, final int toIdx) {
-		final long[] key = new long[toIdx - fromIdx];
-		for (int i = fromIdx; i < toIdx; i++) key[i - fromIdx] = arr[i][idx];
+	public static long index(final long[][] a, final int idx, final int l, final int r) {
+		final long[] key = new long[r - l];
+		for (int i = l; i < r; i++) key[i - l] = a[i][idx];
 		return index(key);
 	}
 
-	/**
-	 * 指定列を基準とする、重複を除いた辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr 対象の配列
-	 * @param idx 比較する列
-	 * @return 辞書順における位置
-	 */
-	public static long index(final char[][] arr, final int idx) {
-		return index(arr, idx, 0, arr.length);
+	public static long index(final char[][] a, final int idx) {
+		return index(a, idx, 0, a.length);
 	}
 
-	/**
-	 * 指定範囲を指定列で比較した、重複を除く辞書順における0始まりの位置を返します。
-	 *
-	 * @param arr     対象の配列
-	 * @param idx     比較する列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順における位置
-	 */
-	public static long index(final char[][] arr, final int idx, final int fromIdx, final int toIdx) {
-		final char[] key = new char[toIdx - fromIdx];
-		for (int i = fromIdx; i < toIdx; i++) key[i - fromIdx] = arr[i][idx];
+	public static long index(final char[][] a, final int idx, final int l, final int r) {
+		final char[] key = new char[r - l];
+		for (int i = l; i < r; i++) key[i - l] = a[i][idx];
 		return index(key);
 	}
 
-	/**
-	 * 辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final int[][] arr, final int idx) {
-		final int len = arr.length;
+	public static boolean next(final int[][] a, final int idx) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i][idx] < arr[i + 1][idx]) {
+			if (a[i][idx] < a[i + 1][idx]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i][idx] < arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i][idx] < a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -496,21 +320,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final int[][] arr, final int idx, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i][idx] < arr[i + 1][idx]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i][idx] < arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean next(final int[][] a, final int idx, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i][idx] < a[i + 1][idx]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i][idx] < a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -519,20 +335,14 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final int[][] arr, final int idx) {
-		final int len = arr.length;
+	public static boolean prev(final int[][] a, final int idx) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i][idx] > arr[i + 1][idx]) {
+			if (a[i][idx] > a[i + 1][idx]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i][idx] > arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i][idx] > a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -541,21 +351,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final int[][] arr, final int idx, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i][idx] > arr[i + 1][idx]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i][idx] > arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean prev(final int[][] a, final int idx, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i][idx] > a[i + 1][idx]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i][idx] > a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -564,20 +366,14 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final long[][] arr, final int idx) {
-		final int len = arr.length;
+	public static boolean next(final long[][] a, final int idx) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i][idx] < arr[i + 1][idx]) {
+			if (a[i][idx] < a[i + 1][idx]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i][idx] < arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i][idx] < a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -586,21 +382,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final long[][] arr, final int idx, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i][idx] < arr[i + 1][idx]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i][idx] < arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean next(final long[][] a, final int idx, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i][idx] < a[i + 1][idx]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i][idx] < a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -609,20 +397,14 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final long[][] arr, final int idx) {
-		final int len = arr.length;
+	public static boolean prev(final long[][] a, final int idx) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i][idx] > arr[i + 1][idx]) {
+			if (a[i][idx] > a[i + 1][idx]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i][idx] > arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i][idx] > a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -631,21 +413,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final long[][] arr, final int idx, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i][idx] > arr[i + 1][idx]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i][idx] > arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean prev(final long[][] a, final int idx, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i][idx] > a[i + 1][idx]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i][idx] > a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -654,20 +428,14 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final char[][] arr, final int idx) {
-		final int len = arr.length;
+	public static boolean next(final char[][] a, final int idx) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i][idx] < arr[i + 1][idx]) {
+			if (a[i][idx] < a[i + 1][idx]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i][idx] < arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i][idx] < a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -676,21 +444,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で次の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で次に当たる配列がある場合はtrue、arrが降順に並んでいるならfalse
-	 */
-	public static boolean next(final char[][] arr, final int idx, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i][idx] < arr[i + 1][idx]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i][idx] < arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean next(final char[][] a, final int idx, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i][idx] < a[i + 1][idx]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i][idx] < a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}
@@ -699,20 +459,14 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr 並び替え対象の配列
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final char[][] arr, final int idx) {
-		final int len = arr.length;
+	public static boolean prev(final char[][] a, final int idx) {
+		final int len = a.length;
 		for (int i = len - 2; i >= 0; --i) {
-			if (arr[i][idx] > arr[i + 1][idx]) {
+			if (a[i][idx] > a[i + 1][idx]) {
 				for (int j = len - 1; i < j; --j) {
-					if (arr[i][idx] > arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, len);
+					if (a[i][idx] > a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, len);
 						return true;
 					}
 				}
@@ -721,21 +475,13 @@ public final class Permutation {
 		return false;
 	}
 
-	/**
-	 * 指定した範囲内の要素を、辞書順で前の順列に並び替えます。
-	 *
-	 * @param arr     並び替え対象の配列
-	 * @param fromIdx 始点_include
-	 * @param toIdx   終点_exclude
-	 * @return 辞書順で前に当たる配列がある場合はtrue、arrが昇順に並んでいるならfalse
-	 */
-	public static boolean prev(final char[][] arr, final int idx, final int fromIdx, final int toIdx) {
-		for (int i = toIdx - 2; i >= fromIdx; --i) {
-			if (arr[i][idx] > arr[i + 1][idx]) {
-				for (int j = toIdx - 1; i < j; --j) {
-					if (arr[i][idx] > arr[j][idx]) {
-						ArrayUtils.swapRow(arr, i, j);
-						ArrayUtils.reverse(arr, i + 1, toIdx);
+	public static boolean prev(final char[][] a, final int idx, final int l, final int r) {
+		for (int i = r - 2; i >= l; --i) {
+			if (a[i][idx] > a[i + 1][idx]) {
+				for (int j = r - 1; i < j; --j) {
+					if (a[i][idx] > a[j][idx]) {
+						ArrayUtils.swapRow(a, i, j);
+						ArrayUtils.reverse(a, i + 1, r);
 						return true;
 					}
 				}

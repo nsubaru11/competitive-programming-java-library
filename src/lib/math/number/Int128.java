@@ -1,6 +1,5 @@
 package lib.math.number;
 
-@SuppressWarnings("unused")
 public final class Int128 extends Number implements Comparable<Int128> {
 	private long hi, lo;
 

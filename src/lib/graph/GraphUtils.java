@@ -3,18 +3,13 @@ package lib.graph;
 import static java.util.Arrays.*;
 
 /**
- * グラフに対する基本的な探索・判定アルゴリズムを提供するユーティリティクラス。
+ * グラフの探索・閉路検出・強連結成分分解を行います。
+ * {@code findCycle} は有向・無向ともに最初に見つけた閉路を返し、閉路がなければ {@code null} を返します。
  */
 public final class GraphUtils {
 
 	private GraphUtils() {}
 
-	/**
-	 * 無向グラフが二部グラフかを判定します。
-	 *
-	 * @param graph 判定する無向グラフ
-	 * @return 二部グラフなら {@code true}
-	 */
 	public static boolean isBipartite(final UndirectedGraph graph) {
 		final int n = graph.n;
 		final int[] dest = graph.dest, next = graph.next, first = graph.first;
@@ -38,13 +33,7 @@ public final class GraphUtils {
 		return true;
 	}
 
-	/**
-	 * 始点 {@code s} から幅優先探索し、頂点の訪問順を返します。
-	 *
-	 * @param graph 探索対象のグラフ
-	 * @param s     始点
-	 * @return 訪問した頂点を訪問順に格納した配列
-	 */
+	/** 幅優先探索の訪問順に頂点を返します。同じ始点を複数回指定しても1回だけ訪問します。 */
 	public static int[] bfs(final Graph graph, final int s) {
 		final int n = graph.n;
 		final int[] dest = graph.dest, next = graph.next, first = graph.first;
@@ -65,14 +54,6 @@ public final class GraphUtils {
 		return copyOfRange(q, 0, tail);
 	}
 
-	/**
-	 * 複数の始点から幅優先探索し、頂点の訪問順を返します。
-	 * 重複する始点は最初の1つだけを訪問順に含めます。
-	 *
-	 * @param graph 探索対象のグラフ
-	 * @param s     始点列
-	 * @return 訪問した頂点を訪問順に格納した配列
-	 */
 	public static int[] bfs(final Graph graph, final int... s) {
 		final int n = graph.n;
 		final int[] dest = graph.dest, next = graph.next, first = graph.first;
@@ -96,12 +77,7 @@ public final class GraphUtils {
 		return copyOfRange(q, 0, tail);
 	}
 
-	/**
-	 * 有向グラフをトポロジカルソートします。
-	 *
-	 * @param graph 対象の有向グラフ
-	 * @return トポロジカル順。閉路が存在する場合は {@code null}
-	 */
+	/** トポロジカル順に頂点を返します。閉路があれば {@code null} を返します。 */
 	public static int[] topologicalSort(final DirectedGraph graph) {
 		final int n = graph.n;
 		final int[] dest = graph.dest, next = graph.next, first = graph.first, inDegree = graph.inDegree;
@@ -120,22 +96,10 @@ public final class GraphUtils {
 		return tail == n ? q : null;
 	}
 
-	/**
-	 * 有向グラフに閉路が存在するかを判定します。
-	 *
-	 * @param graph 対象の有向グラフ
-	 * @return 閉路が存在する場合は {@code true}
-	 */
 	public static boolean hasCycle(final DirectedGraph graph) {
 		return topologicalSort(graph) == null;
 	}
 
-	/**
-	 * 有向グラフに閉路が存在する場合、最初に見つけた閉路を構成する頂点と辺を取得します。
-	 *
-	 * @param graph 対象の有向グラフ
-	 * @return 閉路が存在する場合は {@code Cycle} インスタンス、そうでない場合は {@code null}
-	 */
 	public static Cycle findCycle(final DirectedGraph graph) {
 		final int n = graph.n;
 		final int[] dest = graph.dest, next = graph.next, edgeIter = graph.first.clone();
@@ -176,12 +140,6 @@ public final class GraphUtils {
 		return null;
 	}
 
-	/**
-	 * 無向グラフに閉路が存在する場合、最初に見つけた閉路を構成する頂点と辺を取得します。
-	 *
-	 * @param graph 対象の無向グラフ
-	 * @return 閉路が存在する場合は {@code Cycle} インスタンス、そうでない場合は {@code null}
-	 */
 	public static Cycle findCycle(final UndirectedGraph graph) {
 		final int n = graph.n;
 		final int[] dest = graph.dest, next = graph.next, edgeIter = graph.first.clone();
@@ -223,12 +181,6 @@ public final class GraphUtils {
 		return null;
 	}
 
-	/**
-	 * 無向グラフに閉路が存在するかを判定します。
-	 *
-	 * @param graph 対象の無向グラフ
-	 * @return 閉路が存在する場合は {@code true}
-	 */
 	public static boolean hasCycle(final UndirectedGraph graph) {
 		final int n = graph.n;
 		final int[] dest = graph.dest, next = graph.next, first = graph.first;
@@ -252,17 +204,7 @@ public final class GraphUtils {
 		return false;
 	}
 
-	/**
-	 * 強連結成分分解（SCC）を行います。
-	 *
-	 * @param graph 対象の有向グラフ
-	 * @return 2次元配列 {@code sccs}。
-	 * {@code sccs[i]} が i 番目の強連結成分に属する頂点配列を表します。
-	 * 各頂点はちょうど1回だけいずれかの {@code sccs[i]} に現れます。
-	 * 成分同士の並びは縮約グラフのトポロジカル順です。
-	 * すなわち、異なる成分 {@code a -> b} への辺が存在するなら、返却配列では {@code a} の方が前に現れます。
-	 * 各成分内の頂点順はDFSの探索順（辺の追加順と頂点番号順）に依存します。
-	 */
+	/** 強連結成分ごとの頂点配列を縮約グラフのトポロジカル順に返します。成分内の順序は DFS に依存します。 */
 	public static int[][] scc(final DirectedGraph graph) {
 		final int n = graph.n;
 		final int[] dest = graph.dest, next = graph.next, edgeIter = graph.first.clone();
@@ -308,28 +250,19 @@ public final class GraphUtils {
 			}
 		}
 		final int groupCount = sepPtr - 1;
-		final int[][] result = new int[groupCount][];
-		for (int i = 0, end = sep[groupCount]; i < groupCount; i++) {
-			final int start = sep[groupCount - i - 1], len = end - start;
+		final int[][] res = new int[groupCount][];
+		for (int i = 0, r = sep[groupCount]; i < groupCount; i++) {
+			final int l = sep[groupCount - i - 1], len = r - l;
 			final int[] grp = new int[len];
-			System.arraycopy(sccList, start, grp, 0, len);
-			result[i] = grp;
-			end = start;
+			System.arraycopy(sccList, l, grp, 0, len);
+			res[i] = grp;
+			r = l;
 		}
-		return result;
+		return res;
 	}
 
-	/**
-	 * 閉路を構成する頂点列と辺ID列を保持します。
-	 * {@code vertices[i]} から {@code vertices[(i + 1) % size()]} へ、
-	 * {@code edges[i]} 番の辺で進めます。
-	 */
+	/** 辺 {@code edges[i]} は頂点 {@code vertices[i]} から次の頂点へ進み、最後の辺で先頭に戻ります。 */
 	public record Cycle(int[] vertices, int[] edges) {
-		/**
-		 * 閉路の長さを返します。
-		 *
-		 * @return 頂点数および辺数
-		 */
 		public int size() {
 			return vertices.length;
 		}

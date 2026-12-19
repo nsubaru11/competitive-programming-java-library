@@ -9,7 +9,6 @@ import java.util.function.*;
 import static java.lang.Math.*;
 import static java.util.Arrays.*;
 
-@SuppressWarnings("unused")
 public final class FastPrinter2 implements AutoCloseable {
 	private static final int MAX_INT_DIGITS = 11;
 	private static final int MAX_LONG_DIGITS = 20;

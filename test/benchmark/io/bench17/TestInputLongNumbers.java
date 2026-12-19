@@ -131,7 +131,6 @@ public class TestInputLongNumbers {
 		return sum == checksum;
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastScanner implements AutoCloseable {
 		private static final int DEFAULT_BUFFER_SIZE = 65536;
 		private final InputStream in;

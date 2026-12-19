@@ -6,11 +6,9 @@ import java.util.function.*;
 import lib.ds.*;
 
 /**
- * int値の区間加算と区間和を O(log n) で行う Binary Indexed Tree。get も O(log n) かかる。
- * 添字は0始まり、sum(i) は {@code [0, i]}、sum(i, j) と区間の add は閉区間 {@code [i, j]} を対象とする。
- * 端点が範囲外なら IndexOutOfBoundsException を投げ、{@code i > j} の空区間では sum は0を返し、add は何もしない。
- * set は更新前の値、単一点の add・multiply・affine・apply は更新後の値を返す。affine は {@code 現在値 * m + d}、apply は {@code f(現在値, x)} へ更新する。
- * 要素は int の範囲に収まるものとし、和は long で返す。
+ * Fenwick 木。区間加算・区間和・get は O(log n) です。要素は int に収め、和は long で返します。
+ * sum(i) は [0, i] の和です。逆順なら和は 0 で加算は行いません。範囲外では IndexOutOfBoundsException を投げます。
+ * set は旧値、他の点更新は新値を返します。affine は旧値 × m + d、apply は f(旧値, x) に更新します。
  */
 public final class IntRangeBIT implements IntCollection {
 	public final int size;

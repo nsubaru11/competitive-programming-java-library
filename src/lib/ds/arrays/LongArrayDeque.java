@@ -8,10 +8,8 @@ import lib.ds.*;
 import static java.lang.Math.*;
 
 /**
- * long値の可変長の両端キュー。容量が不足すると内部配列を2倍に拡張する。
- * 添字は先頭を0とし、範囲外では IndexOutOfBoundsException を投げる。
- * 空の removeFirst・removeLast は NoSuchElementException を投げ、OrDefault 系は指定した既定値を返す。
- * set は更新前の値を返し、配列全体を変更するメソッドは自身を返す。
+ * 両端キュー。初期容量は 1 以上の 2 の累乗に切り上げ、不足時に倍増します。先頭が 0 で、範囲外では IndexOutOfBoundsException を投げます。
+ * 空での removeFirst・removeLast は NoSuchElementException を投げ、OrDefault 系は既定値を返します。set は旧値、全体の更新は自身を返します。
  */
 public final class LongArrayDeque implements LongMutableArray {
 	private long[] buf;
@@ -21,9 +19,6 @@ public final class LongArrayDeque implements LongMutableArray {
 		this(16);
 	}
 
-	/**
-	 * 空の deque を構築する。初期容量は1以上の2のべき乗へ切り上げる。
-	 */
 	public LongArrayDeque(final int capacity) {
 		buf = new long[1 << (32 - Integer.numberOfLeadingZeros(capacity - 1))];
 	}

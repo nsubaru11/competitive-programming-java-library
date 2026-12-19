@@ -7,11 +7,9 @@ import lib.ds.*;
 import lib.util.function.*;
 
 /**
- * long値の2次元 Binary Indexed Tree (Fenwick Tree)。点更新と矩形和を O(log h log w) で行う。
- * 座標は0始まりの (行 i, 列 j) とし、sum(i, j) は {@code [0, i] x [0, j]}、sum(i1, j1, i2, j2) は閉矩形 {@code [i1, i2] x [j1, j2]} の和を返す。
- * 座標が範囲外なら IndexOutOfBoundsException を投げ、始点が終点を超える軸があれば0を返す。
- * set は更新前の値、add・multiply・affine・apply は更新後の値を返す。affine は {@code 現在値 * m + d}、apply は {@code f(現在値, x)} へ更新する。
- * 要素と和は long の範囲に収まるものとする。
+ * 2 次元 Fenwick 木。点更新・矩形和は O(log h log w) です。
+ * 0 始まりの (行, 列) で両端を含む矩形を指定します。始点の既定は原点です。逆順の軸があれば和は 0 です。範囲外では IndexOutOfBoundsException を投げます。
+ * set は旧値、他の点更新は新値を返します。affine は旧値 × m + d、apply は f(旧値, x) に更新します。
  */
 public final class LongBIT2D implements LongCollection {
 	public final int h, w, size;

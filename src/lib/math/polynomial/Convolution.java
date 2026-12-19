@@ -3,7 +3,6 @@ package lib.math.polynomial;
 import static java.lang.Math.*;
 import static java.util.Arrays.*;
 
-@SuppressWarnings("unused")
 public final class Convolution {
 	private static final int NTT_MOD1 = 167772161, NTT_MOD2 = 469762049, NTT_MOD3 = 1224736769;
 	private static final long NTT_MOD1_MOD2 = 78812994116517889L, NTT_MOD1_INVERSE_MOD2 = 104391568, NTT_MOD1_MOD2_INVERSE_MOD3 = 721017874;

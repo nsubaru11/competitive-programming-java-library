@@ -4,10 +4,9 @@ import java.util.*;
 import java.util.function.*;
 
 /**
- * 演算・逆演算・単位元を指定する汎用の Binary Indexed Tree (Fenwick Tree)。点更新と区間集計を O(log n) で行う。
- * 添字は0始まり、query は半開区間 {@code [l, r)} の集計結果を返し、{@code l >= r} なら単位元を返す。範囲外では IndexOutOfBoundsException を投げる。
- * operator は結合則と可換性を満たし、inverse はその逆演算とする。
- * set は更新前の値、add・apply は更新後の値を返す。add は operator で合成し、apply は {@code f(現在値, x)} へ更新する。
+ * 可換で結合的な演算、逆演算、単位元を使う Fenwick 木。点更新と集計は O(log n) です。
+ * query(r) は [0, r) を集計します。query(l, r) は {@code l >= r} なら単位元を返します。範囲外では IndexOutOfBoundsException を投げます。
+ * set は旧値、add と apply は新値を返します。add は operator(旧値, v)、apply は f(旧値, x) に更新します。
  */
 @SuppressWarnings("unchecked")
 public final class BIT<T> implements Iterable<T> {

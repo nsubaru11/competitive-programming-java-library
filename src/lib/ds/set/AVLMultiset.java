@@ -6,7 +6,7 @@ import java.util.stream.*;
 
 import static java.lang.Math.*;
 
-@SuppressWarnings({"unused", "unchecked"})
+@SuppressWarnings("unchecked")
 public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 	private final Comparator<? super T> comparator;
 	private Node root;
@@ -140,18 +140,18 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		if (size == 0) return (T[]) new Comparable[0];
 		if (size > Integer.MAX_VALUE)
 			throw new IllegalStateException("Array too large: " + size + " elements (exceeds single-array limit)");
-		final T[] arr = (T[]) Array.newInstance(first.getClass(), (int) size);
+		final T[] a = (T[]) Array.newInstance(first.getClass(), (int) size);
 		int i = 0;
-		for (final T t : this) arr[i++] = t;
-		return arr;
+		for (final T t : this) a[i++] = t;
+		return a;
 	}
 
 	public T[] toUniqueArray() {
 		if (uniqueSize == 0) return (T[]) new Comparable[0];
 		final Iterator<T> it = uniqueIterator();
-		final T[] arr = (T[]) Array.newInstance(first.getClass(), uniqueSize);
-		for (int i = 0; it.hasNext(); i++) arr[i] = it.next();
-		return arr;
+		final T[] a = (T[]) Array.newInstance(first.getClass(), uniqueSize);
+		for (int i = 0; it.hasNext(); i++) a[i] = it.next();
+		return a;
 	}
 
 	public Stream<T> stream() {
@@ -367,30 +367,30 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 
 	public T pollFirst() {
 		if (size == 0) return null;
-		final T temp = first;
+		final T tmp = first;
 		removeByIndex(0, false);
-		return temp;
+		return tmp;
 	}
 
 	public T pollLast() {
 		if (size == 0) return null;
-		final T temp = last;
+		final T tmp = last;
 		removeByIndex(size - 1, false);
-		return temp;
+		return tmp;
 	}
 
 	public T pollFirstAll() {
 		if (size == 0) return null;
-		final T temp = first;
+		final T tmp = first;
 		removeByIndex(0, true);
-		return temp;
+		return tmp;
 	}
 
 	public T pollLastAll() {
 		if (size == 0) return null;
-		final T temp = last;
+		final T tmp = last;
 		removeByIndex(uniqueSize - 1, true);
-		return temp;
+		return tmp;
 	}
 
 	private boolean applyDeltaAndUpdate(final T t, final long delta, final boolean removeAll) {
@@ -505,30 +505,30 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 		private Node removeInternal() {
 			if (left == null) return right;
 			if (right == null) return left;
-			final Node temp;
+			final Node tmp;
 			if (leftHeight() >= rightHeight()) {
-				temp = left.extractMax();
-				if (temp == left) {
-					setLeft(temp.left);
+				tmp = left.extractMax();
+				if (tmp == left) {
+					setLeft(tmp.left);
 				} else {
 					final int bf = left.leftHeight() - left.rightHeight();
 					setLeft(abs(bf) <= 1 ? left : left.rotate(bf));
 				}
 			} else {
-				temp = right.extractMin();
-				if (temp == right) {
-					setRight(temp.right);
+				tmp = right.extractMin();
+				if (tmp == right) {
+					setRight(tmp.right);
 				} else {
 					final int bf = right.leftHeight() - right.rightHeight();
 					setRight(abs(bf) <= 1 ? right : right.rotate(bf));
 				}
 			}
-			temp.parent = parent;
-			temp.setLeft(left);
-			temp.setRight(right);
-			temp.updateNode();
-			final int bf = temp.leftHeight() - temp.rightHeight();
-			return abs(bf) <= 1 ? temp : temp.rotate(bf);
+			tmp.parent = parent;
+			tmp.setLeft(left);
+			tmp.setRight(right);
+			tmp.updateNode();
+			final int bf = tmp.leftHeight() - tmp.rightHeight();
+			return abs(bf) <= 1 ? tmp : tmp.rotate(bf);
 		}
 
 		private Node extractMin() {

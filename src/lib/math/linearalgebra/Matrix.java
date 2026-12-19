@@ -4,10 +4,8 @@ import java.util.*;
 
 import lib.math.number.*;
 
-@SuppressWarnings("unused")
+/** 分数を要素とする m 行 n 列の行列。末尾が _ex の演算は拡大係数行列を扱います。 */
 public final class Matrix {
-	// 行列 -> 分数の2次元配列
-	// m * n次行列
 	private final Fraction[][] matrix;
 	private final int m;
 	private final int n;
@@ -43,7 +41,6 @@ public final class Matrix {
 	}
 
 	private void add(Matrix mat) {
-		// 行列の和
 		if (m != mat.m || n != mat.n) {
 			throw new ArithmeticException("not defined!");
 		}
@@ -55,7 +52,6 @@ public final class Matrix {
 	}
 
 	private void subtract(Matrix mat) {
-		// 行列の差
 		if (m != mat.m || n != mat.n) {
 			throw new ArithmeticException("not defined!");
 		}
@@ -67,7 +63,6 @@ public final class Matrix {
 	}
 
 	private Matrix multiply(Matrix mat) {
-		// 行列の積
 		if (n != mat.m) {
 			throw new ArithmeticException("not defined!");
 		}
@@ -85,7 +80,6 @@ public final class Matrix {
 	}
 
 	private Matrix multiply(Fraction[][] mat) {
-		// 行列の積
 		if (n != mat.length) {
 			throw new ArithmeticException("not defined!");
 		}
@@ -103,7 +97,6 @@ public final class Matrix {
 	}
 
 	private Matrix multiply(Fraction k) {
-		// スカラー倍
 		Matrix kA = new Matrix(new Fraction[m][n]);
 		for (int i = 0; i < m; i++) {
 			for (int j = 0; j < n; j++) {
@@ -114,7 +107,6 @@ public final class Matrix {
 	}
 
 	private Matrix multiply(long k) {
-		// スカラー倍
 		Matrix kA = new Matrix(new Fraction[m][n]);
 		for (int i = 0; i < m; i++) {
 			for (int j = 0; j < n; j++) {
@@ -125,16 +117,14 @@ public final class Matrix {
 	}
 
 	private Matrix pow(int k) {
-		// 行列の累乗
 		Matrix ans = identityMat();
-		for (Matrix temp = new Matrix(matrix); k > 0; temp = temp.multiply(temp), k >>= 1) {
-			if ((k & 1) == 1) ans = ans.multiply(temp);
+		for (Matrix tmp = new Matrix(matrix); k > 0; tmp = tmp.multiply(tmp), k >>= 1) {
+			if ((k & 1) == 1) ans = ans.multiply(tmp);
 		}
 		return ans;
 	}
 
 	private Matrix transpose() {
-		// 転置行列
 		Matrix mat = new Matrix(new Fraction[n][m]);
 		for (int i = 0; i < n; i++) {
 			for (int j = 0; j < m; j++) {
@@ -145,7 +135,6 @@ public final class Matrix {
 	}
 
 	private Fraction det2D() {
-		// 2次の行列式
 		if (m == 2 && n == 2) {
 			Fraction det = matrix[0][0].multiply(matrix[1][1]);
 			determinant = det.subtract(matrix[0][1].multiply(matrix[1][0]));
@@ -156,7 +145,6 @@ public final class Matrix {
 	}
 
 	private Fraction det2D_ex() {
-		// 2次の拡大係数行列の行列式
 		if (m == 2 && n == 3) {
 			Fraction det = matrix[0][0].multiply(matrix[1][1]);
 			determinant = det.subtract(matrix[0][1].multiply(matrix[1][0]));
@@ -167,7 +155,6 @@ public final class Matrix {
 	}
 
 	private Fraction det3D() {
-		// 3次の行列式
 		if (m == 3 && n == 3) {
 			Fraction det = matrix[0][0].multiply(matrix[1][1]).multiply(matrix[2][2]);
 			det = det.add(matrix[0][1].multiply(matrix[1][2]).multiply(matrix[2][0]));
@@ -182,7 +169,6 @@ public final class Matrix {
 	}
 
 	private Fraction det3D_ex() {
-		// 3次の拡大係数行列の行列式
 		if (m == 3 && n == 4) {
 			Fraction det = matrix[0][0].multiply(matrix[1][1]).multiply(matrix[2][2]);
 			det = det.add(matrix[0][1].multiply(matrix[1][2]).multiply(matrix[2][0]));
@@ -197,7 +183,6 @@ public final class Matrix {
 	}
 
 	private Fraction det() {
-		// n次の行列式
 		if (m == n) {
 			if (m == 2) return det2D();
 			if (m == 3) return det3D();
@@ -257,7 +242,6 @@ public final class Matrix {
 	}
 
 	private Matrix inverse2D() {
-		// 2次の逆行列
 		if (m == 2 && n == 2) {
 			Fraction det = det2D();
 			Matrix inverse = new Matrix(new Fraction[2][2]);
@@ -272,7 +256,6 @@ public final class Matrix {
 	}
 
 	private Matrix inverse2D_ex() {
-		// 2次の拡大係数行列の逆行列
 		if (m == 2 && n == 3) {
 			Fraction det = det2D_ex();
 			Matrix inverse = new Matrix(new Fraction[2][2]);
@@ -287,7 +270,6 @@ public final class Matrix {
 	}
 
 	private Matrix inverse() {
-		// n次の逆行列
 		Matrix inverse = identityMat();
 		rank = 0;
 		for (int i = 0; i < n; i++) {
@@ -316,7 +298,6 @@ public final class Matrix {
 	}
 
 	private Matrix inverse_ex() {
-		// n次の拡大係数行列の連立方程式
 		rank = 0;
 		Matrix inverse = identityMat();
 		for (int i = 0; i < n - 1; i++) {
@@ -345,7 +326,6 @@ public final class Matrix {
 	}
 
 	private Fraction[] simultaneousEquation() {
-		// 拡大係数行列の連立方程式
 		rank = 0;
 		Matrix inverse = identityMat();
 		for (int i = 0; i < n - 1; i++) {
@@ -375,16 +355,15 @@ public final class Matrix {
 	}
 
 	private void swapRow(int i, int j) {
-		// 行の入れ替え
 		for (int idx = 0; idx < n; idx++) {
-			Fraction temp = matrix[i][idx];
+			Fraction tmp = matrix[i][idx];
 			matrix[i][idx] = matrix[j][idx];
-			matrix[j][idx] = temp;
+			matrix[j][idx] = tmp;
 		}
 	}
 
 	private void addMultiplyRow(int i, int j, long k, long l) {
-		// 行ｊ を k / l倍して行i に加える
+		// 行 j を k / l倍して行 i に加える
 		Fraction f = new Fraction(k, l);
 		for (int idx = 0; idx < n; idx++) {
 			matrix[i][idx] = matrix[i][idx].add(matrix[j][idx].multiply(f));
@@ -392,14 +371,14 @@ public final class Matrix {
 	}
 
 	private void addMultiplyRow(int i, int j, Fraction f) {
-		// 行ｊ を f 倍して行i に加える
+		// 行 j を f 倍して行 i に加える
 		for (int idx = 0; idx < n; idx++) {
 			matrix[i][idx] = matrix[i][idx].add(matrix[j][idx].multiply(f));
 		}
 	}
 
 	private void multiplyRow(int i, long k, long l) {
-		// 行i を k / l倍
+		// 行 i を k / l倍
 		Fraction f = new Fraction(k, l);
 		for (int idx = 0; idx < n; idx++) {
 			matrix[i][idx] = matrix[i][idx].multiply(f);
@@ -407,7 +386,7 @@ public final class Matrix {
 	}
 
 	private void multiplyRow(int i, Fraction f) {
-		// 行i を f倍
+		// 行 i を f倍
 		for (int idx = 0; idx < n; idx++) {
 			matrix[i][idx] = matrix[i][idx].multiply(f);
 		}

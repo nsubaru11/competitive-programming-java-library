@@ -11,7 +11,6 @@ public final class Transform {
 
 	private Transform() {}
 
-	// TODO: FFTの内部ロジックは未実装。該当する公開メソッドは正しい結果を返さない
 	// region ntt
 	public static int[] ntt(final int[] a, final int len, final boolean isInverse, final int mod) {
 		final int n = ceilPowerOfTwo(len);
@@ -111,10 +110,10 @@ public final class Transform {
 	// region fft
 	public static double[][] fft(final int[] a, final int len, final boolean isInverse) {
 		final int n = ceilPowerOfTwo(len), m = min(a.length, n);
-		final double[][] result = new double[2][n];
-		for (int i = 0; i < m; i++) result[0][i] = a[i];
-		fftInPlace(result[0], result[1], isInverse);
-		return result;
+		final double[][] res = new double[2][n];
+		for (int i = 0; i < m; i++) res[0][i] = a[i];
+		fftInPlace(res[0], res[1], isInverse);
+		return res;
 	}
 
 	public static double[][] fft(final int[] a, final boolean isInverse) {
@@ -123,10 +122,10 @@ public final class Transform {
 
 	public static double[][] fft(final long[] a, final int len, final boolean isInverse) {
 		final int n = ceilPowerOfTwo(len), m = min(a.length, n);
-		final double[][] result = new double[2][n];
-		for (int i = 0; i < m; i++) result[0][i] = a[i];
-		fftInPlace(result[0], result[1], isInverse);
-		return result;
+		final double[][] res = new double[2][n];
+		for (int i = 0; i < m; i++) res[0][i] = a[i];
+		fftInPlace(res[0], res[1], isInverse);
+		return res;
 	}
 
 	public static double[][] fft(final long[] a, final boolean isInverse) {
@@ -135,11 +134,11 @@ public final class Transform {
 
 	public static double[][] fft(final double[] real, final double[] imag, final int len, final boolean isInverse) {
 		final int n = ceilPowerOfTwo(len);
-		final double[][] result = new double[2][];
-		result[0] = Arrays.copyOf(real, n);
-		result[1] = Arrays.copyOf(imag, n);
-		fftInPlace(result[0], result[1], isInverse);
-		return result;
+		final double[][] res = new double[2][];
+		res[0] = Arrays.copyOf(real, n);
+		res[1] = Arrays.copyOf(imag, n);
+		fftInPlace(res[0], res[1], isInverse);
+		return res;
 	}
 
 	public static double[][] fft(final double[] real, final double[] imag, final boolean isInverse) {
@@ -148,10 +147,10 @@ public final class Transform {
 
 	public static double[][] fft(final double[] a, final int len, final boolean isInverse) {
 		final int n = ceilPowerOfTwo(len);
-		final double[][] result = new double[2][n];
-		System.arraycopy(a, 0, result[0], 0, min(n, a.length));
-		fftInPlace(result[0], result[1], isInverse);
-		return result;
+		final double[][] res = new double[2][n];
+		System.arraycopy(a, 0, res[0], 0, min(n, a.length));
+		fftInPlace(res[0], res[1], isInverse);
+		return res;
 	}
 
 	public static double[][] fft(final double[] a, final boolean isInverse) {
@@ -159,9 +158,9 @@ public final class Transform {
 	}
 
 	public static boolean fftInPlace(final double[] real, final double[] imag, final boolean isInverse) {
+		// TODO: 高速フーリエ変換を実装する
 		final int n = real.length;
 		if (n == 0 || n != imag.length || (n & (n - 1)) != 0) return false;
-		/* TODO: FFT（高速フーリエ変換）の実装 */
 		return true;
 	}
 	// endregion

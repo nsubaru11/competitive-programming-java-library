@@ -2,6 +2,7 @@ package lib.ds.trie;
 
 import java.util.*;
 
+/** 共通の接頭辞を辺にまとめたトライ木。 */
 public final class RadixTrie {
 	private final Node root = new Node("", false);
 
@@ -14,17 +15,14 @@ public final class RadixTrie {
 			Node child = cur.children.get(firstChar);
 
 			if (child == null) {
-				// 残り全てを新ノードとして追加
 				cur.children.put(firstChar, new Node(word.substring(pos), true));
 				return;
 			}
 
-			// プレフィックスとのマッチング
 			String prefix = child.prefix;
 			int matchLen = getMatchLength(word, pos, prefix);
 
 			if (matchLen < prefix.length()) {
-				// ノード分割が必要
 				splitNode(cur, child, firstChar, matchLen);
 				child = cur.children.get(firstChar);
 			}
@@ -49,8 +47,7 @@ public final class RadixTrie {
 	}
 
 	private void splitNode(Node parent, Node child, char firstChar, int splitPos) {
-		// 元のノード: "testing" → "test"
-		// 新しい子: "ing"
+		// 例として testing を test と子の ing に分割する
 		String oldPrefix = child.prefix;
 		String newPrefix = oldPrefix.substring(0, splitPos);
 		String remainder = oldPrefix.substring(splitPos);
@@ -58,7 +55,6 @@ public final class RadixTrie {
 		Node newNode = new Node(newPrefix, false);
 		newNode.children.put(remainder.charAt(0), new Node(remainder, child.end));
 
-		// 元の子の children を移動
 		newNode.children.get(remainder.charAt(0)).children = child.children;
 
 		parent.children.put(firstChar, newNode);
@@ -88,7 +84,7 @@ public final class RadixTrie {
 	}
 
 	private static class Node {
-		String prefix; // 圧縮された文字列
+		String prefix;
 		Map<Character, Node> children; // 次の文字 → 子ノード
 		boolean end;
 		int freq;

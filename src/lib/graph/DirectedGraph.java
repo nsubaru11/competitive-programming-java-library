@@ -3,21 +3,12 @@ package lib.graph;
 import static java.util.Arrays.*;
 
 /**
- * 前方スター形式の隣接リストで有向グラフを保持するクラス。
- * <p>
- * 辺は追加順に0始まりの辺IDが割り当てられます。
- * {@link #adjEdgeIds(int)} で取得した辺IDは {@link #to(int)} と {@link #cost(int)} にそのまま渡せます。
+ * 前方スター形式の有向グラフ。m は確保する辺数であり、setAll で読み込む辺数です。
+ * 辺IDは追加順で 0 から始まり、to(e) は終点を返します。degree は入次数と出次数の和で、自己ループを 2 回数えます。
  */
 public final class DirectedGraph extends Graph {
 	final int[] inDegree, outDegree;
 
-	/**
-	 * {@code n} 頂点、{@code m} 辺分の領域を確保します。
-	 * {@code m} は {@code setAll} が読み込む辺数でもあります。
-	 *
-	 * @param n 頂点数
-	 * @param m 入力辺数
-	 */
 	public DirectedGraph(final int n, final int m) {
 		super(n, m, m);
 		inDegree = new int[n];
@@ -30,12 +21,6 @@ public final class DirectedGraph extends Graph {
 		inDegree[v]++;
 	}
 
-	/**
-	 * 指定した辺の終点を返します。
-	 *
-	 * @param e 辺ID
-	 * @return 辺の終点
-	 */
 	public int to(final int e) {
 		return dest[e];
 	}
@@ -48,33 +33,14 @@ public final class DirectedGraph extends Graph {
 		return cost[e];
 	}
 
-	/**
-	 * 指定した頂点の入次数と出次数の合計を返します。
-	 * 自己ループは入次数と出次数にそれぞれ1本ずつ数えます。
-	 *
-	 * @param i 頂点
-	 * @return 入次数と出次数の合計
-	 */
 	public int degree(final int i) {
 		return inDegree[i] + outDegree[i];
 	}
 
-	/**
-	 * 指定した頂点の入次数を返します。
-	 *
-	 * @param i 頂点
-	 * @return 入次数
-	 */
 	public int inDegree(final int i) {
 		return inDegree[i];
 	}
 
-	/**
-	 * 指定した頂点の出次数を返します。
-	 *
-	 * @param i 頂点
-	 * @return 出次数
-	 */
 	public int outDegree(final int i) {
 		return outDegree[i];
 	}

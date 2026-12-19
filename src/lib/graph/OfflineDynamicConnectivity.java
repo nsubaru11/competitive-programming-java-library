@@ -1,9 +1,6 @@
 package lib.graph;
 
-/**
- * オフライン動的連結性。辺の追加・削除と連結クエリを時系列上で処理する。
- */
-@SuppressWarnings("unused")
+/** 辺の追加・削除を伴う連結判定の一括処理。 */
 public final class OfflineDynamicConnectivity {
 	// TODO: 時間セグメント木とRollbackUnionFindによるクエリ処理を実装する
 }

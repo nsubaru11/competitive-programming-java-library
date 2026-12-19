@@ -10,7 +10,6 @@ import java.util.function.*;
 
 import static java.util.Arrays.*;
 
-@SuppressWarnings("unused")
 public final class FastScanner2 implements AutoCloseable {
 	private static final VarHandle LONG_HANDLE = MethodHandles.byteArrayViewVarHandle(long[].class, ByteOrder.LITTLE_ENDIAN);
 	private static final int DEFAULT_BUFFER_SIZE = 1 << 20;

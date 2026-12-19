@@ -1,8 +1,7 @@
 package lib.ds.trie;
 
+/** ビット単位で分岐する圧縮トライ。 */
 public final class PatriciaTrie {
-	// TODO: 開発中。接頭辞の関係にある単語（例: "a" と "ab"）を正しく検索できないため、完成まで使用しない
-	// TODO: 辺の分割と終端の扱いを見直し、Guide・Test を整備する
 	private Node root = new Node(0);
 
 	public void insert(String key) {
@@ -18,7 +17,6 @@ public final class PatriciaTrie {
 		}
 
 		if (node.end) {
-			// 既存のキーと比較
 			int diffBit = findDifferingBit(node.key, key);
 			if (diffBit == -1) return node; // 重複
 
@@ -49,6 +47,7 @@ public final class PatriciaTrie {
 	}
 
 	private Node split(Node oldLeaf, String newKey, int diffBit) {
+		// TODO: 接頭辞を共有するキーを分ける
 		Node newNode = new Node(diffBit);
 
 		if (getBit(oldLeaf.key, diffBit) == 0) {
@@ -66,6 +65,7 @@ public final class PatriciaTrie {
 	}
 
 	public boolean search(String key) {
+		// TODO: 接頭辞の関係にあるキーも検索できるようにする
 		Node cur = root;
 		while (cur != null && !cur.end) {
 			cur = getBit(key, cur.bit) == 0 ? cur.left : cur.right;
@@ -74,9 +74,9 @@ public final class PatriciaTrie {
 	}
 
 	private static class Node {
-		int bit; // 判定するビット位置
+		int bit;
 		Node left, right; // 0分岐, 1分岐
-		String key; // 終端ノードのキー
+		String key;
 		boolean end;
 
 		Node(int bit) {

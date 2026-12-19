@@ -60,7 +60,6 @@ public final class Judge1 {
 		}
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastScanner implements AutoCloseable {
 		private static final int DEFAULT_BUFFER_SIZE = 1 << 20;
 		private final InputStream in;

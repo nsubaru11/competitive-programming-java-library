@@ -16,32 +16,33 @@
 
 - `int[]`、`long[]`、`char[]`に対応します。
 - 2次元配列では指定列を比較キーとして行を並べ替えます。
-- 配列全体に加え、範囲 `[fromIdx, toIdx)` を指定して操作できます。
+- 配列全体に加え、範囲 `[l, r)` を指定して操作できます。
 - `next` / `prev`は配列をインプレースで更新します。時間計算量は $\mathcal{O}(n)$ です。
 
 ## 依存関係
 
 - `lib.math.MathUtils`
+- [`lib.util.ArrayUtils`](../../ds/arrays/ArrayUtilsGuide.md)（要素や行の交換、区間の反転）
 
 ## API
 
 ### 辞書順位置
 
-| メソッド                                        | 戻り値 | 説明                      |
-|-------------------------------------------------|--------|---------------------------|
-| `index(int[]/long[]/char[] arr)`                | `long` | 配列全体の0始まり位置     |
-| `index(arr, int fromIdx, int toIdx)`            | `long` | 指定範囲版                |
-| `index(int[][]/long[][]/char[][] arr, int idx)` | `long` | `idx`列をキーとする行順列 |
-| `index(arr, int idx, int fromIdx, int toIdx)`   | `long` | 2次元範囲版               |
+| メソッド                                      | 戻り値 | 説明                      |
+|-----------------------------------------------|--------|---------------------------|
+| `index(int[]/long[]/char[] a)`                | `long` | 配列全体の0始まり位置     |
+| `index(a, int l, int r)`                      | `long` | 指定範囲版                |
+| `index(int[][]/long[][]/char[][] a, int idx)` | `long` | `idx`列をキーとする行順列 |
+| `index(a, int idx, int l, int r)`             | `long` | 2次元範囲版               |
 
 ### 次・前の順列
 
 | メソッド                             | 戻り値    | 説明                                  |
 |--------------------------------------|-----------|---------------------------------------|
-| `next(int[]/long[]/char[] arr)`      | `boolean` | 次の順列へ変更。存在しなければ`false` |
-| `next(arr, int fromIdx, int toIdx)`  | `boolean` | 指定範囲版                            |
-| `prev(int[]/long[]/char[] arr)`      | `boolean` | 前の順列へ変更。存在しなければ`false` |
-| `prev(arr, int fromIdx, int toIdx)`  | `boolean` | 指定範囲版                            |
+| `next(int[]/long[]/char[] a)`        | `boolean` | 次の順列へ変更。存在しなければ`false` |
+| `next(a, int l, int r)`              | `boolean` | 指定範囲版                            |
+| `prev(int[]/long[]/char[] a)`        | `boolean` | 前の順列へ変更。存在しなければ`false` |
+| `prev(a, int l, int r)`              | `boolean` | 指定範囲版                            |
 | `next/prev(2次元配列, int idx, ...)` | `boolean` | `idx`列をキーとする行順列             |
 
 ## 利用例
@@ -51,7 +52,7 @@
 ## 制約・注意事項
 
 - 全順列を辞書順で列挙する場合、最初に対象範囲を昇順にしておきます。
-- `next` / `prev`は入力配列を直接変更します。
+- `next` / `prev` は入力配列を直接変更して `true` を返します。次・前の順列がないときは配列を変えずに `false` を返します。
 - `index`の途中値と戻り値が`long`に収まる要素数を前提とします。
 - 2次元版は行自体を交換します。
 
@@ -68,3 +69,5 @@
 | **バージョン 1.0** | 2025-10-13 | 初回実装                                   |
 | **バージョン 2.0** | 2026-07-27 | 重複を除いた辞書順indexを追加              |
 | **バージョン 3.0** | 2026-08-01 | プリミティブ2次元配列と範囲指定のAPIを整備 |
+| **バージョン 3.1** | 2026-12-18 | 各操作の共通仕様をクラスの Javadoc に集約  |
+| **バージョン 3.2** | 2026-12-19 | 半開区間の引数名を `l, r` に統一           |

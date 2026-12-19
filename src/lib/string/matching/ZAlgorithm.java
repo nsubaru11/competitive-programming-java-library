@@ -1,17 +1,8 @@
 package lib.string.matching;
 
-/**
- * Z-Algorithm（線形時間文字列マッチング）の実装。
- */
-@SuppressWarnings("unused")
+/** 空でない文字列の Z 配列を線形時間で求めます。z[i] は文字列全体と位置 i からの接尾辞の最長共通接頭辞長です。 */
 public final class ZAlgorithm {
 
-	/**
-	 * Z配列を計算: {@code z[i] = LCP(S, S[i:])}
-	 *
-	 * @param s 探索対象文字列
-	 * @return 各位置の最長共通接頭辞長の配列
-	 */
 	public static int[] getZArray(final String s) {
 		final int len = s.length();
 		final int[] z = new int[len];
@@ -29,12 +20,6 @@ public final class ZAlgorithm {
 		return z;
 	}
 
-	/**
-	 * Z配列を計算: {@code z[i] = LCP(S, S[i:])}
-	 *
-	 * @param s 探索対象文字配列
-	 * @return 各位置の最長共通接頭辞長の配列
-	 */
 	public static int[] getZArray(final char[] s) {
 		final int len = s.length;
 		final int[] z = new int[len];

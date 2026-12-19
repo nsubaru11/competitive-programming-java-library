@@ -10,27 +10,27 @@ public final class QuickSelect {
 	public static int select(int[] a, int k) {
 		int len = a.length;
 		int[] copy = Arrays.copyOf(a, len);
-		int l = 0, r = len - 1;
-		while (l < r) {
-			int pivotIdx = l + rng.nextInt(r - l + 1);
+		int i = 0, j = len - 1;
+		while (i < j) {
+			int pivotIdx = i + rng.nextInt(j - i + 1);
 			int v = copy[pivotIdx];
-			int lt = l, gt = r;
-			int i = l;
-			while (i <= gt) {
-				if (copy[i] < v) swap(copy, lt++, i++);
-				else if (copy[i] > v) swap(copy, i, gt--);
-				else i++;
+			int lt = i, gt = j;
+			int p = i;
+			while (p <= gt) {
+				if (copy[p] < v) swap(copy, lt++, p++);
+				else if (copy[p] > v) swap(copy, p, gt--);
+				else p++;
 			}
-			if (k < lt) r = lt - 1;
-			else if (k > gt) l = gt + 1;
+			if (k < lt) j = lt - 1;
+			else if (k > gt) i = gt + 1;
 			else return v;
 		}
 		return copy[k];
 	}
 
-	private static void swap(int[] arr, int i, int j) {
-		int temp = arr[i];
-		arr[i] = arr[j];
-		arr[j] = temp;
+	private static void swap(int[] a, int i, int j) {
+		int tmp = a[i];
+		a[i] = a[j];
+		a[j] = tmp;
 	}
 }

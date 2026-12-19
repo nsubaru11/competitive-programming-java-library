@@ -3,23 +3,14 @@ package lib.graph.tree;
 import lib.graph.*;
 
 /**
- * 連結な木を保持し、木固有の基本処理を提供する。
- * <p>
- * 直径計算は {@code O(N)}。{@link #diameterCost()} は辺重みが非負であることを前提とする。
+ * 連結な木。diameter は辺数、diameterCost は非負の辺重みの和で直径を求めます。ともに O(n) です。
  */
-@SuppressWarnings("unused")
 public class Tree extends UndirectedGraph {
 
-	/**
-	 * {@code n} 頂点、{@code n - 1} 辺の木を保持する領域を確保する。
-	 */
 	public Tree(final int n) {
 		super(n, n - 1);
 	}
 
-	/**
-	 * 辺数を距離とする木の直径を返す。
-	 */
 	public int diameter() {
 		final int[] qV = new int[n], qL = new int[n], qF = new int[n];
 		for (int head = 0, tail = 1; tail < n; head++) {
@@ -48,9 +39,6 @@ public class Tree extends UndirectedGraph {
 		return qL[n - 1];
 	}
 
-	/**
-	 * 非負の辺重みを持つ木の重み付き直径を返す。
-	 */
 	public long diameterCost() {
 		final int[] qV = new int[n], qF = new int[n];
 		final long[] qL = new long[n];
@@ -102,8 +90,8 @@ public class Tree extends UndirectedGraph {
 		return cost;
 	}
 
-	// TODO: 未完成。常に null を返すため、2回の探索で直径の両端と長さを求める実装を行う
 	public Diameter findDiameter() {
+		// TODO: 木の直径を求める
 		final int[] qV = new int[n], qF = new int[n];
 		final long[] qL = new long[n];
 		int mx = 0;
@@ -138,27 +126,14 @@ public class Tree extends UndirectedGraph {
 		return null;
 	}
 
-	/**
-	 * 直径を構成する頂点列と辺ID列を保持します。
-	 * {@code vertices[i]} から {@code vertices[i + 1]} へ、
-	 * {@code edges[i]} 番の辺で進めます。
-	 */
+	/** 直径上で edges[i] は vertices[i] と vertices[i + 1] を結びます。length は頂点数です。 */
 	public record Diameter(int[] vertices, int[] edges, long cost) {
-		/**
-		 * 直径の長さを返します。
-		 *
-		 * @return 頂点数
-		 */
 		public int length() {
 			return vertices.length;
 		}
 
-		/**
-		 * 直径のコストを返します。
-		 *
-		 * @return 直径を構成する辺のコストの総和
-		 */
 		public long cost() {
+			// TODO: 直径の総コストを返す
 			return vertices.length;
 		}
 	}

@@ -5,19 +5,15 @@ import java.util.function.*;
 import lib.util.function.*;
 
 /**
- * 根付き木をHeavy-Light Decompositionで線形化し、部分木・パスを配列区間に分解する。
- * <p>
- * 構築は {@code O(N)}。{@code enter/exit} はHLD順の部分木区間 {@code [enter(u), exit(u))}、
- * {@code vertexAt} はその逆写像を表す。LCAとパス分解は {@code O(log N)} 個のchain区間を処理する。
+ * 根付き木の重軽分解。構築は O(n)、LCA とパス分解は O(log n) です。
+ * 部分木は HLD 順の [enter(u), exit(u)) に対応し、vertexAt は enter の逆写像、top は重い辺で結んだ列の先頭です。
+ * 区間処理には半開区間を渡します。頂点のパスは両端を含み、辺は深い側の頂点に対応させて LCA を除きます。
+ * パスの集約には結合的かつ可換な op とその単位元 identity を指定します。
  */
-@SuppressWarnings("unused")
 public final class HLD {
 	private final RootedTree tree;
 	private final int[] enter, exit, top, rev;
 
-	/**
-	 * 根付き木のDFS情報を使ってHLD順を構築する。
-	 */
 	public HLD(final RootedTree tree) {
 		tree.ensureBuild();
 		this.tree = tree;
@@ -30,37 +26,22 @@ public final class HLD {
 		hld(root, root, root, 0);
 	}
 
-	/**
-	 * HLD順の位置 {@code i} にある頂点を返す。
-	 */
 	public int vertexAt(final int i) {
 		return rev[i];
 	}
 
-	/**
-	 * 頂点 {@code u} のHLD順の位置を返す。
-	 */
 	public int enter(final int u) {
 		return enter[u];
 	}
 
-	/**
-	 * HLD順で頂点 {@code u} の部分木区間が終わる位置（含まない）を返す。
-	 */
 	public int exit(final int u) {
 		return exit[u];
 	}
 
-	/**
-	 * 頂点 {@code u} が属するheavy chainの先頭を返す。
-	 */
 	public int top(final int u) {
 		return top[u];
 	}
 
-	/**
-	 * 2頂点の最小共通祖先を返す。
-	 */
 	public int lca(int u, int v) {
 		final int[] depth = tree.depth, parent = tree.parent;
 		while (top[u] != top[v]) {
@@ -74,17 +55,13 @@ public final class HLD {
 		return depth[u] < depth[v] ? u : v;
 	}
 
-	/**
-	 * 根からの重み付き距離とLCAから2頂点間の距離を返す。
-	 */
+	/** 辺の重みの和を返します。 */
 	public long distance(final int u, final int v) {
 		final long[] rootDistance = tree.rootDistance;
 		return rootDistance[u] + rootDistance[v] - (rootDistance[lca(u, v)] << 1);
 	}
 
-	/**
-	 * 頂点 {@code u} から {@code k} 個上の祖先を返す。存在しない場合は {@code -1}。
-	 */
+	/** k 辺さかのぼった祖先を返します。存在しなければ -1 です。 */
 	public int kthAncestor(int u, int k) {
 		if (tree.depth[u] < k) return -1;
 		while (true) {
@@ -95,9 +72,7 @@ public final class HLD {
 		}
 	}
 
-	/**
-	 * 頂点 {@code u} から {@code v} へ {@code k} 辺進んだ頂点を返す。パス外なら {@code -1}。
-	 */
+	/** u から v へ k 辺進んだ頂点を返します。パス外なら -1 です。 */
 	public int jump(final int u, final int v, final int k) {
 		final int[] depth = tree.depth;
 		final int lcaDepth = depth[lca(u, v)];
@@ -107,25 +82,16 @@ public final class HLD {
 		else return -1;
 	}
 
-	/**
-	 * 部分木のHLD区間 {@code [enter(u), exit(u))} を処理に渡す。
-	 */
 	public void updateSubtree(final int u, final IntBinaryConsumer action) {
 		action.accept(enter[u], exit[u]);
 	}
 
-	/**
-	 * 論理辺 {@code e} を深い側の頂点位置に対応づけ、その位置を処理に渡す。
-	 */
 	public void updateEdge(final int e, final IntConsumer action) {
 		final int[] dest = tree.dest(), depth = tree.depth;
 		final int u = dest[e << 1], v = dest[e << 1 | 1];
 		action.accept(enter[depth[u] > depth[v] ? u : v]);
 	}
 
-	/**
-	 * 2頂点間のパス上の辺を、LCAを除くHLD区間に分けて処理に渡す。
-	 */
 	public void updateEdge(int u, int v, final IntBinaryConsumer action) {
 		final int[] depth = tree.depth, parent = tree.parent;
 		while (top[u] != top[v]) {
@@ -145,16 +111,10 @@ public final class HLD {
 		if (enter[u] < enter[v]) action.accept(enter[u] + 1, enter[v] + 1);
 	}
 
-	/**
-	 * 頂点 {@code u} のHLD位置を処理に渡す。
-	 */
 	public void updateNode(final int u, final IntConsumer action) {
 		action.accept(enter[u]);
 	}
 
-	/**
-	 * 2頂点間のパス上の頂点を、両端を含むHLD区間に分けて処理に渡す。
-	 */
 	public void updateNode(int u, int v, final IntBinaryConsumer action) {
 		final int[] depth = tree.depth, parent = tree.parent;
 		while (top[u] != top[v]) {
@@ -170,18 +130,10 @@ public final class HLD {
 		else action.accept(enter[v], enter[u] + 1);
 	}
 
-	/**
-	 * 部分木のHLD区間 {@code [enter(u), exit(u))} に問い合わせる。
-	 * 問い合わせ関数は区間端点 {@code (l, r)} を {@code int} で受け取り、集約値を返す。
-	 */
 	public long querySubtree(final int u, final IntBinaryToLongFunction query) {
 		return query.applyAsLong(enter[u], exit[u]);
 	}
 
-	/**
-	 * パス上の辺集約を返す。{@code op} は結合的かつ可換、{@code identity} はその単位元とする。
-	 * 区間問い合わせ {@code query} は半開区間端点 {@code (l, r)} を {@code int} で受け取り、その集約値を返す。
-	 */
 	public long queryEdge(int u, int v, final long identity, final IntBinaryToLongFunction query, final LongBinaryOperator op) {
 		final int[] depth = tree.depth, parent = tree.parent;
 		long res = identity;
@@ -202,10 +154,6 @@ public final class HLD {
 		return enter[u] < enter[v] ? op.applyAsLong(res, query.applyAsLong(enter[u] + 1, enter[v] + 1)) : res;
 	}
 
-	/**
-	 * パス上の頂点集約を返す。{@code op} は結合的かつ可換、{@code identity} はその単位元とする。
-	 * 区間問い合わせ {@code query} は半開区間端点 {@code (l, r)} を {@code int} で受け取り、その集約値を返す。
-	 */
 	public long queryNode(int u, int v, final long identity, final IntBinaryToLongFunction query, final LongBinaryOperator op) {
 		final int[] depth = tree.depth, parent = tree.parent;
 		long res = identity;

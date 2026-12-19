@@ -168,3 +168,4 @@
 | **バージョン 9.0**  | 2026-10-28 | IntCircularArray / LongCircularArray: 添字関数を受け取るコンストラクタを削除し、関数による初期化を setAll に一本化。fill・setAll が自身を返すように変更 |
 | **バージョン 10.0** | 2026-10-29 | IntCircularArray / LongCircularArray: swap・reverse を自身の型を返すようにオーバーライド                                                                |
 | **バージョン 11.0** | 2026-10-29 | IntCircularArray / LongCircularArray: 配列インターフェースを受け取るコンストラクタの引数型を IntCollection / LongCollection へ拡張                      |
+| **バージョン 11.1** | 2026-12-19 | 回転数の符号とリセット条件を Javadoc に集約                                                                                                             |

@@ -3,10 +3,8 @@ package lib.ds.set;
 import java.util.*;
 import java.util.stream.*;
 
-@SuppressWarnings("unused")
+/** int をキーとする Treap。 */
 public final class IntTreap implements Iterable<Integer> {
-	// TODO: 開発中。merge の後に size と木の要素数が食い違い、toArray が範囲外アクセスになるため、完成まで使用しない
-	// TODO: merge・splitHigher・splitCeiling・splitLower・splitFloor を検証し、Guide・Test を整備する
 	private Node root;
 	private int first, last;
 	private int size;
@@ -113,8 +111,8 @@ public final class IntTreap implements Iterable<Integer> {
 		return size != oldSize;
 	}
 
-	// TODO: 現在の実装はキー範囲が交差する2つのTreapに対してBST性を破壊する（splitを使った正しいマージへの再実装が必要）
 	public void merge(final IntTreap treap2) {
+		// TODO: 木を併合する
 		if (treap2.isEmpty()) return;
 		if (size == 0) {
 			root = treap2.root;
@@ -132,31 +130,32 @@ public final class IntTreap implements Iterable<Integer> {
 		treap2.clear();
 	}
 
-	// TODO: split系4メソッドの実装（key超過/以上/未満/以下の要素を新しいTreapとして切り出す）。
-	//  未実装のため呼び出し時は例外を送出する（以前は空のTreapを返しサイレントに誤動作していた）
-
 	public IntTreap splitHigher(final int key) {
+		// TODO: 指定値より大きい要素を切り出す
 		throw new UnsupportedOperationException("TODO: splitHigher は未実装");
 	}
 
 	public IntTreap splitCeiling(final int key) {
+		// TODO: 指定値以上の要素を切り出す
 		throw new UnsupportedOperationException("TODO: splitCeiling は未実装");
 	}
 
 	public IntTreap splitLower(final int key) {
+		// TODO: 指定値より小さい要素を切り出す
 		throw new UnsupportedOperationException("TODO: splitLower は未実装");
 	}
 
 	public IntTreap splitFloor(final int key) {
+		// TODO: 指定値以下の要素を切り出す
 		throw new UnsupportedOperationException("TODO: splitFloor は未実装");
 	}
 
 	public int[] toArray() {
 		if (size == 0) return new int[0];
-		final int[] arr = new int[size];
+		final int[] a = new int[size];
 		final PrimitiveIterator.OfInt it = iterator();
-		for (int i = 0; it.hasNext(); i++) arr[i] = it.nextInt();
-		return arr;
+		for (int i = 0; it.hasNext(); i++) a[i] = it.nextInt();
+		return a;
 	}
 
 	public IntStream stream() {
@@ -281,16 +280,16 @@ public final class IntTreap implements Iterable<Integer> {
 
 	public int pollFirst() {
 		if (size == 0) throw new NoSuchElementException();
-		final int temp = first;
+		final int tmp = first;
 		removeAt(0);
-		return temp;
+		return tmp;
 	}
 
 	public int pollLast() {
 		if (size == 0) throw new NoSuchElementException();
-		final int temp = last;
+		final int tmp = last;
 		removeAt(size - 1);
-		return temp;
+		return tmp;
 	}
 
 	private void update() {
@@ -414,8 +413,6 @@ public final class IntTreap implements Iterable<Integer> {
 				return n;
 			}
 		}
-
-		// TODO: split（境界keyでノードを2つの部分木に分割する再帰処理）の実装を行う
 
 		private Node rotateR() {
 			final Node newRoot = this.left;

@@ -4,21 +4,12 @@ import java.util.function.*;
 
 import lib.math.*;
 
-/**
- * int 配列に対する冪等な区間演算を扱う Sparse Table。
- * <p>
- * 構築は {@code O(N log N)}、非空な半開区間クエリは {@code O(1)}。
- * 演算には結合則と冪等性が必要。
- */
-@SuppressWarnings("unused")
+/** 結合則と冪等性を満たす演算の Sparse Table。入力をコピーして O(n log n) で構築し、空でない区間を O(1) で集計します。 */
 public final class IntSparseTable {
 	private final int[][] table;
 	private final int[] logTable;
 	private final IntBinaryOperator operator;
 
-	/**
-	 * 入力配列をコピーして Sparse Table を構築する。
-	 */
 	public IntSparseTable(final int[] data, final IntBinaryOperator operator) {
 		final int n = data.length, k = MathUtils.floorLog2(n);
 		table = new int[k + 1][];
@@ -35,9 +26,6 @@ public final class IntSparseTable {
 		}
 	}
 
-	/**
-	 * 半開区間 {@code [l, r)} に演算を適用した結果を返す。区間は空でないこと。
-	 */
 	public int query(final int l, final int r) {
 		final int k = logTable[r - l];
 		return operator.applyAsInt(table[k][l], table[k][r - (1 << k)]);

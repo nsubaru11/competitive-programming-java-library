@@ -9,8 +9,9 @@ import lib.sort.*;
 import static java.util.Arrays.*;
 
 /**
- * long配列を座標圧縮した順位の配列。get・走査・toArray は各要素の順位を返す。順位は int で表す。
- * 構築時に入力をコピーする。順位の付け方は RankType で選び（既定は DENSE）、順位は既定で0始まりとする。
+ * 入力をコピーして座標圧縮します。
+ * get・走査・toArray は int の順位を返します。既定は 0 始まりの DENSE、oneBased が true なら 1 始まりです。
+ * rankOfValue・valueOfRank には実在する値・順位を指定します。restore は元の配列、sorted は重複込みの昇順列、ranks はその順位列を返します。
  */
 public final class LongCompressedArray implements IntArray {
 	public final int size, uniqueSize;
@@ -25,9 +26,6 @@ public final class LongCompressedArray implements IntArray {
 		this(a, rankType, false);
 	}
 
-	/**
-	 * oneBased が true なら順位を1始まりにする。
-	 */
 	public LongCompressedArray(final long[] a, final RankType rankType, final boolean oneBased) {
 		size = a.length;
 		compressed = new int[size];
@@ -85,9 +83,6 @@ public final class LongCompressedArray implements IntArray {
 		this(a.toArray(), rankType, false);
 	}
 
-	/**
-	 * oneBased が true なら順位を1始まりにする。
-	 */
 	public LongCompressedArray(final LongCollection a, final RankType rankType, final boolean oneBased) {
 		this(a.toArray(), rankType, oneBased);
 	}
@@ -108,16 +103,10 @@ public final class LongCompressedArray implements IntArray {
 		return compressed[i];
 	}
 
-	/**
-	 * 値 v の順位を返す。v は入力に含まれる値とする。
-	 */
 	public int rankOfValue(final long v) {
 		return ranks[binarySearch(sorted, v)];
 	}
 
-	/**
-	 * 順位 rank を持つ値を返す。rank は実在する順位とする。
-	 */
 	public long valueOfRank(final int rank) {
 		return sorted[binarySearch(ranks, rank)];
 	}
@@ -126,16 +115,10 @@ public final class LongCompressedArray implements IntArray {
 		return binarySearch(sorted, v) >= 0;
 	}
 
-	/**
-	 * 入力に含まれる値 v の個数を返す。
-	 */
 	public int count(final long v) {
 		return ArrayBinarySearch.count(sorted, v);
 	}
 
-	/**
-	 * 圧縮前の値の配列を返す。
-	 */
 	public long[] restore() {
 		final long[] res = new long[size];
 		for (int i = 0; i < size; i++) res[i] = sorted[binarySearch(ranks, compressed[i])];
@@ -146,16 +129,10 @@ public final class LongCompressedArray implements IntArray {
 		return compressed.clone();
 	}
 
-	/**
-	 * 入力を昇順に並べた配列を返す。重複は除かない。
-	 */
 	public long[] sorted() {
 		return sorted.clone();
 	}
 
-	/**
-	 * sorted() の各要素の順位を返す。
-	 */
 	public int[] ranks() {
 		return ranks.clone();
 	}

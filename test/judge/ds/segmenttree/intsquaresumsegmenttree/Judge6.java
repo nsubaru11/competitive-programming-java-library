@@ -332,7 +332,6 @@ public final class Judge6 {
 		}
 	}
 
-	@SuppressWarnings("unused")
 	private static final class IntSquareSumSegmentTree implements Iterable<Integer> {
 		private static final long IDENTITY_LAZY = 1L << 32;
 		private static final int MOD = 998244353;
@@ -560,7 +559,6 @@ public final class Judge6 {
 		}
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastScanner {
 		private static final VarHandle LONG_HANDLE = MethodHandles.byteArrayViewVarHandle(long[].class, ByteOrder.LITTLE_ENDIAN);
 		private final byte[] buffer;
@@ -1065,7 +1063,6 @@ public final class Judge6 {
 
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastPrinter implements AutoCloseable {
 		private static final int MAX_INT_DIGITS = 11;
 		private static final int MAX_LONG_DIGITS = 20;

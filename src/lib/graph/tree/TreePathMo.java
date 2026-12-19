@@ -8,12 +8,9 @@ import static java.lang.Math.*;
 import static java.util.Arrays.*;
 
 /**
- * Euler Tour 上の区間に変換した木上の静的パスクエリを Mo's Algorithm でオフライン処理する。
- * 木の頂点数を {@code N}、クエリ数を {@code Q}、区間移動1回の処理時間を {@code C} とすると、
- * ブロック幅 {@code B} に対する計算量は概ね {@code O(Q log Q + (QB + N^2 / B) C)}、
- * 空間計算量は {@code O(N + Q)}。
+ * 木の静的パスを Euler Tour の区間に変換し、Mo 法で一括処理します。クエリ数 Q は 2²⁰ 以下です。
+ * 頂点数 N、ブロック幅 B、移動単価 C で時間は概ね O(Q log Q + (QB + N²/B)C)、空間は O(N + Q) です。
  */
-@SuppressWarnings("unused")
 public final class TreePathMo {
 	private static final int IDX_BITS = 20;
 	private static final long IDX_MASK = (1L << IDX_BITS) - 1;
@@ -33,9 +30,9 @@ public final class TreePathMo {
 		for (int i = 0; i < q; i++) {
 			int u = from[i], v = to[i];
 			if (eulerTour.enter(u) > eulerTour.enter(v)) {
-				final int temp = u;
+				final int tmp = u;
 				u = v;
-				v = temp;
+				v = tmp;
 			}
 			left[i] = eulerTour.enter(u);
 			right[i] = eulerTour.enter(v) + 1;

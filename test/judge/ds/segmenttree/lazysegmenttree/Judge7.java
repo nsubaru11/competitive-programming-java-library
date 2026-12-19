@@ -367,7 +367,7 @@ public final class Judge7 {
 		}
 	}
 
-	@SuppressWarnings({"unused", "unchecked"})
+	@SuppressWarnings("unchecked")
 	private static final class LazySegmentTree<T> implements Iterable<T> {
 		private final int n, size, log;
 		private final T identity;
@@ -583,7 +583,6 @@ public final class Judge7 {
 		}
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastScanner {
 		private static final VarHandle LONG_HANDLE = MethodHandles.byteArrayViewVarHandle(long[].class, ByteOrder.LITTLE_ENDIAN);
 		private final byte[] buffer;
@@ -1088,7 +1087,6 @@ public final class Judge7 {
 
 	}
 
-	@SuppressWarnings("unused")
 	private static final class FastPrinter implements AutoCloseable {
 		private static final int MAX_INT_DIGITS = 11;
 		private static final int MAX_LONG_DIGITS = 20;

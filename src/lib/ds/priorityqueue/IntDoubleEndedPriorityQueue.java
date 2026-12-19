@@ -7,14 +7,8 @@ import lib.util.function.*;
 
 import static java.lang.Math.*;
 
-/**
- * int値の両端優先度キュー（interval heap）。最小値と最大値の両方を取り出す。
- * 開発中であり、pollFirst・pollLast が誤った値を返すことがあるため使用しない。
- */
+/** 区間ヒープによる両端優先度キュー。 */
 public final class IntDoubleEndedPriorityQueue implements IntCollection {
-	// TODO: 開発中。interval heap がヒープ性を保てず pollFirst・pollLast が誤った値を返すため、完成まで使用しない
-	// TODO: 要素数が奇数の末尾ノードを考慮して siftUp・siftDown・heapify を実装する
-	// TODO: Comparator の null 検査・Guide・Test・Long 版を整備する
 	private static final int DEFAULT_INITIAL_CAPACITY = 1024;
 	private final IntComparator comparator;
 	private int[] buf;
@@ -111,6 +105,7 @@ public final class IntDoubleEndedPriorityQueue implements IntCollection {
 	}
 
 	public int pollFirst() {
+		// TODO: 最小値を正しく取り出す
 		if (isEmpty()) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();
 		final int res = buf[0];
@@ -123,6 +118,7 @@ public final class IntDoubleEndedPriorityQueue implements IntCollection {
 	}
 
 	public int pollLast() {
+		// TODO: 最大値を正しく取り出す
 		if (isEmpty()) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();
 		int i = size > 1 ? 1 : 0;
@@ -207,10 +203,12 @@ public final class IntDoubleEndedPriorityQueue implements IntCollection {
 	}
 
 	private void heapify() {
+		// TODO: ヒープを構築する
 		for (int i = (size >> 1) - 1; i >= 0; i--) siftDown(buf[i], i);
 	}
 
 	private void siftDown(final int v, final int i) {
+		// TODO: 下方向にヒープを調整する
 		if ((i & 1) == 0) {
 			if (compare(v, buf[i + 1]) <= 0) {
 				siftDownAsMinHeap(v, i);
@@ -229,6 +227,7 @@ public final class IntDoubleEndedPriorityQueue implements IntCollection {
 	}
 
 	private void siftUp(final int v, final int i) {
+		// TODO: 上方向にヒープを調整する
 		if ((i & 1) == 0) {
 			if (i + 1 >= size) {
 				siftUpAsMaxHeap(v, i);

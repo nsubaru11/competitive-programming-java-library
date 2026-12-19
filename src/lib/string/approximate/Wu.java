@@ -1,10 +1,6 @@
 package lib.string.approximate;
 
-/**
- * Wu–Manber 法（O(NP)アルゴリズム）による編集距離計算。
- * API は {@link LevenshteinDP} と同形（String / char[] / int[] の各 computeEditDistance、k制限付きオーバーロード）を予定。
- */
-@SuppressWarnings("unused")
+/** Wu 法による編集距離。 */
 public final class Wu {
 	// TODO: WuのO(NP)アルゴリズムによる編集距離計算の実装を行う（LevenshteinDPと同形のAPI）
 }

@@ -159,3 +159,4 @@
 | **バージョン 3.0** | 2026-10-23 | IntArray / LongArray に既定の getOrDefault を追加                                                       |
 | **バージョン 4.0** | 2026-10-24 | IntArray / LongArray に既定の getLast / getLastOrDefault を追加                                         |
 | **バージョン 5.0** | 2026-10-25 | getFirst / getFirstOrDefault と indexOf / lastIndexOf を両インターフェースへ追加                        |
+| **バージョン 5.1** | 2026-12-19 | 範囲外や空のときの動作を Javadoc に集約                                                                 |

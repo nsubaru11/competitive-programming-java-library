@@ -242,3 +242,4 @@ dense ranking に加え、competition ranking と modified competition ranking �
 | **バージョン 9.2**  | 2026-10-27 | IntCompressedArray / LongCompressedArray: toString の空判定を isEmpty に統一                                                                      |
 | **バージョン 10.0** | 2026-10-29 | IntCompressedArray / LongCompressedArray: 配列インターフェースを受け取るコンストラクタの引数型を IntCollection / LongCollection へ拡張            |
 | **バージョン 10.1** | 2026-12-11 | 整列を `Sorter.sort` に変更                                                                                                                       |
+| **バージョン 10.2** | 2026-12-19 | 順位の起点、復元と整列の違いを Javadoc に集約                                                                                                     |

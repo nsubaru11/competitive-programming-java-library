@@ -120,3 +120,5 @@
 | **バージョン 3.3** | 2026-10-27 | IntMutableArray / LongMutableArray: reverse の区間引数名を半開区間の規約に合わせて l / r へ変更        |
 | **バージョン 4.0** | 2026-10-28 | IntMutableArray / LongMutableArray: fill・setAll の既定実装が自身を返すように変更                      |
 | **バージョン 5.0** | 2026-10-29 | IntMutableArray / LongMutableArray: swap・reverse の既定実装が自身を返すように変更                     |
+| **バージョン 5.1** | 2026-12-19 | 更新時の戻り値と演算の引数順を Javadoc に集約                                                          |
+| **バージョン 5.2** | 2026-12-19 | 区間の端点の説明を共通の命名規約に集約                                                                 |

@@ -26,7 +26,7 @@
     - 最悪の場合でも$\mathcal{O}(n+m)$の時間計算量を保証
 - **時間計算量**: $\mathcal{O}(n+m)$、ここでnはテキストの長さ、mはパターンの長さ
 - **空間計算量**: $\mathcal{O}(m)$
-- **状態**: クラスとTODOコメントのみで、公開APIは未実装です。
+- **状態**: 公開 API は未実装です。
 
 ### [BM (Boyer-Moore)](../../../src/lib/string/matching/BM.java)（未実装）
 
@@ -37,7 +37,7 @@
     - 平均的にサブリニア（$\mathcal{O}(n)$未満）の性能を示します。
 - **時間計算量**: $\mathcal{O}(n*m)$（最悪）、平均的には$\mathcal{O}(n/m)$程度
 - **空間計算量**: $\mathcal{O}(k)$、ここでkはアルファベットサイズ
-- **状態**: クラスとTODOコメントのみで、公開APIは未実装です。
+- **状態**: 公開 API は未実装です。
 
 ### [RollingHash](../../../src/lib/string/matching/RollingHash.java)（未実装）
 
@@ -48,13 +48,13 @@
     - 複数のハッシュ関数を使用して衝突確率を低減
 - **時間計算量**: 前処理$\mathcal{O}(n)$、クエリ$\mathcal{O}(1)$
 - **空間計算量**: $\mathcal{O}(n)$
-- **状態**: クラスとTODOコメントのみで、公開APIは未実装です。
+- **状態**: 公開 API は未実装です。
 
 ### [AhoCorasick](../../../src/lib/string/matching/AhoCorasick.java)（未実装）
 
 - **用途**: 複数パターンの同時検索
 - **特徴**: Trie、failure link、出力リンクを組み合わせてテキストを線形走査する予定
-- **状態**: クラスとTODOコメントのみで、公開APIは未実装です。
+- **状態**: 公開 API は未実装です。
 
 ### [ZAlgorithm](../../../src/lib/string/matching/ZAlgorithm.java)
 
@@ -79,7 +79,7 @@
 
 ## 注意事項
 
-- 現在利用可能なのは`ZAlgorithm`のみです。KMP / BM / RollingHash / AhoCorasickはTODO雛形です。
+- 現在利用可能なのは`ZAlgorithm`のみです。KMP / BM / RollingHash / AhoCorasickはひな形です。
 - 実際の使用前にアルゴリズムの特性と制限を理解することが重要です。
 
 ## 利用例・テスト

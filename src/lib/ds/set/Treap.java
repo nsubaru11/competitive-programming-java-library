@@ -4,9 +4,10 @@ import java.lang.reflect.*;
 import java.util.*;
 import java.util.stream.*;
 
-@SuppressWarnings({"unused", "unchecked"})
+/** 乱択優先度を使う二分探索木。 */
+@SuppressWarnings("unchecked")
 public final class Treap<T extends Comparable<T>> implements Iterable<T> {
-	// TODO: 開発中。IntTreap と同じ merge・split 系を実装し、Guide・Test を整備する
+	// TODO: IntTreap と同じ merge・split 系を実装する
 	private final Comparator<? super T> comparator;
 	private Node root;
 	private T first, last;
@@ -122,10 +123,10 @@ public final class Treap<T extends Comparable<T>> implements Iterable<T> {
 
 	public T[] toArray() {
 		if (size == 0) return (T[]) new Comparable[0];
-		final T[] arr = (T[]) Array.newInstance(first.getClass(), size);
+		final T[] a = (T[]) Array.newInstance(first.getClass(), size);
 		int i = 0;
-		for (final T t : this) arr[i++] = t;
-		return arr;
+		for (final T t : this) a[i++] = t;
+		return a;
 	}
 
 	public Stream<T> stream() {
@@ -253,16 +254,16 @@ public final class Treap<T extends Comparable<T>> implements Iterable<T> {
 
 	public T pollFirst() {
 		if (size == 0) return null;
-		final T temp = first;
+		final T tmp = first;
 		removeAt(0);
-		return temp;
+		return tmp;
 	}
 
 	public T pollLast() {
 		if (size == 0) return null;
-		final T temp = last;
+		final T tmp = last;
 		removeAt(size - 1);
-		return temp;
+		return tmp;
 	}
 
 	private void update() {

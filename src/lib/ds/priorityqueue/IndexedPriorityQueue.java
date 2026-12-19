@@ -6,13 +6,12 @@ import java.util.function.*;
 import lib.util.function.*;
 
 /**
- * 添字 {@code 0 <= i < n} に T のコストを対応付ける優先度キュー。Dijkstra 法などで、添字ごとのコストを更新しながら優先されるものから取り出す用途に使う。
- * n は構築時に決め、添字の範囲は検査しない。比較関数を省略すると自然順序（降順を指定した場合は逆順）で比較し、null はコストにしない。Comparator のほか、添字も受け取る ObjIntComparator を指定できる。コストが同順位の添字は、添字の小さい方を先に取り出す。
- * 各添字は「未追加」「キュー内」「取り出し済み」のいずれかの状態を持つ。poll 系と remove で取り出した添字は取り出し済みになり、clear で全添字が未追加に戻る。
- * 空の peek・poll 系は NoSuchElementException を投げ、OrDefault 系は指定した既定値を返す。走査と toString はキュー内のコストを内部配列の順に返す。
- * 内部は4分ヒープ。
- *
- * @param <T> コスト型
+ * 添字 {@code 0 <= i < n} ごとにコストを持つ4分ヒープです。同順位では小さい添字を優先します。
+ * コストは非 null とし、既定では自然順で比較します。配列・コレクションから構築すると走査順に全添字を登録します。
+ * <p>{@code poll}・{@code remove} 後も最後のコストを保持し、{@code clear} で全添字を未追加に戻します。
+ * {@code get} はキュー内、{@code getCost}・{@code hasCost} は取り出し済みも対象です。
+ * <p>対象のない取得・取り出しは {@code NoSuchElementException} を投げ、{@code OrDefault} 版は既定値を返します。
+ * 走査と {@code toString} は内部配列の順です。
  */
 @SuppressWarnings("unchecked")
 public final class IndexedPriorityQueue<T> implements Iterable<T> {
@@ -34,9 +33,6 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		this(n, adapt(comparator));
 	}
 
-	/**
-	 * コストと添字の両方を見る比較関数で構築する。比較関数が 0 を返したときは、添字の小さい方を先に取り出す。
-	 */
 	public IndexedPriorityQueue(final int n, final ObjIntComparator<? super T> comparator) {
 		this.comparator = Objects.requireNonNull(comparator);
 		indexCount = n;
@@ -46,9 +42,6 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		stamp = -1;
 	}
 
-	/**
-	 * costs[i] を添字 i のコストとして、全添字をキューに入れる。
-	 */
 	public IndexedPriorityQueue(final T[] costs) {
 		this(costs, false);
 	}
@@ -67,9 +60,6 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		build();
 	}
 
-	/**
-	 * iterator の j 番目の値を添字 j のコストとして、全添字をキューに入れる。
-	 */
 	public IndexedPriorityQueue(final Collection<? extends T> costs) {
 		this(costs, false);
 	}
@@ -109,16 +99,11 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return (a, i, b, j) -> comparator.compare(a, b);
 	}
 
-	/**
-	 * キュー内にある添字の数を返す。
-	 */
 	public int size() {
 		return size;
 	}
 
-	/**
-	 * 使用できる添字の数 n を返す。
-	 */
+	/** キューの要素数にかかわらず、使用できる添字の総数 n を返します。 */
 	public int indexCount() {
 		return indexCount;
 	}
@@ -127,23 +112,14 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return size == 0;
 	}
 
-	/**
-	 * 添字 i がキュー内にあるか判定する。
-	 */
 	public boolean containsIndex(final int i) {
 		return isActive(i);
 	}
 
-	/**
-	 * 添字 i がキュー内にあるか、取り出し済みか判定する。true なら getCost でコストを取得できる。
-	 */
 	public boolean hasCost(final int i) {
 		return !isUnseen(i);
 	}
 
-	/**
-	 * キュー内にある添字 i のコストを返す。キュー内になければ NoSuchElementException を投げる。
-	 */
 	public T get(final int i) {
 		if (!isActive(i)) throw new NoSuchElementException();
 		return cost[i];
@@ -153,10 +129,6 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return isActive(i) ? cost[i] : defaultValue;
 	}
 
-	/**
-	 * 添字 i が最後に持っていたコストを返す。取り出し済みの添字にも使え、Dijkstra 法の確定距離の取得に使える。
-	 * 未追加の添字では NoSuchElementException を投げる。
-	 */
 	public T getCost(final int i) {
 		if (isUnseen(i)) throw new NoSuchElementException();
 		return cost[i];
@@ -186,9 +158,6 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return isEmpty() ? defaultIndex : peekIndex();
 	}
 
-	/**
-	 * 2番目に優先されるコストを返す。要素数は2以上とする。
-	 */
 	public T peekSecond() {
 		return cost[peekSecondIndex()];
 	}
@@ -197,9 +166,6 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return size < 2 ? defaultValue : peekSecond();
 	}
 
-	/**
-	 * 2番目に優先される添字を返す。要素数は2以上とする。
-	 */
 	public int peekSecondIndex() {
 		if (size < 2) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();
@@ -213,9 +179,7 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return size < 2 ? defaultIndex : peekSecondIndex();
 	}
 
-	/**
-	 * 添字 i のコストを c にする。キュー内になければ c でキューに入れる。キューに入れた場合に true を返す。
-	 */
+	/** コストを設定し、キューに追加した場合だけ true を返します。 */
 	public boolean set(final int i, final T c) {
 		if (!isActive(i)) {
 			append(i, c);
@@ -231,19 +195,14 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return false;
 	}
 
-	/**
-	 * 添字 i がキュー内になければ c でキューに入れて true を返す。キュー内なら何もせず false を返す。取り出し済みの添字も入れ直す。
-	 */
+	/** キュー内なら変更せず false、そうでなければ追加して true を返します。 */
 	public boolean add(final int i, final T c) {
 		if (isActive(i)) return false;
 		append(i, c);
 		return true;
 	}
 
-	/**
-	 * c が添字 i の現在のコストより優先される場合だけ更新し、未追加の添字はキューに入れる。更新した場合に true を返す。
-	 * 取り出し済みの添字は入れ直さずに false を返す。
-	 */
+	/** 未追加か、優先度が上がる場合に更新して true を返します。取り出し済みなら更新しません。 */
 	public boolean relax(final int i, final T c) {
 		if (isRemoved(i)) return false;
 		if (!isActive(i)) {
@@ -284,9 +243,7 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return isEmpty() ? defaultIndex : pollIndex();
 	}
 
-	/**
-	 * 最優先の添字のコストを c に置き換え、置き換える前のコストを返す。poll と set を続けて呼ぶより速い。
-	 */
+	/** 先頭の添字のコストを置き換え、元のコストを返します。 */
 	public T replaceTop(final T c) {
 		if (isEmpty()) throw new NoSuchElementException();
 		if (unsortedCount > 0) ensureHeapProperty();
@@ -297,9 +254,6 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return old;
 	}
 
-	/**
-	 * 添字 i がキュー内にあれば取り出し済みにして true、なければ false を返す。
-	 */
 	public boolean remove(final int i) {
 		if (!isActive(i)) return false;
 		if (position[i] >= size - unsortedCount) {
@@ -317,9 +271,6 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return true;
 	}
 
-	/**
-	 * 全添字の状態を消去し、全添字をコスト c でキューに入れる。
-	 */
 	public IndexedPriorityQueue<T> fill(final T c) {
 		clear();
 		Arrays.fill(cost, c);
@@ -327,9 +278,7 @@ public final class IndexedPriorityQueue<T> implements Iterable<T> {
 		return this;
 	}
 
-	/**
-	 * 全添字の状態を消去し、{@code init(i)} を添字 i のコストとして全添字をキューに入れる。
-	 */
+	/** 全添字を {@code init(i)} のコストで登録し直します。 */
 	public IndexedPriorityQueue<T> setAll(final IntFunction<? extends T> init) {
 		clear();
 		for (int i = 0; i < indexCount; i++) cost[i] = init.apply(i);

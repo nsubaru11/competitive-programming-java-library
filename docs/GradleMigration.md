@@ -31,15 +31,15 @@
 
 ## 2. 採用ツール
 
-| ツール                                         | 用途                     | 備考                                                                          |
-|------------------------------------------------|--------------------------|-------------------------------------------------------------------------------|
+| ツール                                         | 用途                     | 備考                                                                                          |
+|------------------------------------------------|--------------------------|-----------------------------------------------------------------------------------------------|
 | Gradle Wrapper（`gradlew`）                    | ビルド・テスト実行       | [Wrapper の設定](../gradle/wrapper/gradle-wrapper.properties)で指定したバージョンを使います。 |
-| Kotlin DSL（`build.gradle.kts`）               | ビルド定義               | IntelliJ の補完が効きます。                                                   |
-| Version Catalog（`gradle/libs.versions.toml`） | 依存バージョンの一元管理 | Dependabot の更新対象にします。                                               |
-| JUnit Jupiter（JUnit BOM）                     | 単体テスト               | 書き方は JUnit 5 系と同じ                                                     |
-| JaCoCo（Gradle 標準プラグイン）                | 網羅率レポート           | [Version Catalog](../gradle/libs.versions.toml) でバージョンを指定します。 |
-| JMH（`me.champeau.jmh` プラグイン）            | マイクロベンチマーク     | CI では実行しません。                                                         |
-| `gradle/actions/setup-gradle`                  | CI                       | Action は SHA で固定します（Dependabot の既存方針）。                         |
+| Kotlin DSL（`build.gradle.kts`）               | ビルド定義               | IntelliJ の補完が効きます。                                                                   |
+| Version Catalog（`gradle/libs.versions.toml`） | 依存バージョンの一元管理 | Dependabot の更新対象にします。                                                               |
+| JUnit Jupiter（JUnit BOM）                     | 単体テスト               | 書き方は JUnit 5 系と同じ                                                                     |
+| JaCoCo（Gradle 標準プラグイン）                | 網羅率レポート           | [Version Catalog](../gradle/libs.versions.toml) でバージョンを指定します。                    |
+| JMH（`me.champeau.jmh` プラグイン）            | マイクロベンチマーク     | CI では実行しません。                                                                         |
+| `gradle/actions/setup-gradle`                  | CI                       | Action は SHA で固定します（Dependabot の既存方針）。                                         |
 
 AssertJ と jqwik は当面導入しません。JUnit の `Assertions` とシード固定の乱数照合で不足した時点で検討します。
 

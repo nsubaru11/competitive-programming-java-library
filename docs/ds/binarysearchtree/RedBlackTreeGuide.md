@@ -1,6 +1,6 @@
 # RedBlackTree 利用ガイド（未実装）
 
-> 赤黒木を実装するためのTODO雛形です。
+> 赤黒木を実装するためのひな形です。
 
 [← README: Binary Search Tree](./README.md) · ソース: [RedBlackTree.java](../../../src/lib/ds/set/RedBlackTree.java)
 
@@ -15,7 +15,7 @@
 ## 特徴
 
 - `AVLSet`と同形の順序付き集合APIを予定
-- 現在はクラス宣言とTODOコメントのみ
+- 公開 API は未実装です。
 
 ## 依存関係
 
