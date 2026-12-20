@@ -1,59 +1,35 @@
 package lib.sort;
 
-/**
- * 選択ソートで配列を昇順に並べ替えます。安定ソートではありません。
- */
-@SuppressWarnings("unused")
+/** 選択ソート。安定ソートではありません。 */
 public final class SelectionSort {
 	private SelectionSort() {}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。残りの最小値を、先頭から順に置きます。
-	 */
 	public static void sort(final int[] a) {
 		final int n = a.length;
 		for (int i = 0; i < n; i++) {
-			int min = a[i];
-			int minIdx = i;
-			for (int j = i + 1; j < n; j++) {
-				if (min > a[j]) {
-					min = a[j];
-					minIdx = j;
-				}
-			}
-			swap(a, i, minIdx);
+			int mnIdx = i;
+			for (int j = i + 1; j < n; j++) if (a[j] < a[mnIdx]) mnIdx = j;
+			swap(a, i, mnIdx);
 		}
 	}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。残りの最小値と最大値を、両端に同時に置きます。
-	 */
+	/** 残りの最小値と最大値を、両端に同時に置きます。 */
 	public static void doubleEndedSort(final int[] a) {
-		int l = 0;
-		int r = a.length;
+		int l = 0, r = a.length;
 		while (l < r) {
-			int min = a[l];
-			int minIdx = l;
-			int max = a[l];
-			int maxIdx = l;
+			int mnIdx = l, mxIdx = l;
 			for (int i = l + 1; i < r; i++) {
-				if (a[i] < min) {
-					min = a[i];
-					minIdx = i;
-				}
-				if (a[i] > max) {
-					max = a[i];
-					maxIdx = i;
-				}
+				if (a[i] < a[mnIdx]) mnIdx = i;
+				if (a[i] > a[mxIdx]) mxIdx = i;
 			}
-			if (l == maxIdx && r - 1 == minIdx) {
+			if (l == mxIdx && r - 1 == mnIdx) {
 				swap(a, l, r - 1);
-			} else if (l == maxIdx) {
-				swap(a, r - 1, maxIdx);
-				swap(a, l, minIdx);
+			} else if (l == mxIdx) {
+				swap(a, r - 1, mxIdx);
+				swap(a, l, mnIdx);
 			} else {
-				swap(a, l, minIdx);
-				swap(a, r - 1, maxIdx);
+				swap(a, l, mnIdx);
+				swap(a, r - 1, mxIdx);
 			}
 			l++;
 			r--;

@@ -1,28 +1,20 @@
 package lib.sort;
 
-/**
- * バブルソートで配列を昇順に並べ替えます。安定ソートです。
- */
-@SuppressWarnings("unused")
+/** バブルソート。安定ソートです。最後に交換した位置より後ろは、以降の走査から外します。 */
 public final class BubbleSort {
 	private BubbleSort() {}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。最後に交換した位置より後ろは、以降の走査から外します。
-	 */
 	public static void sort(final int[] a) {
 		final int n = a.length;
 		for (int i = 0, r = n; i < n; i++) {
-			boolean sorted = true;
 			int last = 0;
 			for (int j = 1; j < r; j++) {
 				if (a[j - 1] > a[j]) {
 					last = j;
 					swap(a, j - 1, j);
-					sorted = false;
 				}
 			}
-			if (sorted) break;
+			if (last == 0) break;
 			r = last;
 		}
 	}

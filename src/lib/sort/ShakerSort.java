@@ -1,20 +1,13 @@
 package lib.sort;
 
-/**
- * シェイカーソート（双方向のバブルソート）で配列を昇順に並べ替えます。安定ソートです。
- */
-@SuppressWarnings("unused")
+/** シェイカーソート（双方向のバブルソート）。安定ソートです。 */
 public final class ShakerSort {
 	private ShakerSort() {}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。
-	 */
 	public static void sort(final int[] a) {
 		final int n = a.length;
 		int l = 0, r = n; // 位置が確定していない範囲 [l, r)
 		for (int i = 0; i < n; i++) {
-			// 正順
 			boolean sorted = true;
 			int last = 0;
 			for (int j = l + 1; j < r; j++) {
@@ -25,8 +18,6 @@ public final class ShakerSort {
 				}
 			}
 			if (sorted) break;
-
-			// 逆順
 			sorted = true;
 			r = last;
 			last = 0;

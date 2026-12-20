@@ -75,21 +75,15 @@ final class InsertionSortTest extends SortContract {
 		final int[] isorted = Arrays.stream(sorted).mapToInt(Math::toIntExact).toArray();
 
 		final long[] b = a.clone();
-		assertEquals(expected, InsertionSort.inversionCount(b, l, r), at);
-		assertArrayEquals(a, b, at);
 		assertEquals(expected, InsertionSort.sortAndCount(b, l, r), at);
 		assertArrayEquals(sorted, b, at);
 
 		final int[] ib = ia.clone();
-		assertEquals(expected, InsertionSort.inversionCount(ib, l, r), at);
-		assertArrayEquals(ia, ib, at);
 		assertEquals(expected, InsertionSort.sortAndCount(ib, l, r), at);
 		assertArrayEquals(isorted, ib, at);
 
 		long all = 0;
 		for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (a[i] > a[j]) all++;
-		assertEquals(all, InsertionSort.inversionCount(a), at);
-		assertEquals(all, InsertionSort.inversionCount(ia), at);
 		assertEquals(all, InsertionSort.sortAndCount(a.clone()), at);
 		assertEquals(all, InsertionSort.sortAndCount(ia.clone()), at);
 	}
@@ -97,12 +91,10 @@ final class InsertionSortTest extends SortContract {
 	@Test
 	void wholeArrayCounts() {
 		final int[] a = {2, 5, 8, 1, 3, 9};
-		assertEquals(5, InsertionSort.inversionCount(a));
 		assertEquals(5, InsertionSort.sortAndCount(a));
 		assertArrayEquals(new int[]{1, 2, 3, 5, 8, 9}, a);
 
 		final long[] b = {2, 5, 8, 1, 3, 9};
-		assertEquals(5, InsertionSort.inversionCount(b));
 		assertEquals(5, InsertionSort.sortAndCount(b));
 		assertArrayEquals(new long[]{1, 2, 3, 5, 8, 9}, b);
 	}
@@ -112,7 +104,7 @@ final class InsertionSortTest extends SortContract {
 		final Random random = new Random(info.getCurrentRepetition());
 		final LinkedSortSupport c = LinkedSortSupport.of(random, 1 + random.nextInt(5), 60, true, false);
 		final int[][] a = c.ints();
-		InsertionSort.sort(a, c.l(), c.r());
+		InsertionSort.sortLinked(a, c.l(), c.r());
 		assertArrayEquals(c.expectedInts(), a, c.message());
 	}
 
@@ -121,18 +113,18 @@ final class InsertionSortTest extends SortContract {
 		final Random random = new Random(1000 + info.getCurrentRepetition());
 		final LinkedSortSupport c = LinkedSortSupport.of(random, 1 + random.nextInt(5), 60, false, false);
 		final long[][] a = c.longs();
-		InsertionSort.sort(a, c.l(), c.r());
+		InsertionSort.sortLinked(a, c.l(), c.r());
 		assertArrayEquals(c.expected(), a, c.message());
 	}
 
 	@Test
-	void linkedSortComparesRowsInOrder() {
+	void linkedSortComparesArraysInOrder() {
 		final int[][] a = {{2, 1, 2, 1, 2}, {9, 8, 7, 6, 5}, {0, 0, 0, 0, 0}};
-		InsertionSort.sort(a);
+		InsertionSort.sortLinked(a);
 		assertArrayEquals(new int[][]{{1, 1, 2, 2, 2}, {6, 8, 5, 7, 9}, {0, 0, 0, 0, 0}}, a);
 
 		final long[][] b = {{1, 1, 1}, {3, 1, 2}};
-		InsertionSort.sort(b, 1, 3);
+		InsertionSort.sortLinked(b, 1, 3);
 		assertArrayEquals(new long[][]{{1, 1, 1}, {3, 1, 2}}, b);
 	}
 }

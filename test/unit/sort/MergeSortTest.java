@@ -6,6 +6,7 @@ import java.util.function.*;
 import org.junit.jupiter.api.*;
 
 import lib.sort.*;
+import lib.util.function.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,6 +16,13 @@ final class MergeSortTest extends SortContract {
 		return Map.ofEntries(
 				Map.entry("sort(int[])", (Consumer<int[]>) MergeSort::sort),
 				Map.entry("sort(int[], l, r)", (Consumer<int[]>) a -> MergeSort.sort(a, 0, a.length)),
+				Map.entry("sort(int[], c)", (Consumer<int[]>) a -> MergeSort.sort(a, IntComparator.naturalOrder())),
+				Map.entry("sort(int[], l, r, c)", (Consumer<int[]>) a -> MergeSort.sort(a, 0, a.length, IntComparator.naturalOrder())),
+				Map.entry("sort(long[], c)", (Consumer<int[]>) a -> {
+					final long[] b = Arrays.stream(a).asLongStream().toArray();
+					MergeSort.sort(b, LongComparator.naturalOrder());
+					for (int i = 0; i < a.length; i++) a[i] = (int) b[i];
+				}),
 				Map.entry("sort(long[])", (Consumer<int[]>) a -> {
 					final long[] b = Arrays.stream(a).asLongStream().toArray();
 					MergeSort.sort(b);
@@ -32,6 +40,30 @@ final class MergeSortTest extends SortContract {
 		final long[] b = {9, 3, 1, 2, 0};
 		MergeSort.sort(b, 1, 4);
 		assertArrayEquals(new long[]{9, 1, 2, 3, 0}, b);
+	}
+
+	/**
+	 * 比較関数の結果が同じ要素が元の順序のままであることと、範囲の外を変えないことを検査する。
+	 */
+	@RepeatedTest(100)
+	void comparatorSortIsStableAndKeepsOutside(final RepetitionInfo info) {
+		final Random random = new Random(5000 + info.getCurrentRepetition());
+		final int n = random.nextInt(1, 300), l = random.nextInt(n + 1), r = l + random.nextInt(n - l + 1);
+		final int[] a = random.ints(n, -50, 50).toArray();
+		final IntComparator byLowBits = (x, y) -> Integer.compare(x & 3, y & 3);
+
+		final Integer[] boxed = Arrays.stream(a, l, r).boxed().toArray(Integer[]::new);
+		Arrays.sort(boxed, byLowBits::compare);
+		final int[] expected = a.clone();
+		for (int i = l; i < r; i++) expected[i] = boxed[i - l];
+		final int[] actual = a.clone();
+		MergeSort.sort(actual, l, r, byLowBits);
+		assertArrayEquals(expected, actual, "n=" + n + " [" + l + ", " + r + ")");
+
+		final LongComparator longByLowBits = (x, y) -> Integer.compare((int) x & 3, (int) y & 3);
+		final long[] la = Arrays.stream(a).asLongStream().toArray();
+		MergeSort.sort(la, l, r, longByLowBits);
+		assertArrayEquals(Arrays.stream(expected).asLongStream().toArray(), la, "long n=" + n + " [" + l + ", " + r + ")");
 	}
 
 	/**
@@ -108,7 +140,7 @@ final class MergeSortTest extends SortContract {
 		final Random random = new Random(info.getCurrentRepetition());
 		final LinkedSortSupport c = LinkedSortSupport.of(random, 1 + random.nextInt(5), 600, true, false);
 		final int[][] a = c.ints();
-		MergeSort.sort(a, c.l(), c.r());
+		MergeSort.sortLinked(a, c.l(), c.r());
 		assertArrayEquals(c.expectedInts(), a, c.message());
 	}
 
@@ -117,18 +149,18 @@ final class MergeSortTest extends SortContract {
 		final Random random = new Random(1000 + info.getCurrentRepetition());
 		final LinkedSortSupport c = LinkedSortSupport.of(random, 1 + random.nextInt(5), 600, false, false);
 		final long[][] a = c.longs();
-		MergeSort.sort(a, c.l(), c.r());
+		MergeSort.sortLinked(a, c.l(), c.r());
 		assertArrayEquals(c.expected(), a, c.message());
 	}
 
 	@Test
-	void linkedSortComparesRowsInOrder() {
+	void linkedSortComparesArraysInOrder() {
 		final int[][] a = {{2, 1, 2, 1, 2}, {9, 8, 7, 6, 5}, {0, 0, 0, 0, 0}};
-		MergeSort.sort(a);
+		MergeSort.sortLinked(a);
 		assertArrayEquals(new int[][]{{1, 1, 2, 2, 2}, {6, 8, 5, 7, 9}, {0, 0, 0, 0, 0}}, a);
 
 		final long[][] b = {{1, 1, 1}, {3, 1, 2}};
-		MergeSort.sort(b, 1, 3);
+		MergeSort.sortLinked(b, 1, 3);
 		assertArrayEquals(new long[][]{{1, 1, 1}, {3, 1, 2}}, b);
 	}
 }

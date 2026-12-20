@@ -22,6 +22,12 @@ public final class SorterExample {
 		System.out.println(Arrays.toString(d));
 		System.out.println();
 
+		// 比較関数を渡した並べ替え（絶対値の昇順。同じ絶対値は元の順序のまま）
+		int[] e = {3, -1, -3, 2, 1};
+		Sorter.sort(e, (u, v) -> Integer.compare(Math.abs(u), Math.abs(v)));
+		System.out.println(Arrays.toString(e));
+		System.out.println();
+
 		// char 配列の昇順ソート
 		char[] t = "sorter".toCharArray();
 		Sorter.sort(t);
@@ -30,15 +36,28 @@ public final class SorterExample {
 
 		// 連動ソート（x の昇順、同じなら y の昇順に、2つの配列を一緒に並べ替える）
 		int[] x = {3, 1, 3, 1}, y = {9, 8, 7, 6};
-		Sorter.sort(x, y);
+		Sorter.sortLinked(x, y);
 		System.out.println(Arrays.toString(x));
 		System.out.println(Arrays.toString(y));
 		System.out.println();
 
-		// 連動ソート（行を連動させる。a[k][i] の列 i を、0行目、1行目の順に比べる）
-		long[][] rows = {{2, 1, 2, 1}, {9, 8, 7, 6}, {0, 1, 2, 3}};
-		Sorter.sort(rows);
-		System.out.println(Arrays.deepToString(rows));
+		// 連動ソート（3本以上。a[k][i] の位置 i を、a[0]、a[1]、… の順に比べ、全配列を一緒に動かす）
+		long[][] arrays = {{2, 1, 2, 1}, {9, 8, 7, 6}, {0, 1, 2, 3}};
+		Sorter.sortLinked(arrays);
+		System.out.println(Arrays.deepToString(arrays));
+		System.out.println();
+
+		// 連動ソート（比較関数に並べ替え前の位置 i と j を渡す。p の降順、同じなら q の昇順）
+		int[] p = {3, 1, 3, 1}, q = {9, 8, 7, 6};
+		Sorter.sortLinked(p, q, (i, j) -> p[i] != p[j] ? Integer.compare(p[j], p[i]) : Integer.compare(q[i], q[j]));
+		System.out.println(Arrays.toString(p));
+		System.out.println(Arrays.toString(q));
+		System.out.println();
+
+		// 昇順になる添字（同じ値は添字の昇順）と、その順に並べた配列
+		int[] order = Sorter.argsort(a);
+		System.out.println(Arrays.toString(order));
+		System.out.println(Arrays.toString(Sorter.permute(a, order)));
 		System.out.println();
 
 		// 判定

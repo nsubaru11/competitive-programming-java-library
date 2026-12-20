@@ -2,32 +2,17 @@ package lib.sort;
 
 import java.util.*;
 
-/**
- * Radix Sort。int / long 配列を固定基数の複数パスで線形時間ソートする。
- */
-@SuppressWarnings("unused")
+/** 基数ソート。int / long 配列を固定基数の複数パスで線形時間で並べ替えます。要素数が少ないとき（int は64以下、long は128以下）は {@link Arrays#sort} を使います。 */
 public final class RadixSort {
-	static final int INT_THRESHOLD = 1024;
-	private static final int LONG_THRESHOLD = 512;
+	static final int INT_THRESHOLD = 64;
+	private static final int LONG_THRESHOLD = 128;
 
 	private RadixSort() {}
 
-	/**
-	 * int 配列を昇順に整列する。
-	 *
-	 * @param a 整列する配列
-	 */
 	public static void sort(final int[] a) {
 		sort(a, 0, a.length);
 	}
 
-	/**
-	 * int 配列の半開区間 {@code [l, r)} を昇順に整列する。要素数が1024以下の場合は {@link Arrays#sort(int[], int, int)} を使う。
-	 *
-	 * @param a 整列する配列
-	 * @param l 区間の左端（含む）
-	 * @param r 区間の右端（含まない）
-	 */
 	public static void sort(final int[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
 		final int n = r - l;
@@ -94,22 +79,10 @@ public final class RadixSort {
 		if (src != a) System.arraycopy(src, 0, a, l, n);
 	}
 
-	/**
-	 * long 配列を昇順に整列する。
-	 *
-	 * @param a 整列する配列
-	 */
 	public static void sort(final long[] a) {
 		sort(a, 0, a.length);
 	}
 
-	/**
-	 * long 配列の半開区間 {@code [l, r)} を昇順に整列する。要素数が512以下の場合は {@link Arrays#sort(long[], int, int)} を使う。
-	 *
-	 * @param a 整列する配列
-	 * @param l 区間の左端（含む）
-	 * @param r 区間の右端（含まない）
-	 */
 	public static void sort(final long[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
 		final int n = r - l;
@@ -121,9 +94,9 @@ public final class RadixSort {
 		while (sortedEnd < r && a[sortedEnd - 1] <= a[sortedEnd]) sortedEnd++;
 		if (sortedEnd == r) return;
 
-		final int[][] count = new int[8][256];
-		final int[] c0 = count[0], c1 = count[1], c2 = count[2], c3 = count[3];
-		final int[] c4 = count[4], c5 = count[5], c6 = count[6], c7 = count[7];
+		final int[][] cnts = new int[8][256];
+		final int[] c0 = cnts[0], c1 = cnts[1], c2 = cnts[2], c3 = cnts[3];
+		final int[] c4 = cnts[4], c5 = cnts[5], c6 = cnts[6], c7 = cnts[7];
 		for (int i = l; i < r; i++) {
 			final long v = a[i];
 			final int low = (int) v, high = (int) (v >>> 32);
@@ -141,7 +114,7 @@ public final class RadixSort {
 		int from = l;
 		for (int d = 0; d < 8; d++) {
 			final int shift = d << 3;
-			final int[] pos = count[d];
+			final int[] pos = cnts[d];
 			if (pos[(int) (src[from] >>> shift) & 255] == n) continue;
 			toStartIndexes(pos, d == 7 ? 128 : 0, l - from);
 			for (int i = from, end = from + n; i < end; i++) {
@@ -156,13 +129,11 @@ public final class RadixSort {
 		if (src != a) System.arraycopy(src, 0, a, l, n);
 	}
 
-	/**
-	 * 桁ごとの個数を、first の桁から順に offset から並べたときの開始位置に置き換える。
-	 */
-	private static void toStartIndexes(final int[] count, final int first, final int offset) {
+	/** 桁ごとの個数を、first の桁から順に offset から並べたときの開始位置に置き換えます。 */
+	private static void toStartIndexes(final int[] cnts, final int first, final int offset) {
 		for (int i = 0, sum = offset; i < 256; i++) {
-			final int digit = (first + i) & 255, c = count[digit];
-			count[digit] = sum;
+			final int digit = (first + i) & 255, c = cnts[digit];
+			cnts[digit] = sum;
 			sum += c;
 		}
 	}

@@ -30,16 +30,16 @@
 
 実装状況と実装予定の一覧を 2026-12-19 に更新しました。冒頭の件数は監査時点の記録です。
 
-| クラス                                                                                                                 | 状態                                                           | 影響                                                               |
-|------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|--------------------------------------------------------------------|
-| [`Transform`](../src/lib/math/polynomial/Transform.java)・[`Convolution`](../src/lib/math/polynomial/Convolution.java) | `fftInPlace` は長さを検査するだけで変換しません。              | `fft` と `convolveFft` は正しい結果を返しません。                  |
-| [`DivideConquer`](../src/lib/util/DivideConquer.java)                                                                  | `inversionCount`のループ本体が空                               | 入力にかかわらず`0`を返します。                                    |
-| [`IntTreap`](ds/binarysearchtree/README.md)                                                                            | 併合時の木の順序と要素数に問題があり、分割は未実装です。       | 併合後の配列化に失敗することがあります。                           |
-| [`Sorter`](../src/lib/sort/Sorter.java)                                                                                | `argsort`、`permute`、`sortedDistinct`、`minSwapCount`が未実装 | 未実装のメソッドは`UnsupportedOperationException`を投げます。      |
-| [`Tree`](graph/tree/README.md)                                                                                         | 直径の経路復元とコスト取得が未完成です。                       | `findDiameter()` は `null`、`Diameter.cost()` は頂点数を返します。 |
-| [`IntDoubleEndedPriorityQueue`](ds/priorityqueue/README.md)                                                            | 区間ヒープの順序が崩れる場合があります。                       | `pollFirst` と `pollLast` の戻り値に影響します。                   |
-| [`PatriciaTrie`](ds/trie/README.md)                                                                                    | 一方のキーが他方の接頭辞になる場合の処理が不完全です。         | 登録済みのキーを検索できない場合があります。                       |
-| [`GeometryUtils`](math/geometryutils/GeometryUtilsGuide.md)                                                            | 3 次元の交差・包含判定に誤りがあります。                       | `crossLine3D`、`crossRect3D`、`containsPointTri` が対象です。      |
+| クラス                                                                                                                 | 状態                                                     | 影響                                                               |
+|------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|--------------------------------------------------------------------|
+| [`Transform`](../src/lib/math/polynomial/Transform.java)・[`Convolution`](../src/lib/math/polynomial/Convolution.java) | `fftInPlace` は長さを検査するだけで変換しません。        | `fft` と `convolveFft` は正しい結果を返しません。                  |
+| [`DivideConquer`](../src/lib/util/DivideConquer.java)                                                                  | `inversionCount`のループ本体が空                         | 入力にかかわらず`0`を返します。                                    |
+| [`IntTreap`](ds/binarysearchtree/README.md)                                                                            | 併合時の木の順序と要素数に問題があり、分割は未実装です。 | 併合後の配列化に失敗することがあります。                           |
+| [`Sorter`](../src/lib/sort/Sorter.java)                                                                                | `minSwapCount`が未実装                                   | 未実装のメソッドは`UnsupportedOperationException`を投げます。      |
+| [`Tree`](graph/tree/README.md)                                                                                         | 直径の経路復元とコスト取得が未完成です。                 | `findDiameter()` は `null`、`Diameter.cost()` は頂点数を返します。 |
+| [`IntDoubleEndedPriorityQueue`](ds/priorityqueue/README.md)                                                            | 区間ヒープの順序が崩れる場合があります。                 | `pollFirst` と `pollLast` の戻り値に影響します。                   |
+| [`PatriciaTrie`](ds/trie/README.md)                                                                                    | 一方のキーが他方の接頭辞になる場合の処理が不完全です。   | 登録済みのキーを検索できない場合があります。                       |
+| [`GeometryUtils`](math/geometryutils/GeometryUtilsGuide.md)                                                            | 3 次元の交差・包含判定に誤りがあります。                 | `crossLine3D`、`crossRect3D`、`containsPointTri` が対象です。      |
 
 追加予定の API は [Treap の併合と分割](ds/binarysearchtree/README.md) と [Connectivity の二重辺・二重頂点連結成分分解](graph/connectivity/ConnectivityGuide.md) に記載しています。
 

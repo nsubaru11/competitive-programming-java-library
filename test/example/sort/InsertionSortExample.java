@@ -24,10 +24,6 @@ public final class InsertionSortExample {
 		System.out.println(Arrays.toString(b));
 		System.out.println();
 
-		// 転倒数（配列は変更しない）
-		System.out.println(InsertionSort.inversionCount(a));
-		System.out.println();
-
 		// 整列しながら転倒数を数える
 		b = a.clone();
 		System.out.println(InsertionSort.sortAndCount(b));

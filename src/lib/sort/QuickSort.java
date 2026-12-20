@@ -2,52 +2,40 @@ package lib.sort;
 
 import java.util.*;
 
-/**
- * クイックソートで配列を昇順に並べ替えます。ピボットは区間の中央の値です。安定ソートではありません。
- */
-@SuppressWarnings("unused")
+/** クイックソート。ピボットは区間の中央の値です。安定ソートではありません。 */
 public final class QuickSort {
 	private QuickSort() {}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。
-	 */
 	public static void sort(final int[] a) {
 		sort(a, 0, a.length);
 	}
 
-	/**
-	 * 半開区間 {@code [l, r)} を昇順に並べ替えます。
-	 */
 	public static void sort(final int[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
 		quickSort(a, l, r - 1);
 	}
 
-	/**
-	 * 閉区間 {@code [left, right]} を並べ替えます。
-	 */
-	private static void quickSort(final int[] a, final int left, final int right) {
-		if (right <= left) return;
-		int i = left;
-		int j = right;
-		final int mid = (left + right) >>> 1;
+	private static void quickSort(final int[] a, final int i, final int j) {
+		if (j <= i) return;
+		int p = i;
+		int q = j;
+		final int mid = (i + j) >>> 1;
 		final int pivot = a[mid];
-		while (i < j) {
-			while (i < j && pivot > a[i]) i++;
-			while (i < j && pivot <= a[j]) j--;
-			if (i >= j) break;
-			swap(a, i, j);
-			i++;
-			j--;
+		while (p < q) {
+			while (p < q && pivot > a[p]) p++;
+			while (p < q && pivot <= a[q]) q--;
+			if (p >= q) break;
+			swap(a, p, q);
+			p++;
+			q--;
 		}
-		while (j < right && a[j] <= pivot) j++;
-		if (mid > j) {
-			swap(a, mid, j);
-			j += 1;
+		while (q < j && a[q] <= pivot) q++;
+		if (mid > q) {
+			swap(a, mid, q);
+			q += 1;
 		}
-		quickSort(a, left, i);
-		quickSort(a, j, right);
+		quickSort(a, i, p);
+		quickSort(a, q, j);
 	}
 
 	private static void swap(final int[] a, final int i, final int j) {

@@ -1,26 +1,18 @@
 package lib.sort;
 
-/**
- * コムソートで配列を昇順に並べ替えます。比べる間隔を約1.3分の1ずつ縮めます。安定ソートではありません。
- */
-@SuppressWarnings("unused")
+/** コムソート。比べる間隔を約1.3分の1ずつ縮めます。間隔が9か10になるときは、性能が落ちるため11にします。安定ソートではありません。 */
 public final class CombSort {
 	private static final double SHRINK_FACTOR = 1.3;
 
 	private CombSort() {}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。間隔が9か10になるときは、11にします。
-	 */
 	public static void sort(final int[] a) {
 		final int n = a.length;
-		int gap = n;
 		boolean sorted = false;
-		while (gap > 1 || !sorted) {
+		for (int gap = n; gap > 1 || !sorted; ) {
 			gap = (int) (gap / SHRINK_FACTOR);
-			if (gap == 9 || gap == 10) gap = 11; // 9と10は性能が落ちるため11にする
+			if (gap == 9 || gap == 10) gap = 11;
 			if (gap < 1) gap = 1;
-
 			sorted = true;
 			for (int i = 0; i + gap < n; i++) {
 				if (a[i] > a[i + gap]) {

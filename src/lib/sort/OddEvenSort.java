@@ -1,15 +1,9 @@
 package lib.sort;
 
-/**
- * 奇偶ソートで配列を昇順に並べ替えます。安定ソートです。
- */
-@SuppressWarnings("unused")
+/** 奇偶ソート。安定ソートです。 */
 public final class OddEvenSort {
 	private OddEvenSort() {}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。
-	 */
 	public static void sort(final int[] a) {
 		final int n = a.length;
 		boolean swapped = true;

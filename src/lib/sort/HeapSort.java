@@ -1,18 +1,11 @@
 package lib.sort;
 
-/**
- * ヒープソートで配列を昇順に並べ替えます。安定ソートではありません。
- */
-@SuppressWarnings("unused")
+/** ヒープソート（4分ヒープ）。要素数が256以下のときは {@link InsertionSort} を使います。安定ソートではありません。 */
 public final class HeapSort {
-	// この要素数以下は挿入ソートで並べ替える
 	private static final int THRESHOLD = 256;
 
 	private HeapSort() {}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。
-	 */
 	public static void sort(final int[] a) {
 		final int n = a.length;
 		if (n <= THRESHOLD) {
@@ -31,9 +24,6 @@ public final class HeapSort {
 		}
 	}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。
-	 */
 	public static void sort(final long[] a) {
 		final int n = a.length;
 		if (n <= THRESHOLD) {
@@ -109,18 +99,18 @@ public final class HeapSort {
 	}
 
 	private static int maxChild(final int[] a, final int first, final int n) {
-		int max = first;
-		if (first + 1 < n && a[max] < a[first + 1]) max = first + 1;
-		if (first + 2 < n && a[max] < a[first + 2]) max = first + 2;
-		if (first + 3 < n && a[max] < a[first + 3]) max = first + 3;
-		return max;
+		int mx = first;
+		if (first + 1 < n && a[mx] < a[first + 1]) mx = first + 1;
+		if (first + 2 < n && a[mx] < a[first + 2]) mx = first + 2;
+		if (first + 3 < n && a[mx] < a[first + 3]) mx = first + 3;
+		return mx;
 	}
 
 	private static int maxChild(final long[] a, final int first, final int n) {
-		int max = first;
-		if (first + 1 < n && a[max] < a[first + 1]) max = first + 1;
-		if (first + 2 < n && a[max] < a[first + 2]) max = first + 2;
-		if (first + 3 < n && a[max] < a[first + 3]) max = first + 3;
-		return max;
+		int mx = first;
+		if (first + 1 < n && a[mx] < a[first + 1]) mx = first + 1;
+		if (first + 2 < n && a[mx] < a[first + 2]) mx = first + 2;
+		if (first + 3 < n && a[mx] < a[first + 3]) mx = first + 3;
+		return mx;
 	}
 }

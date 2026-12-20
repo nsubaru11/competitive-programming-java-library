@@ -2,90 +2,61 @@ package lib.sort;
 
 import java.util.*;
 
-/**
- * Counting Sort。値域が小さい整数配列を O(N + K) でソートする。
- */
-@SuppressWarnings("unused")
+import static java.util.Arrays.*;
+
+/** 計数ソート。値域が小さい整数配列を O(N + K) で並べ替えます。値の幅（最大値 - 最小値）に比例するメモリを使います。 */
 public final class CountingSort {
 	private CountingSort() {}
 
-	/**
-	 * char 配列を昇順に整列する。値の幅（最大値 - 最小値）に比例するメモリを使う。
-	 *
-	 * @param a 整列する配列
-	 */
 	public static void sort(final char[] a) {
 		sort(a, 0, a.length);
 	}
 
-	/**
-	 * char 配列の半開区間 {@code [l, r)} を昇順に整列する。値の幅（最大値 - 最小値）に比例するメモリを使う。
-	 *
-	 * @param a 整列する配列
-	 * @param l 区間の左端（含む）
-	 * @param r 区間の右端（含まない）
-	 */
 	public static void sort(final char[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
 		if (l == r) return;
-		char min = a[l], max = a[l];
+		char mn = a[l], mx = a[l];
 		for (int i = l + 1; i < r; i++) {
 			final char v = a[i];
-			if (v < min) min = v;
-			else if (v > max) max = v;
+			if (v < mn) mn = v;
+			else if (v > mx) mx = v;
 		}
-		sort(a, l, r, min, max);
+		sort(a, l, r, mn, mx);
 	}
 
-	/**
-	 * int 配列を昇順に整列する。値の幅（最大値 - 最小値）に比例するメモリを使う。
-	 *
-	 * @param a 整列する配列
-	 */
 	public static void sort(final int[] a) {
 		sort(a, 0, a.length);
 	}
 
-	/**
-	 * int 配列の半開区間 {@code [l, r)} を昇順に整列する。値の幅（最大値 - 最小値）に比例するメモリを使う。
-	 *
-	 * @param a 整列する配列
-	 * @param l 区間の左端（含む）
-	 * @param r 区間の右端（含まない）
-	 */
 	public static void sort(final int[] a, final int l, final int r) {
 		Objects.checkFromToIndex(l, r, a.length);
 		if (l == r) return;
-		int min = a[l], max = a[l];
+		int mn = a[l], mx = a[l];
 		for (int i = l + 1; i < r; i++) {
 			final int v = a[i];
-			if (v < min) min = v;
-			else if (v > max) max = v;
+			if (v < mn) mn = v;
+			else if (v > mx) mx = v;
 		}
-		sort(a, l, r, min, max);
+		sort(a, l, r, mn, mx);
 	}
 
-	/**
-	 * 区間の値がすべて {@code [min, max]} にあると分かっている場合の本体。{@link Sorter} が走査を繰り返さないために使う。
-	 */
-	static void sort(final char[] a, final int l, final int r, final char min, final char max) {
-		final int[] count = new int[max - min + 1];
-		for (int i = l; i < r; i++) count[a[i] - min]++;
+	/** 区間の値がすべて {@code [mn, mx]} にあると分かっている場合の本体です。 */
+	static void sort(final char[] a, final int l, final int r, final char mn, final char mx) {
+		final int[] cnts = new int[mx - mn + 1];
+		for (int i = l; i < r; i++) cnts[a[i] - mn]++;
 		for (int i = l, v = 0; i < r; v++) {
-			final int c = count[v];
-			if (c != 0) Arrays.fill(a, i, i += c, (char) (v + min));
+			final int c = cnts[v];
+			if (c != 0) fill(a, i, i += c, (char) (v + mn));
 		}
 	}
 
-	/**
-	 * 区間の値がすべて {@code [min, max]} にあると分かっている場合の本体。{@link Sorter} が走査を繰り返さないために使う。
-	 */
-	static void sort(final int[] a, final int l, final int r, final int min, final int max) {
-		final int[] count = new int[max - min + 1];
-		for (int i = l; i < r; i++) count[a[i] - min]++;
+	/** 区間の値がすべて {@code [mn, mx]} にあると分かっている場合の本体です。 */
+	static void sort(final int[] a, final int l, final int r, final int mn, final int mx) {
+		final int[] cnts = new int[mx - mn + 1];
+		for (int i = l; i < r; i++) cnts[a[i] - mn]++;
 		for (int i = l, v = 0; i < r; v++) {
-			final int c = count[v];
-			if (c != 0) Arrays.fill(a, i, i += c, v + min);
+			final int c = cnts[v];
+			if (c != 0) fill(a, i, i += c, v + mn);
 		}
 	}
 }

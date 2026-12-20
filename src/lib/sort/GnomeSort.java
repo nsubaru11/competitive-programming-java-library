@@ -1,23 +1,17 @@
 package lib.sort;
 
-/**
- * ノームソートで配列を昇順に並べ替えます。安定ソートです。
- */
-@SuppressWarnings("unused")
+/** ノームソート。戻ったあとは、確定済みの先頭の位置まで一度に進みます。安定ソートです。 */
 public final class GnomeSort {
 	private GnomeSort() {}
 
-	/**
-	 * 配列全体を昇順に並べ替えます。戻ったあとは、確定済みの先頭の位置まで一度に進みます。
-	 */
 	public static void sort(final int[] a) {
 		final int n = a.length;
-		for (int i = 0, maxIdx = 0; i < n - 1; ) {
+		for (int i = 0, mxIdx = 0; i < n - 1; ) {
 			if (a[i] > a[i + 1]) {
 				swap(a, i, i + 1);
 				i = i > 1 ? i - 1 : 0;
 			} else {
-				i = ++maxIdx;
+				i = ++mxIdx;
 			}
 		}
 	}

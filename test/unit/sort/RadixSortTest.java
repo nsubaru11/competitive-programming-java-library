@@ -11,18 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 final class RadixSortTest extends SortContract {
 
-	Map<String, Consumer<int[]>> sorters() {
-		return Map.ofEntries(
-				Map.entry("sort(int[])", (Consumer<int[]>) RadixSort::sort),
-				Map.entry("sort(long[])", (Consumer<int[]>) a -> {
-					final long[] b = Arrays.stream(a).asLongStream().toArray();
-					RadixSort.sort(b);
-					for (int i = 0; i < a.length; i++) a[i] = (int) b[i];
-				})
-		);
-	}
-
-	// 小さい配列は Arrays.sort になるので、基数ソートになる大きさを別に検査する
+	// 小さい配列（int は64以下、long は128以下）は Arrays.sort になるので、基数ソートになる大きさを別に検査する
 	private static int[] ints(final Random random, final int n, final int kind) {
 		final int[] special = {Integer.MIN_VALUE, Integer.MAX_VALUE, -1, 0, 1, 255, 256, -256, 65536};
 		final int[] a = new int[n];
@@ -59,10 +48,21 @@ final class RadixSortTest extends SortContract {
 		return a;
 	}
 
+	Map<String, Consumer<int[]>> sorters() {
+		return Map.ofEntries(
+				Map.entry("sort(int[])", (Consumer<int[]>) RadixSort::sort),
+				Map.entry("sort(long[])", (Consumer<int[]>) a -> {
+					final long[] b = Arrays.stream(a).asLongStream().toArray();
+					RadixSort.sort(b);
+					for (int i = 0; i < a.length; i++) a[i] = (int) b[i];
+				})
+		);
+	}
+
 	@Test
 	void largeArrays() {
 		final Random random = new Random(1);
-		for (final int n : new int[]{513, 1025, 3000, 70_000}) {
+		for (final int n : new int[]{64, 65, 128, 129, 513, 1025, 3000, 70_000}) {
 			for (int kind = 0; kind < 8; kind++) {
 				final int[] a = ints(random, n, kind), expectedInts = a.clone();
 				Arrays.sort(expectedInts);
