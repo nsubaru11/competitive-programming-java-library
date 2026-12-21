@@ -177,7 +177,7 @@ public final class Sorter {
 		}
 		final int bits = 32 - Integer.numberOfLeadingZeros(n);
 		final long range = mx - mn;
-		if (range >= 0 && (range >> (63 - bits)) == 0) {
+		if ((range >> (63 - bits)) == 0) {
 			final long[] tmp = new long[n];
 			for (int i = 0; i < n; i++) tmp[i] = (a[i] - mn) << bits | i;
 			sort(tmp);
@@ -192,8 +192,7 @@ public final class Sorter {
 
 	public static int[] permute(final int[] a, final int[] order) {
 		final int n = a.length;
-		if (n != order.length) throw new RuntimeException();
-		final int[] res = new int[a.length];
+		final int[] res = new int[n];
 		for (int i = 0; i < n; i++) {
 			res[i] = a[order[i]];
 		}
@@ -202,8 +201,7 @@ public final class Sorter {
 
 	public static long[] permute(final long[] a, final int[] order) {
 		final int n = a.length;
-		if (n != order.length) throw new RuntimeException();
-		final long[] res = new long[a.length];
+		final long[] res = new long[n];
 		for (int i = 0; i < n; i++) {
 			res[i] = a[order[i]];
 		}
@@ -223,7 +221,7 @@ public final class Sorter {
 			if (res[i] == res[i - 1]) continue;
 			res[len++] = res[i];
 		}
-		return Arrays.copyOf(res, len);
+		return n != len ? Arrays.copyOf(res, len) : res;
 	}
 
 	public static long[] sortedDistinct(final long[] a) {
@@ -236,7 +234,7 @@ public final class Sorter {
 			if (res[i] == res[i - 1]) continue;
 			res[len++] = res[i];
 		}
-		return Arrays.copyOf(res, len);
+		return n != len ? Arrays.copyOf(res, len) : res;
 	}
 	// endregion
 
