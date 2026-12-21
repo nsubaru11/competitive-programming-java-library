@@ -25,6 +25,24 @@ public final class DiceExample {
 		print(dice);
 		System.out.println();
 
+		// 逆向きの回転
+		dice.rotateUL();
+		dice.rotateFL();
+		dice.rotateUB();
+		print(dice);
+		System.out.println();
+
+		// 上面と前面から作成（1〜6の標準的なサイコロ）
+		Dice standard = new Dice(2, 1);
+		print(standard);
+		System.out.println();
+
+		// 上から見たグリッド上で転がす（di: 前が正、dj: 右が正）
+		standard.roll(0, 1);
+		standard.roll(1, 0);
+		print(standard);
+		System.out.println();
+
 		// 既定の配置
 		print(new Dice());
 	}
