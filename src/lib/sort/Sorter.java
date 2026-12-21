@@ -249,13 +249,37 @@ public final class Sorter {
 	}
 
 	public static int minSwapCount(final int[] a) {
-		// TODO: 最小交換回数を求める
-		throw new UnsupportedOperationException("TODO");
+		final int n = a.length;
+		final int[] order = argsort(a);
+		int res = n;
+		for (int i = 0; i < n; i++) {
+			if (order[i] == -1) continue;
+			res--;
+			int u = order[i];
+			do {
+				final int tmp = order[u];
+				order[u] = -1;
+				u = tmp;
+			} while (order[u] != -1);
+		}
+		return res;
 	}
 
 	public static int minSwapCount(final long[] a) {
-		// TODO: 最小交換回数を求める
-		throw new UnsupportedOperationException("TODO");
+		final int n = a.length;
+		final int[] order = argsort(a);
+		int res = n;
+		for (int i = 0; i < n; i++) {
+			if (order[i] == -1) continue;
+			res--;
+			int u = order[i];
+			do {
+				final int tmp = order[u];
+				order[u] = -1;
+				u = tmp;
+			} while (order[u] != -1);
+		}
+		return res;
 	}
 	// endregion
 

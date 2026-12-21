@@ -16,10 +16,10 @@
 | `lib.io`     | 6            | 6            | 0          | 0      |
 | `lib.math`   | 27           | 15           | 2          | 10     |
 | `lib.search` | 6            | 3            | 0          | 3      |
-| `lib.sort`   | 15           | 13           | 1          | 1      |
+| `lib.sort`   | 15           | 14           | 0          | 1      |
 | `lib.string` | 16           | 5            | 0          | 11     |
 | `lib.util`   | 21           | 20           | 1          | 0      |
-| **合計**     | **225**      | **160**      | **6**      | **59** |
+| **合計**     | **225**      | **161**      | **5**      | **59** |
 
 件数は2026-11-01時点のソースで数え直しています。以下の監査内容は、監査基準日の2026-09-05時点です。
 
@@ -28,14 +28,13 @@
 
 ## 未完成または制約を確認すべき公開API
 
-実装状況と実装予定の一覧を 2026-12-19 に更新しました。冒頭の件数は監査時点の記録です。
+実装状況と実装予定の一覧を 2026-12-21 に更新しました。冒頭の件数は監査時点の記録です。
 
 | クラス                                                                                                                 | 状態                                                     | 影響                                                               |
 |------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|--------------------------------------------------------------------|
 | [`Transform`](../src/lib/math/polynomial/Transform.java)・[`Convolution`](../src/lib/math/polynomial/Convolution.java) | `fftInPlace` は長さを検査するだけで変換しません。        | `fft` と `convolveFft` は正しい結果を返しません。                  |
 | [`DivideConquer`](../src/lib/util/DivideConquer.java)                                                                  | `inversionCount`のループ本体が空                         | 入力にかかわらず`0`を返します。                                    |
 | [`IntTreap`](ds/binarysearchtree/README.md)                                                                            | 併合時の木の順序と要素数に問題があり、分割は未実装です。 | 併合後の配列化に失敗することがあります。                           |
-| [`Sorter`](../src/lib/sort/Sorter.java)                                                                                | `minSwapCount`が未実装                                   | 未実装のメソッドは`UnsupportedOperationException`を投げます。      |
 | [`Tree`](graph/tree/README.md)                                                                                         | 直径の経路復元とコスト取得が未完成です。                 | `findDiameter()` は `null`、`Diameter.cost()` は頂点数を返します。 |
 | [`IntDoubleEndedPriorityQueue`](ds/priorityqueue/README.md)                                                            | 区間ヒープの順序が崩れる場合があります。                 | `pollFirst` と `pollLast` の戻り値に影響します。                   |
 | [`PatriciaTrie`](ds/trie/README.md)                                                                                    | 一方のキーが他方の接頭辞になる場合の処理が不完全です。   | 登録済みのキーを検索できない場合があります。                       |

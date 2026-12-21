@@ -13,7 +13,7 @@ import lib.util.function.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Sorter の実装済みのメソッド（sort・sortLinked・descendingSort・isSorted・inversionCount・argsort・permute・sortedDistinct）を愚直解と照合する。未実装のメソッドは検査しない。
+ * Sorter のメソッド（sort・sortLinked・descendingSort・isSorted・inversionCount・argsort・permute・sortedDistinct・minSwapCount）を愚直解と照合する。
  */
 final class SorterTest {
 
@@ -224,6 +224,92 @@ final class SorterTest {
 			assertArrayEquals(new long[]{7}, Sorter.sortedDistinct(new long[]{7}));
 			assertArrayEquals(new int[]{5}, Sorter.sortedDistinct(new int[]{5, 5, 5}));
 			assertArrayEquals(new int[]{1, 2, 3}, Sorter.sortedDistinct(new int[]{3, 1, 3, 2, 1}));
+		}
+
+		// 任意の2要素の交換だけで整列できる最小の回数を、幅優先で求める
+		private static int bruteMinSwap(final int[] a) {
+			final int[] target = a.clone();
+			Arrays.sort(target);
+			final Map<List<Integer>, Integer> dist = new HashMap<>();
+			final ArrayDeque<int[]> queue = new ArrayDeque<>();
+			dist.put(Arrays.stream(a).boxed().toList(), 0);
+			queue.add(a.clone());
+			while (!queue.isEmpty()) {
+				final int[] cur = queue.poll();
+				final int d = dist.get(Arrays.stream(cur).boxed().toList());
+				if (Arrays.equals(cur, target)) return d;
+				for (int i = 0; i < cur.length; i++) {
+					for (int j = i + 1; j < cur.length; j++) {
+						final int[] next = cur.clone();
+						next[i] = cur[j];
+						next[j] = cur[i];
+						if (dist.putIfAbsent(Arrays.stream(next).boxed().toList(), d + 1) == null) queue.add(next);
+					}
+				}
+			}
+			throw new AssertionError();
+		}
+
+		private static void forEachPermutation(final int[] a, final int k, final java.util.function.Consumer<int[]> action) {
+			if (k == a.length) {
+				action.accept(a.clone());
+				return;
+			}
+			for (int i = k; i < a.length; i++) {
+				int t = a[k];
+				a[k] = a[i];
+				a[i] = t;
+				forEachPermutation(a, k + 1, action);
+				t = a[k];
+				a[k] = a[i];
+				a[i] = t;
+			}
+		}
+
+		@ParameterizedTest
+		@ValueSource(ints = {0, 1, 2, 3, 4, 5, 6})
+		void minSwapCountMatchesBruteForceOnAllPermutations(final int n) {
+			final int[] base = new int[n];
+			for (int i = 0; i < n; i++) base[i] = i * 3 - 4;
+			forEachPermutation(base, 0, p -> {
+				final int expected = bruteMinSwap(p);
+				final int[] copy = p.clone();
+				assertEquals(expected, Sorter.minSwapCount(p), Arrays.toString(copy));
+				assertArrayEquals(copy, p);
+				final long[] longs = Arrays.stream(p).asLongStream().map(v -> v * 1_000_000_007L - 5_000_000_000L).toArray();
+				assertEquals(expected, Sorter.minSwapCount(longs), Arrays.toString(copy));
+			});
+		}
+
+		// 異なる値の配列は、順位の置換の巡回の個数から求めた n - (巡回の個数) と一致する
+		@RepeatedTest(100)
+		void minSwapCountMatchesCycleCount(final RepetitionInfo info) {
+			final Random random = new Random(14000 + info.getCurrentRepetition());
+			final int n = random.nextInt(info.getCurrentRepetition() % 10 == 0 ? 5000 : 200);
+			final long[] a = random.longs(n * 2L + 10).distinct().limit(n).toArray();
+			final long[] sorted = a.clone();
+			Arrays.sort(sorted);
+			final int[] rank = new int[n];
+			for (int i = 0; i < n; i++) rank[i] = Arrays.binarySearch(sorted, a[i]);
+			final boolean[] seen = new boolean[n];
+			int cycles = 0;
+			for (int i = 0; i < n; i++) {
+				if (seen[i]) continue;
+				cycles++;
+				for (int u = i; !seen[u]; u = rank[u]) seen[u] = true;
+			}
+			final long[] copy = a.clone();
+			assertEquals(n - cycles, Sorter.minSwapCount(a), "n=" + n);
+			assertArrayEquals(copy, a);
+			final int[] ints = Arrays.stream(rank).map(r -> r * 2 - n).toArray();
+			assertEquals(n - cycles, Sorter.minSwapCount(ints), "n=" + n);
+		}
+
+		@Test
+		void minSwapCountOfSortedIsZero() {
+			assertEquals(0, Sorter.minSwapCount(new int[]{1, 2, 3, 4}));
+			assertEquals(0, Sorter.minSwapCount(new long[]{-5, 0, 7}));
+			assertEquals(3, Sorter.minSwapCount(new int[]{4, 3, 1, 2}));
 		}
 
 		@Test

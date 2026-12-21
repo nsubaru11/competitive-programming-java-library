@@ -2,7 +2,7 @@
 
 ## 概要
 
-整列と、整列に関する操作を置くモジュールです。整列と関連操作の入口は [`Sorter`](./Sorter.md) です。`Sorter.minSwapCount` は未実装です。単一の `char[]`・`int[]`・`long[]` を昇順に並べるには、`Sorter.sort` を使います。`double[]` やオブジェクトの配列は、Java の標準ライブラリの `Arrays.sort` を使ってください。
+整列と、整列に関する操作を置くモジュールです。整列と関連操作の入口は [`Sorter`](./Sorter.md) です。単一の `char[]`・`int[]`・`long[]` を昇順に並べるには、`Sorter.sort` を使います。`double[]` やオブジェクトの配列は、Java の標準ライブラリの `Arrays.sort` を使ってください。
 
 ## 共通の規則
 

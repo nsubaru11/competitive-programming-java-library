@@ -67,6 +67,10 @@ public final class SorterExample {
 		// 転倒数
 		System.out.println(Sorter.inversionCount(a));
 		System.out.println();
+		// 任意の2要素の交換で昇順にする最小回数（要素はすべて異なるものとする）
+		int[] distinct = {4, 3, 1, 2};
+		System.out.println(Sorter.minSwapCount(distinct));
+		System.out.println();
 
 		// 降順ソート
 		int[] b = a.clone();
