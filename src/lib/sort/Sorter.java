@@ -9,17 +9,10 @@ import lib.util.function.*;
 /**
  * 整列と、整列に関する操作をまとめて提供します。
  *
- * <p>{@code int[]} は、要素数が少ないとき {@link Arrays#sort}、値の幅が要素数の半分より小さいとき {@link CountingSort}、それ以外は {@link RadixSort} を使います。
- * {@code char[]} は、要素数が32以下のとき {@link InsertionSort}、それ以外は {@link CountingSort} を使います。{@code long[]} は {@link RadixSort} を使います。
- * <p>{@code sortLinked} は、{@code a[k][i]} の位置 i を1組として、a[0]、a[1]、… の順に比べる辞書順で並べ替え、全配列の同じ位置の値を一緒に動かします。各配列の長さは等しいものとします。
- * 2本の {@code int[]} は1つの long にまとめて整列し、それ以外は {@link MergeSort} を使います。
- * {@link IntComparator} を受け取る版は、並べ替え前の位置 i と j を渡し、負を返した側を先にします。比較の間は配列を変更せず、同順位は元の順序のままです。
- * <p>{@link IntComparator}・{@link LongComparator} を受け取る {@code sort} は、値を比べる関数で {@link MergeSort} を使って並べ替えます。標準ライブラリで {@code Integer[]} と {@code Comparator} を使う書き方より速く、同順位は元の順序のままです。
- * <p>{@code argsort} は、{@code a[res[0]] <= a[res[1]] <= …} となる添字の配列 res を返します。同じ値は添字の昇順で、a は変更しません。
- * {@code int[]} は値と添字を1つの long にまとめて整列します。{@code long[]} は、値の幅が小さければ同じようにまとめ、大きければ添字を {@link MergeSort} で整列します。
- * {@code permute(a, order)} は、{@code res[i] = a[order[i]]} となる配列を返します。
- * <p>{@code inversionCount} は転倒数（{@code i < j && a[i] > a[j]} を満たす組の個数）を返し、a は変更しません。
- * {@code isSorted} は、広義昇順なら true を返します。
+ * <p>比較関数を受け取る {@code sort} と {@code sortLinked} は、同順位を元の順序のままにします。
+ * {@code sortLinked} は、{@code a[k][i]} の位置 i を1組として、a[0]、a[1]、… の順の辞書順に並べ、全配列の同じ位置の値を一緒に動かします。各配列の長さは等しいものとします。
+ * 比較関数には、並べ替え前の位置 i と j を渡します。
+ * <p>{@code argsort}・{@code permute}・{@code inversionCount}・{@code isSorted} は、入力の配列を変更しません。
  */
 public final class Sorter {
 	private static final int CHAR_INSERTION_THRESHOLD = 32;
