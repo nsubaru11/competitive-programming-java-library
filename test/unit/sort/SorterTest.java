@@ -155,6 +155,46 @@ final class SorterTest {
 			return Arrays.stream(order).mapToInt(Integer::intValue).toArray();
 		}
 
+		// 任意の2要素の交換だけで整列できる最小の回数を、幅優先で求める
+		private static int bruteMinSwap(final int[] a) {
+			final int[] target = a.clone();
+			Arrays.sort(target);
+			final Map<List<Integer>, Integer> dist = new HashMap<>();
+			final ArrayDeque<int[]> queue = new ArrayDeque<>();
+			dist.put(Arrays.stream(a).boxed().toList(), 0);
+			queue.add(a.clone());
+			while (!queue.isEmpty()) {
+				final int[] cur = queue.poll();
+				final int d = dist.get(Arrays.stream(cur).boxed().toList());
+				if (Arrays.equals(cur, target)) return d;
+				for (int i = 0; i < cur.length; i++) {
+					for (int j = i + 1; j < cur.length; j++) {
+						final int[] next = cur.clone();
+						next[i] = cur[j];
+						next[j] = cur[i];
+						if (dist.putIfAbsent(Arrays.stream(next).boxed().toList(), d + 1) == null) queue.add(next);
+					}
+				}
+			}
+			throw new AssertionError();
+		}
+
+		private static void forEachPermutation(final int[] a, final int k, final java.util.function.Consumer<int[]> action) {
+			if (k == a.length) {
+				action.accept(a.clone());
+				return;
+			}
+			for (int i = k; i < a.length; i++) {
+				int t = a[k];
+				a[k] = a[i];
+				a[i] = t;
+				forEachPermutation(a, k + 1, action);
+				t = a[k];
+				a[k] = a[i];
+				a[i] = t;
+			}
+		}
+
 		@RepeatedTest(200)
 		void argsortIntMatchesStableReference(final RepetitionInfo info) {
 			final Random random = new Random(10000 + info.getCurrentRepetition());
@@ -224,46 +264,6 @@ final class SorterTest {
 			assertArrayEquals(new long[]{7}, Sorter.sortedDistinct(new long[]{7}));
 			assertArrayEquals(new int[]{5}, Sorter.sortedDistinct(new int[]{5, 5, 5}));
 			assertArrayEquals(new int[]{1, 2, 3}, Sorter.sortedDistinct(new int[]{3, 1, 3, 2, 1}));
-		}
-
-		// 任意の2要素の交換だけで整列できる最小の回数を、幅優先で求める
-		private static int bruteMinSwap(final int[] a) {
-			final int[] target = a.clone();
-			Arrays.sort(target);
-			final Map<List<Integer>, Integer> dist = new HashMap<>();
-			final ArrayDeque<int[]> queue = new ArrayDeque<>();
-			dist.put(Arrays.stream(a).boxed().toList(), 0);
-			queue.add(a.clone());
-			while (!queue.isEmpty()) {
-				final int[] cur = queue.poll();
-				final int d = dist.get(Arrays.stream(cur).boxed().toList());
-				if (Arrays.equals(cur, target)) return d;
-				for (int i = 0; i < cur.length; i++) {
-					for (int j = i + 1; j < cur.length; j++) {
-						final int[] next = cur.clone();
-						next[i] = cur[j];
-						next[j] = cur[i];
-						if (dist.putIfAbsent(Arrays.stream(next).boxed().toList(), d + 1) == null) queue.add(next);
-					}
-				}
-			}
-			throw new AssertionError();
-		}
-
-		private static void forEachPermutation(final int[] a, final int k, final java.util.function.Consumer<int[]> action) {
-			if (k == a.length) {
-				action.accept(a.clone());
-				return;
-			}
-			for (int i = k; i < a.length; i++) {
-				int t = a[k];
-				a[k] = a[i];
-				a[i] = t;
-				forEachPermutation(a, k + 1, action);
-				t = a[k];
-				a[k] = a[i];
-				a[i] = t;
-			}
 		}
 
 		@ParameterizedTest
