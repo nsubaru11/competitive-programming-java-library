@@ -1,0 +1,10 @@
+# サイト全体の設定。href は、リポジトリのルートからのパスか URL で書く
+name: CP Java Library
+heading: 競技プログラミング用の Java ライブラリ
+description: データ構造とアルゴリズムの Java の実装と、その使い方の説明です。
+url: https://nsubaru11.github.io/competitive-programming-java-library/
+repository: https://github.com/nsubaru11/competitive-programming-java-library
+footer:
+  - {label: ソースコード, href: https://github.com/nsubaru11/competitive-programming-java-library}
+  - {label: 不具合と要望, href: https://github.com/nsubaru11/competitive-programming-java-library/issues}
+  - {label: ライセンス, href: README.md#ライセンス}

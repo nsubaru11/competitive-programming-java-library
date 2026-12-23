@@ -1,0 +1,45 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # 公開の途中では止めない。待っている実行は、最後の1つだけを残す。
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # リンク切れか、サイトで使えない数式があれば失敗する。
+      - uses: nsubaru11/competitive-programming-tools/.github/actions/build-site@aa89dc7fc39f71422d0df67df970726a6bade597
+        with:
+          upload: ${{ github.ref_name == github.event.repository.default_branch }}
+
+  deploy:
+    # PR と、手動で実行したほかのブランチの内容は公開しない。
+    if: github.ref_name == github.event.repository.default_branch
+    needs: build
+    runs-on: ubuntu-24.04
+    # deploy-pages は10分で公開を取り消す。その前にジョブを終わらせない。
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deployment

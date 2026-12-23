@@ -5,7 +5,7 @@
 
 # Competitive Programming Java Library
 
-競技プログラミング向けのアルゴリズム・データ構造をJavaで実装したリポジトリです。各モジュールのREADMEから、クラスの用途、ソース、Guideへ移動できます。
+競技プログラミング向けのアルゴリズム・データ構造をJavaで実装したリポジトリです。各モジュールのREADMEから、クラスの用途、ソース、Guideへ移動できます。同じ文書を、クラスの一覧と合わせて[サイト](https://nsubaru11.github.io/competitive-programming-java-library/)でも読めます。
 
 - [Author: nsubaru (AtCoder)](https://atcoder.jp/users/nsubaru)
 

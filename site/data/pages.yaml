@@ -1,0 +1,40 @@
+# 説明ページ。source と folder は元の Markdown の場所（リポジトリのルートからのパス）、path はサイトの中の場所。
+# folder は、中の Markdown をすべて載せる。載せないファイルとフォルダは except に書く。
+# folder で載せた文書は、フォルダとファイルの名前が、そのまま公開する URL になる
+- item: usage
+  lang: ja
+  pages:
+    - {source: README.md, path: usage/}
+    - {source: docs/dev/NAMING.md, path: usage/naming/}
+- item: ds
+  lang: ja
+  pages:
+    - {folder: docs/ds, path: ds/, except: [map/hashFunc.md]}
+- item: graph
+  lang: ja
+  pages:
+    - {folder: docs/graph, path: graph/}
+- item: math
+  lang: ja
+  pages:
+    - {folder: docs/math, path: math/}
+- item: string
+  lang: ja
+  pages:
+    - {folder: docs/string, path: string/}
+- item: search
+  lang: ja
+  pages:
+    - {folder: docs/search, path: search/}
+- item: sort
+  lang: ja
+  pages:
+    - {folder: docs/sort, path: sort/, except: [SortAlgorithmsTemplate.md]}
+- item: io
+  lang: ja
+  pages:
+    - {folder: docs/io, path: io/, except: [java17/benchmark, java24/benchmark]}
+- item: util
+  lang: ja
+  pages:
+    - {folder: docs/util, path: util/}

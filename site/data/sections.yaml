@@ -1,0 +1,58 @@
+# トップページに並べる項目。href と folder は、リポジトリのルートからのパスか URL で書く。
+# links の先頭は、目立つボタンになる
+- title: はじめに
+  items:
+    - id: usage
+      name: 使い方
+      kind: README
+      summary: ソースの入手、解答への貼り付け、import して使う方法です。
+      links: [{label: 読む, href: README.md}]
+    - id: classes
+      name: クラス一覧
+      kind: 一覧
+      summary: すべてのクラスの用途と、説明とソースへのリンクです。
+      links: [{label: 開く, href: docs}]
+      # folder の説明ページにある表のうち、source の列がある表から作る。値は、列の見出しの名前
+      index: {folder: docs, source: [ソース], guide: [Guide, 共通ガイド], summary: [用途, 主な用途, 分野]}
+- title: 分野
+  items:
+    - id: ds
+      name: データ構造
+      kind: lib.ds
+      summary: セグメント木、Fenwick Tree、Union-Find、平衡二分探索木、ヒープ、マップなどです。
+      links: [{label: 一覧, href: docs/ds/README.md}]
+    - id: graph
+      name: グラフと木
+      kind: lib.graph
+      summary: 探索、最短路、全域木、連結性、LCA、HLD などです。
+      links: [{label: 一覧, href: docs/graph/README.md}]
+    - id: math
+      name: 数学
+      kind: lib.math
+      summary: 素数と約数、組み合わせ、行列、剰余、畳み込み、幾何などです。
+      links: [{label: 一覧, href: docs/math/README.md}]
+    - id: string
+      name: 文字列
+      kind: lib.string
+      summary: 文字列の照合、接尾辞配列、回文、編集距離などです。
+      links: [{label: 一覧, href: docs/string/README.md}]
+    - id: search
+      name: 探索
+      kind: lib.search
+      summary: 配列と関数の二分探索などです。
+      links: [{label: 一覧, href: docs/search/README.md}]
+    - id: sort
+      name: ソート
+      kind: lib.sort
+      summary: 配列の並べ替えと、比較用のソートアルゴリズムです。
+      links: [{label: 一覧, href: docs/sort/README.md}]
+    - id: io
+      name: 入出力
+      kind: lib.io
+      summary: 高速な標準入力と標準出力です。Java 24 用と Java 17 用があります。
+      links: [{label: 一覧, href: docs/io/README.md}]
+    - id: util
+      name: 汎用の処理
+      kind: lib.util
+      summary: 配列の変換、順列、関数型のインターフェースなどです。
+      links: [{label: 一覧, href: docs/util/README.md}]

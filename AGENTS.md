@@ -7,6 +7,7 @@
 - `src/patterns/` は、読んで写経・改変するためのコード。安定した再利用 API としては扱わない。
 - `test/` はテストのソースルート。`test/example/` は利用例、`test/unit/` はローカルの正しさの検査、`test/judge/` はオンラインジャッジ用のプログラム、`test/benchmark/` は性能測定のドライバと比較用の実装。
 - `docs/` は、モジュールの README、詳細な Guide、ベンチマークの実行スクリプト。
+- `site/data/` は、`README.md` と `docs/` を載せる[サイト](https://nsubaru11.github.io/competitive-programming-java-library/)の設定。サイトを作る処理は [competitive-programming-tools](https://github.com/nsubaru11/competitive-programming-tools/blob/main/site/DEVELOPMENT.md) にあり、`main` へ push すると公開される。
 - 高速 I/O は実行環境で分ける。`lib.io` は Java 24 向けに最適化し、`lib.io.compat17` は Java 17 互換を保つ。
 - 作者の [competitive-programming](https://github.com/nsubaru11/competitive-programming) では、`library/java/` の submodule として使う。配置は自由で、ランナーは `setlib <src/lib のパス>` で指定したフォルダを読む。
 
@@ -67,6 +68,7 @@
 - 単体テストは `test/unit/<area>/<Target>Test.java` に置き、JUnit Jupiter で書く。テストクラスの名前を `Test` にしない（`@Test` がそのクラスを指してしまう）。Guide と Javadoc に書いた振る舞いだけを検査し、ライブラリが検査しない不正な入力はテストしない。残りの規則は [test/unit/README.md](test/unit/README.md) にある。
 - Java 24 のスモークコンパイル（PowerShell）：`javac --release 24 -encoding UTF-8 -d out (rg --files src -g '*.java')`
 - 実行できる利用例は、完全修飾名で実行する。`test/unit/` 以外のテストソースを `out` に対してコンパイルしたあと、Windows では `java -cp "out;out/test" example.graph.KruskalExample` のようにする。配置とコマンドは [test/README.md](test/README.md) にある。
+- `README.md`、`docs/`、`site/data/` を変えたら、サイトのリンク切れと数式を確かめる。competitive-programming-tools を取得し、`bun install` のあと、このリポジトリのルートで `bun <取得したフォルダ>/site/build.ts --root .` を実行する。画面で見るときは `build.ts` を `dev.ts` に替える。
 - Java 24 のベンチマークの入口は、`docs/io/java24/benchmark/run_tests_24.sh` と `.bat`。生成物はそのフォルダの `work/` に置く。
 
 ## 提出との連携
