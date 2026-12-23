@@ -67,6 +67,6 @@
 - [HLD 利用ガイド](./HLDGuide.md)
 - [LCA 利用ガイド](./LCAGuide.md)
 - [RerootingDP 利用ガイド](./RerootingDPGuide.md)
-- [EulerTour](../../ds/eulertour/README.md)
+- [EulerTour](../eulertour/README.md)
 - [CentroidDecomposition](../centroiddecomposition/README.md)
 - [RootedTree と一般グラフのコア](../core/README.md)

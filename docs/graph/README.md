@@ -7,6 +7,7 @@
 | [重心分解](./centroiddecomposition/README.md) | Centroid Decomposition                                  |
 | [連結性](./connectivity/README.md)            | 橋・関節点の検出                                        |
 | [グラフ基盤](./core/README.md)                | 有向・無向グラフ、探索、SCC、二部判定                   |
+| [Euler Tour](./eulertour/README.md)           | 木の頂点の入場と退場を並べたイベント列                  |
 | [最大流](./maxflow/README.md)                 | Dinic法などの最大流                                     |
 | [最小費用流](./mincostflow/README.md)         | Min-Cost Flow                                           |
 | [全域木](./minimumspanningtree/README.md)     | Kruskal法、Prim法                                       |
@@ -30,7 +31,7 @@
 
 ## 内部パッケージ
 
-| パッケージ       | ドキュメント                                                                |
-|------------------|-----------------------------------------------------------------------------|
-| `lib.graph`      | グラフ本体・各アルゴリズムのソースは上の分野別READMEを参照してください。    |
-| `lib.graph.tree` | [木アルゴリズム](./tree/README.md)、[Euler Tour](../ds/eulertour/README.md) |
+| パッケージ       | ドキュメント                                                             |
+|------------------|--------------------------------------------------------------------------|
+| `lib.graph`      | グラフ本体・各アルゴリズムのソースは上の分野別READMEを参照してください。 |
+| `lib.graph.tree` | [木アルゴリズム](./tree/README.md)、[Euler Tour](./eulertour/README.md)  |
