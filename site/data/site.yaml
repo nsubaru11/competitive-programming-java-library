@@ -8,3 +8,5 @@ footer:
   - {label: ソースコード, href: https://github.com/nsubaru11/competitive-programming-java-library}
   - {label: 不具合と要望, href: https://github.com/nsubaru11/competitive-programming-java-library/issues}
   - {label: ライセンス, href: README.md#ライセンス}
+  - {label: 解答の検索, href: https://nsubaru11.github.io/competitive-programming/}
+  - {label: 補助ツール, href: https://nsubaru11.github.io/competitive-programming-tools/}
