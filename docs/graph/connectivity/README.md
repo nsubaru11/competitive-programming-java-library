@@ -6,10 +6,10 @@
 
 ## クラス一覧
 
-| クラス                       | 用途                                     | Guide                                       | ソース                                                                               | 利用例                                                          | テスト                                                 |
-|------------------------------|------------------------------------------|---------------------------------------------|--------------------------------------------------------------------------------------|-----------------------------------------------------------------|--------------------------------------------------------|
-| `Connectivity`               | - 橋・関節点の検出                       | [ConnectivityGuide](./ConnectivityGuide.md) | [Connectivity](../../../src/lib/graph/Connectivity.java)                             | [Example](../../../test/example/graph/ConnectivityExample.java) | [Unit](../../../test/unit/graph/ConnectivityTest.java) |
-| `OfflineDynamicConnectivity` | OfflineDynamicConnectivityの用途・状態。 | —                                           | [OfflineDynamicConnectivity](../../../src/lib/graph/OfflineDynamicConnectivity.java) | —                                                               | —                                                      |
+| クラス                       | 用途                                   | Guide                                       | ソース                                                                               | 利用例                                                          | テスト                                                 |
+|------------------------------|----------------------------------------|---------------------------------------------|--------------------------------------------------------------------------------------|-----------------------------------------------------------------|--------------------------------------------------------|
+| `Connectivity`               | 橋・関節点の検出                       | [ConnectivityGuide](./ConnectivityGuide.md) | [Connectivity](../../../src/lib/graph/Connectivity.java)                             | [Example](../../../test/example/graph/ConnectivityExample.java) | [Unit](../../../test/unit/graph/ConnectivityTest.java) |
+| `OfflineDynamicConnectivity` | 辺の追加・削除を伴う連結判定の一括処理 | —                                           | [OfflineDynamicConnectivity](../../../src/lib/graph/OfflineDynamicConnectivity.java) | —                                                               | —                                                      |
 
 ## 実装クラス
 
