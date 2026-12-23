@@ -35,15 +35,15 @@
 | 解答へ貼り付けます。           | `src/lib`の必要なクラスを解答のファイルへコピーします。依存するクラスは各Guideの「依存関係」で確かめます。              |
 | importして提出時に展開します。 | [Local Runner](https://github.com/nsubaru11/competitive-programming-tools/blob/main/local-runner/README.md)を使います。 |
 
-Local Runnerを使うと、`import lib.ds.unionfind.UnionFind;`のように通常のimportで書いた解答を、提出用の1つのソースへ展開できます。このリポジトリを入手し、`setlib`に`src/lib`を指定します。
+Local Runnerを使うと、`import lib.ds.unionfind.UnionFind;`のように通常のimportで書いた解答を、提出用の1つのソースへ展開できます。このリポジトリを入手し、`lr setlib`に`src/lib`を指定します。
 
 ```bash
 git clone https://github.com/nsubaru11/competitive-programming-java-library.git
-setlib competitive-programming-java-library/src/lib
+lr setlib competitive-programming-java-library/src/lib
 ```
 
-- `src/patterns`は読んで写すための雛形です。importして使う対象ではないので、`setlib`には`src/lib`を指定します。
-- 展開の規則と、展開できない書き方（`import static`、完全修飾の参照）は、[Javaのライブラリを使う](https://github.com/nsubaru11/competitive-programming-tools/blob/main/local-runner/README.md#java-のライブラリを使う)を参照してください。
+- `src/patterns`は読んで写すための雛形です。importして使う対象ではないので、`lr setlib`には`src/lib`を指定します。
+- 展開の規則と、展開できない書き方（`import static`など）は、[Javaのライブラリを使う](https://github.com/nsubaru11/competitive-programming-tools/blob/main/local-runner/README.md#java-のライブラリを使う)を参照してください。
 - IDEで補完を使うには、`src`をソースルートに追加します。
 
 ## 実装環境

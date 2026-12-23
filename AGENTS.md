@@ -9,7 +9,7 @@
 - `docs/` は、モジュールの README、詳細な Guide、ベンチマークの実行スクリプト。
 - `site/data/` は、`README.md` と `docs/` を載せる[サイト](https://nsubaru11.github.io/competitive-programming-java-library/)の設定。サイトを作る処理は [competitive-programming-tools](https://github.com/nsubaru11/competitive-programming-tools/blob/main/site/DEVELOPMENT.md) にあり、`main` へ push すると公開される。
 - 高速 I/O は実行環境で分ける。`lib.io` は Java 24 向けに最適化し、`lib.io.compat17` は Java 17 互換を保つ。
-- 作者の [competitive-programming](https://github.com/nsubaru11/competitive-programming) では、`library/java/` の submodule として使う。配置は自由で、ランナーは `setlib <src/lib のパス>` で指定したフォルダを読む。
+- 作者の [competitive-programming](https://github.com/nsubaru11/competitive-programming) では、`library/java/` の submodule として使う。配置は自由で、ランナーは `lr setlib <src/lib のパス>` で指定したフォルダを読む。
 
 ## 作業に応じて読む文書
 
@@ -45,9 +45,9 @@
 
 ### バンドラとの互換
 
-- `lib.*` の import は、提出側のバンドラが推移的に展開する。次は互換性がないので使わない。
-    - `import static lib...`
-    - メソッド本文中の完全修飾名（`lib.ds.UnionFind` など）
+- `lib.*` の import は、提出側のバンドラが推移的に展開する。次は使わない。
+    - `import static lib...`（バンドラが展開できない）
+    - メソッド本文中の完全修飾名（`lib.ds.UnionFind` など。展開はできるが、依存は通常の import で表す）
 - トップレベル型の単純名が、ほかとぶつからないようにする。同じパッケージの中だけで暗黙に参照している兄弟クラスも、推移的な依存になることに注意する。
 - 古い `Algorithms/` や `DataStructures/` のパス、デフォルトパッケージを前提にした説明を足さない。
 
@@ -74,7 +74,7 @@
 ## 提出との連携
 
 - 解答は、ローカルで編集するときは `import lib.ds.UnionFind;` のような通常の import を使う。
-- import に頼った生のソースは、AtCoder に提出できない。ランナーの `run`、`localtest`、`test`、`tomain`、`submit` は、すべてバンドルしたソースを対象にする。
+- import に頼った生のソースは、AtCoder に提出できない。ランナーの `lr run`、`lr test`、`lr localtest`、`lr crosscheck`、`lr submit`、`lr tomain`、`lr toclip` は、すべてバンドルしたソースを対象にする。
 - 手動の代替手段を残す。バンドルされるクラスの完全修飾名は、`src/` のソースに対応する。バンドラの出力は、展開したクラスの一覧を報告する。
 
 ## Git

@@ -102,4 +102,4 @@ deque の Judge は `removeFirst` / `removeLast`、MoAlgorithm の Judge1・Judg
 
 `import lib.ds.arrays.*;` と `import lib.util.*;` を使います。
 
-提出用ソースでは通常の `lib.*` import を使用し、AtCoder 側のバンドラで展開します。
+解答では通常の `lib.*` import を使用し、提出するときに [Local Runner](https://github.com/nsubaru11/competitive-programming-tools/blob/main/local-runner/README.md) で展開します。
