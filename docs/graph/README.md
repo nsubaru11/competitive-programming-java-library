@@ -21,13 +21,13 @@
 
 | クラス                                 | ソース                                                                            | 分野                       |
 |----------------------------------------|-----------------------------------------------------------------------------------|----------------------------|
-| `BipartiteMatching`                    | [BipartiteMatching](../../src/lib/graph/BipartiteMatching.java)                   | 二部グラフの最大マッチング |
-| `GeneralMatching`                      | [GeneralMatching](../../src/lib/graph/GeneralMatching.java)                       | 一般グラフの最大マッチング |
-| `DominatorTree`                        | [DominatorTree](../../src/lib/graph/DominatorTree.java)                           | 有向グラフの支配木         |
-| `EulerianTrail`                        | [EulerianTrail](../../src/lib/graph/EulerianTrail.java)                           | オイラー路・オイラー閉路   |
+| `BipartiteMatching`（未実装）          | [BipartiteMatching](../../src/lib/graph/BipartiteMatching.java)                   | 二部グラフの最大マッチング |
+| `GeneralMatching`（未実装）            | [GeneralMatching](../../src/lib/graph/GeneralMatching.java)                       | 一般グラフの最大マッチング |
+| `DominatorTree`（未実装）              | [DominatorTree](../../src/lib/graph/DominatorTree.java)                           | 有向グラフの支配木         |
+| `EulerianTrail`（未実装）              | [EulerianTrail](../../src/lib/graph/EulerianTrail.java)                           | オイラー路・オイラー閉路   |
 | `Johnson`（未実装）                    | [Johnson](../../src/lib/graph/Johnson.java)                                       | 全頂点対最短路             |
 | `OfflineDynamicConnectivity`（未実装） | [OfflineDynamicConnectivity](../../src/lib/graph/OfflineDynamicConnectivity.java) | オフライン動的連結性       |
-| `StoerWagner`                          | [StoerWagner](../../src/lib/graph/StoerWagner.java)                               | 大域最小カット             |
+| `StoerWagner`（未実装）                | [StoerWagner](../../src/lib/graph/StoerWagner.java)                               | 大域最小カット             |
 
 ## 内部パッケージ
 

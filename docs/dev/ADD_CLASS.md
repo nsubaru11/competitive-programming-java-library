@@ -17,7 +17,7 @@
 6. Guide を [GuideTemplate.md](../GuideTemplate.md) に沿って書く。書き方は [DOC_WRITING.md](DOC_WRITING.md) にある。
 7. モジュールの README（`docs/<package>/README.md`）に、クラスの行を足す。「利用例」と「テスト」の列のリンクが、実在するファイルを指すかを確かめる。
 8. 参考にした資料があれば、参考資料の文書を [ReferenceTemplate.md](../ReferenceTemplate.md) に沿って書き、モジュールの README と Guide からリンクする。
-9. 実装したクラスが TODO だけだったなら、`docs/STATUS.md` の件数と一覧を更新する。
+9. 実装したクラスが TODO だけだったなら、README に付けた「未実装」の印を消し、`docs/STATUS.md` の件数と一覧を更新する。
 10. ルートの `README.md` に影響があれば更新する。
 
 ## 検証

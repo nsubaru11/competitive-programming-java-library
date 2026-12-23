@@ -25,19 +25,19 @@
 
 独立した実装や、専用READMEをまだ持たないクラスは、ソースから確認できます。
 
-| クラス                                    | ソース                                                                                                                                                    | 主な用途                              |
-|-------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
-| `CartesianTree`（実装予定）               | [CartesianTree](../../src/lib/ds/CartesianTree.java)                                                                                                      | 配列からCartesian Treeを構築          |
-| `DisjointSparseTable`（実装予定）         | [DisjointSparseTable](../../src/lib/ds/DisjointSparseTable.java)                                                                                          | 静的な区間演算を定数時間で問い合わせ  |
-| `IntCollection` / `LongCollection`        | [IntCollection.java](../../src/lib/ds/IntCollection.java) · [LongCollection.java](../../src/lib/ds/LongCollection.java)                                   | プリミティブ整数コレクションの共通API |
-| `IntervalSet`（実装予定）                 | [IntervalSet](../../src/lib/ds/IntervalSet.java)                                                                                                          | 整数区間集合                          |
-| `SlidingWindowAggregation`（実装予定）    | [SlidingWindowAggregation](../../src/lib/ds/SlidingWindowAggregation.java)                                                                                | モノイド上のキュー集約                |
-| `SegmentTreeBeats`（実装予定）            | [SegmentTreeBeats](../../src/lib/ds/segmenttree/SegmentTreeBeats.java)                                                                                    | 区間chmin/chmaxを扱うセグメント木     |
-| `ImplicitTreap`（実装予定）               | [ImplicitTreap](../../src/lib/ds/set/ImplicitTreap.java)                                                                                                  | 列を管理する暗黙Treap                 |
-| `LinkCutTree`（実装予定）                 | [LinkCutTree](../../src/lib/ds/tree/LinkCutTree.java)                                                                                                     | 動的森上のパス操作                    |
-| `BinaryTrie`（実装予定）                  | [BinaryTrie](../../src/lib/ds/trie/BinaryTrie.java)                                                                                                       | 整数キーTrie                          |
-| `RollbackUnionFind` / `WeightedUnionFind` | [RollbackUnionFind.java](../../src/lib/ds/unionfind/RollbackUnionFind.java) · [WeightedUnionFind.java](../../src/lib/ds/unionfind/WeightedUnionFind.java) | 巻き戻し・ポテンシャル管理の実装予定  |
-| `WaveletMatrix`                           | [WaveletMatrix](../../src/lib/ds/WaveletMatrix.java)                                                                                                      | 静的数列の順位・頻度クエリの実装予定  |
+| クラス                                                        | ソース                                                                                                                                                    | 主な用途                              |
+|---------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
+| `CartesianTree`（未実装）                                     | [CartesianTree](../../src/lib/ds/CartesianTree.java)                                                                                                      | 配列からCartesian Treeを構築          |
+| `DisjointSparseTable`（未実装）                               | [DisjointSparseTable](../../src/lib/ds/DisjointSparseTable.java)                                                                                          | 静的な区間演算を定数時間で問い合わせ  |
+| `IntCollection` / `LongCollection`                            | [IntCollection.java](../../src/lib/ds/IntCollection.java) · [LongCollection.java](../../src/lib/ds/LongCollection.java)                                   | プリミティブ整数コレクションの共通API |
+| `IntervalSet`（未実装）                                       | [IntervalSet](../../src/lib/ds/IntervalSet.java)                                                                                                          | 整数区間集合                          |
+| `SlidingWindowAggregation`（未実装）                          | [SlidingWindowAggregation](../../src/lib/ds/SlidingWindowAggregation.java)                                                                                | モノイド上のキュー集約                |
+| `SegmentTreeBeats`（未実装）                                  | [SegmentTreeBeats](../../src/lib/ds/segmenttree/SegmentTreeBeats.java)                                                                                    | 区間chmin/chmaxを扱うセグメント木     |
+| `ImplicitTreap`（未実装）                                     | [ImplicitTreap](../../src/lib/ds/set/ImplicitTreap.java)                                                                                                  | 列を管理する暗黙Treap                 |
+| `LinkCutTree`（未実装）                                       | [LinkCutTree](../../src/lib/ds/tree/LinkCutTree.java)                                                                                                     | 動的森上のパス操作                    |
+| `BinaryTrie`（未実装）                                        | [BinaryTrie](../../src/lib/ds/trie/BinaryTrie.java)                                                                                                       | 整数キーTrie                          |
+| `RollbackUnionFind`（未実装） / `WeightedUnionFind`（未実装） | [RollbackUnionFind.java](../../src/lib/ds/unionfind/RollbackUnionFind.java) · [WeightedUnionFind.java](../../src/lib/ds/unionfind/WeightedUnionFind.java) | 巻き戻し・ポテンシャル管理の実装予定  |
+| `WaveletMatrix`（未実装）                                     | [WaveletMatrix](../../src/lib/ds/WaveletMatrix.java)                                                                                                      | 静的数列の順位・頻度クエリの実装予定  |
 
 ## 内部パッケージ
 
@@ -50,6 +50,6 @@
 | `lib.ds.segmenttree`   | [Segment Tree](./segmenttree/README.md)、[2D](./segmenttree2d/README.md)、[Persistent](./persistentsegmenttree/README.md) |
 | `lib.ds.set`           | [AVL Tree](./avltree/README.md)、[Binary Search Tree](./binarysearchtree/README.md)、[Skip List](./skiplist/README.md)    |
 | `lib.ds.sparsetable`   | [Sparse Table](./sparsetable/README.md)                                                                                   |
-| `lib.ds.tree`          | [`LinkCutTree`](../../src/lib/ds/tree/LinkCutTree.java)（実装予定）                                                       |
+| `lib.ds.tree`          | [`LinkCutTree`](../../src/lib/ds/tree/LinkCutTree.java)（未実装）                                                         |
 | `lib.ds.trie`          | [Trie](./trie/README.md)                                                                                                  |
 | `lib.ds.unionfind`     | [Union-Find](./unionfind/README.md)、[Persistent](./persistentunionfind/README.md)                                        |
