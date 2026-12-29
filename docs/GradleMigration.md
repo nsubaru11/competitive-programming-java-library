@@ -75,7 +75,7 @@ library/java/
 
 ### JDK
 
-- [ビルド定義](../build.gradle.kts)の toolchain でコンパイルとテストに JDK 24 を指定します。CI は `actions/setup-java` で JDK 24 を用意します。手元では JDK 24 が `JAVA_HOME` または標準の場所に必要です。Gradle による自動ダウンロードは行いません。
+- [ビルド定義](../build.gradle.kts)の toolchain でコンパイルとテストに JDK 24 を指定します。CI は `actions/setup-java` で、JDK 24 と、Gradle を動かす JDK 25 を用意します。手元では JDK 24 が `JAVA_HOME` または標準の場所に必要です。Gradle による自動ダウンロードは行いません。
 - `src/lib/io/compat17/` は別タスク `compileCompat17` で `--release 17` のコンパイルだけを確認します。
 
 ### 導入時の構成案
@@ -219,7 +219,7 @@ JUnit へ移行したファイルから削除します。移行完了までは `
 
 ## 6. CI
 
-- [Java tests](../.github/workflows/test.yml) で JDK 24 と Gradle Wrapper を使います。検査内容は[テストの手順](../test/README.md#github-actions)にまとめています。
+- [Java tests](../.github/workflows/test.yml) で Gradle Wrapper を使います。Gradle は長期サポート版の JDK 25 で動かし、コンパイルとテストは JDK 24 で行います。検査内容は[テストの手順](../test/README.md#github-actions)にまとめています。
 - Action は既存方針に従って SHA で固定します。
 - `.github/dependabot.yml` に `package-ecosystem: gradle` を追加します。
 - Gradle 導入後、Qodana が Gradle プロジェクトとして解析できることを確認します。

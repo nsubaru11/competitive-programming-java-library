@@ -25,6 +25,9 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: "24"
+          # コンパイルとテストは 24（toolchain）で行い、Gradle は 25 で動かす。最後に書いたものが JAVA_HOME になる。
+          java-version: |
+            24
+            25
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - run: bash ./gradlew check
+      - run: bash ./gradlew check -Porg.gradle.java.installations.fromEnv=JAVA_HOME_24_X64
