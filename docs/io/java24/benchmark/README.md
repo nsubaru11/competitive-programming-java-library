@@ -18,12 +18,12 @@
 ## 使い方
 
 ```bash
-# Linux / WSL（リポジトリのどこから実行してもよい）
+# Linux / WSL（リポジトリのルートで実行）
 "./docs/io/java24/benchmark/run_tests_24.sh" [RUN_COUNT] [TOKEN_COUNT] [STRING_PRINT_COUNT]
 ```
 
 ```bat
-:: Windows
+:: Windows（リポジトリのルートで実行）
 "docs\io\java24\benchmark\run_tests_24.bat" [RUN_COUNT] [TOKEN_COUNT] [STRING_PRINT_COUNT]
 ```
 
