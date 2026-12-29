@@ -34,11 +34,15 @@ main への push、プルリクエスト、手動実行で、次のワークフ�
 - [Java tests](../.github/workflows/test.yml) は Gradle の `check` を実行します。Gradle は JDK 25 で動かし、コンパイルとテストは JDK 24 で行います。JDK 24 は更新が終わっているので、24.0.2 のファイルを配布元の GitHub から直接取り、ハッシュ値で確かめます。通常の JUnit テスト、JaCoCo レポートの生成、Java 17 互換性の検査を含みます。時間計測用の `slowTest` は実行しません。
 - [Qodana](../.github/workflows/qodana_code_quality.yml) はプロジェクト全体を静的解析します。Action を更新するときは、[linter の設定](../qodana.yaml)も同じ年とリリース番号にそろえます。
 
-### 静的解析の基準の設定
+### 静的解析の基準
 
-1. Qodana を手動実行し、成果物 `qodana-sarif` から `qodana.sarif.json` を取得します。保存期間は7日です。
-2. 指摘内容と公開してよい情報だけが含まれていることを確認し、基準として採用するファイルを `.qodana/baseline.sarif.json` に置きます。
-3. このファイルを含む変更で CI を確認します。基準があるときに限り、新規の Critical または High の指摘が1件でもあれば失敗します。
+[.qodana/baseline.sarif.json](../.qodana/baseline.sarif.json) に、確認済みの指摘を記録しています。Qodana は、ここに無い指摘だけを新しいものとして表示し、重大度が Critical のものが1件でもあれば失敗します。High 以下は表示だけで、失敗にはしません。
+
+指摘が大きく変わったときや、Qodana のバージョンを上げたときは、次の手順で作り直します。
+
+1. Qodana を手動実行し、成果物 `qodana-baseline` から `baseline.sarif.json` を取得します。照合に使う項目だけを残したファイルで、保存期間は7日です。
+2. 新しい指摘を読みます。直す予定のものは、ファイルの `results` から除くと、直すまで新しい指摘として表示されます。
+3. 公開してよい情報だけが含まれていることを確かめ、`.qodana/baseline.sarif.json` を置き換えます。
 
 ## コマンドライン
 

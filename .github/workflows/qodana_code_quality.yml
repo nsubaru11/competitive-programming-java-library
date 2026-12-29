@@ -27,7 +27,8 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      # 初回は既存の指摘を確認し、採用した SARIF をリポジトリに置く。
+      # 基準に無い Critical の指摘があれば失敗にする。High は IDE の警告に当たり、
+      # 閉じ忘れの警告などが新しいコードでもよく出るので、表示だけにする。
       - name: Enable quality gate for new problems
         id: baseline
         if: hashFiles('.qodana/baseline.sarif.json') != ''
@@ -36,7 +37,6 @@ jobs:
           failureConditions:
             severityThresholds:
               critical: 0
-              high: 0
           YAML
           echo 'args=--baseline .qodana/baseline.sarif.json' >> "$GITHUB_OUTPUT"
 
@@ -50,10 +50,19 @@ jobs:
           upload-result: false
           push-fixes: none
 
+      # 解析結果にはコミットの作者のメールアドレスなどが入るので、基準との照合に使う項目だけを残す。
+      - name: Create a baseline from the result
+        if: github.event_name == 'workflow_dispatch' && !cancelled()
+        run: |
+          jq '{"$schema": ."$schema", version, runs: [.runs[] | {
+            tool: {driver: {name: .tool.driver.name}},
+            results: [.results[] | select(.baselineState != "absent") | del(.baselineState)]
+          }]}' "$RUNNER_TEMP/qodana/results/qodana.sarif.json" > "$RUNNER_TEMP/baseline.sarif.json"
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.event_name == 'workflow_dispatch' && !cancelled()
         with:
-          name: qodana-sarif
-          path: ${{ runner.temp }}/qodana/results/qodana.sarif.json
+          name: qodana-baseline
+          path: ${{ runner.temp }}/baseline.sarif.json
           if-no-files-found: error
           retention-days: 7
