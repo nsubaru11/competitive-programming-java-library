@@ -46,7 +46,7 @@ main への push、プルリクエスト、手動実行で、次のワークフ�
 
 ## コマンドライン
 
-Gradle Wrapper を使うため、Gradle 本体のインストールは不要です。コンパイルとテストには Gradle の toolchain が JDK 24 を使います。`JAVA_HOME` または標準の場所に JDK 24 を用意してください。Windows では `.\gradlew.bat`、Linux では `bash ./gradlew` で以下のタスクを実行できます。
+Gradle Wrapper を使うため、Gradle 本体のインストールは不要です。コンパイルとテストには Gradle の toolchain が JDK 24 を使います。`JAVA_HOME` または標準の場所に JDK 24 を用意してください。Windows では `.\gradlew.bat`、Linux では `./gradlew` で以下のタスクを実行できます。
 
 | コマンド             | 内容                                                                                  |
 |----------------------|---------------------------------------------------------------------------------------|
