@@ -75,7 +75,7 @@ library/java/
 
 ### JDK
 
-- [ビルド定義](../build.gradle.kts)の toolchain でコンパイルとテストに JDK 24 を指定します。CI は `actions/setup-java` で、JDK 24 と、Gradle を動かす JDK 25 を用意します。手元では JDK 24 が `JAVA_HOME` または標準の場所に必要です。Gradle による自動ダウンロードは行いません。
+- [ビルド定義](../build.gradle.kts)の toolchain でコンパイルとテストに JDK 24 を指定します。CI は `actions/setup-java` で、ハッシュ値を確かめた JDK 24.0.2 と、Gradle を動かす JDK 25 を用意します。手元では JDK 24 が `JAVA_HOME` または標準の場所に必要です。Gradle による自動ダウンロードは行いません。
 - `src/lib/io/compat17/` は別タスク `compileCompat17` で `--release 17` のコンパイルだけを確認します。
 
 ### 導入時の構成案

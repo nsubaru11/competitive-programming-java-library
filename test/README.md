@@ -31,7 +31,7 @@ JUnit のテストはガターから1件ずつ実行できます。example・jud
 
 main への push、プルリクエスト、手動実行で、次のワークフローを独立して実行します。
 
-- [Java tests](../.github/workflows/test.yml) は Gradle の `check` を実行します。Gradle は JDK 25 で動かし、コンパイルとテストは JDK 24 で行います。通常の JUnit テスト、JaCoCo レポートの生成、Java 17 互換性の検査を含みます。時間計測用の `slowTest` は実行しません。
+- [Java tests](../.github/workflows/test.yml) は Gradle の `check` を実行します。Gradle は JDK 25 で動かし、コンパイルとテストは JDK 24 で行います。JDK 24 は更新が終わっているので、24.0.2 のファイルを配布元の GitHub から直接取り、ハッシュ値で確かめます。通常の JUnit テスト、JaCoCo レポートの生成、Java 17 互換性の検査を含みます。時間計測用の `slowTest` は実行しません。
 - [Qodana](../.github/workflows/qodana_code_quality.yml) はプロジェクト全体を静的解析します。Action を更新するときは、[linter の設定](../qodana.yaml)も同じ年とリリース番号にそろえます。
 
 ### 静的解析の基準の設定
