@@ -86,14 +86,15 @@
 - 整数演算のオーバーフローは呼び出し側の制約で避けます。
 - mod なしの`nCr`は、途中の値 $\binom{n}{i-1} (n-i+1)$ が`long`に収まることを前提とします。
 - `floorSqrt`、`ceilSqrt`、`floorCbrt`、`ceilCbrt`、各対数は `n > 0` の入力を前提とします。`n <= 0` では 0 を返します。
-- `modInv`、`invFact`、mod付き`nCr`は素数modを前提とします。
+- `modInv`、`invFact`、mod付き`nCr`・`nHr`は素数modを前提とします。`modInv`の`a`は`mod`の倍数を除き、`invFact`は`n < mod`、mod付き`nCr`・`nHr`は`r < mod`とします。
 - `modPow`、`modFact`、mod付き`nPr`自体は素数modを必要としません。
 - 同じmodで多数の組み合わせを求める場合は`FactorialTable`を使用します。
 - `stirlingNumber2`は`S(0, 0) = 1`、`S(n, 0) = 0 (n > 0)`として扱います。
 
 ## 性能特性
 
-- `min`、`max`、`diff`、`fact`: $\mathcal{O}(1)$
+- 2値・3値の`min`、`max`と、`diff`、`fact`: $\mathcal{O}(1)$
+- 可変長の`min`、`max`: 要素数を`n`として $\mathcal{O}(n)$
 - `pow`、`modPow`、`gcd`、`exgcd`: $\mathcal{O}(\log N)$
 - `modFact`: $\mathcal{O}(n)$
 - `nCr`、`nPr`、`nHr`: $\mathcal{O}(r)$
