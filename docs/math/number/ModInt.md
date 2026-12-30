@@ -17,6 +17,10 @@
 | `value()` / `mod()`               | 値と法を返します。       |
 | `intValue()` / `longValue()` ほか | `Number`として値を変換   |
 
+## 利用例
+
+[ModIntExample.java](../../../test/example/math/number/ModIntExample.java)
+
 ## 注意事項
 
 - 値はコンストラクタで正規化されません。
