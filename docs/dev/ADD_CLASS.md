@@ -22,7 +22,7 @@
 
 ## 検証
 
-- `./gradlew test` を実行する。`lib.io.compat17` に触れたなら、`./gradlew check` も実行する。
+- `./gradlew test` を実行する。`lib.io.compat17` に触れたなら、代わりに `./gradlew check` を実行する（`test` と、Java 17 との互換の検査を含む）。
 - 本文中に `import static lib` と完全修飾名（`lib.ds.UnionFind` のような参照）が残っていないかを、grep で確かめる。
 - 作業で作った一時のビルド成果物と編集スクリプトは、削除する。`out/` に残さない。
 
