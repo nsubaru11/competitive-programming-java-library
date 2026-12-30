@@ -56,5 +56,5 @@
 
 - グラフ本体と内部配列へ直接アクセスするアルゴリズムのパッケージは`lib.graph`です。
 - 辺配列の容量はコンストラクタで固定され、自動拡張されません。
-- `Tree`と`RootedTree`は`lib.graph.tree`にあり、一般グラフとは独立した木専用の内部表現を持ちます。
+- `Tree`と`RootedTree`は`lib.graph.tree`にあります。`Tree`は`UndirectedGraph`を、`RootedTree`は`Tree`を継承します。
 - 利用例は[UndirectedGraphExample.java](../../../test/example/graph/UndirectedGraphExample.java)、ローカル検証は[ConnectivityTest.java](../../../test/unit/graph/ConnectivityTest.java)、`GraphUtils`のオンラインジャッジ用コードは[Judge1.java](../../../test/judge/graph/graphutils/Judge1.java)・[Judge2.java](../../../test/judge/graph/graphutils/Judge2.java)・[Judge3.java](../../../test/judge/graph/graphutils/Judge3.java)を参照してください。各アルゴリズムの検証コードは分野別READMEに記載します。

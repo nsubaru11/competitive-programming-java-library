@@ -2,7 +2,7 @@
 
 ## 概要
 
-`lib.graph.tree` は木専用の表現と、木の構造を直接利用するアルゴリズムをまとめます。一般グラフの配列表現とは独立した API を持ちます。
+`lib.graph.tree` は木を保持するクラスと、木の構造を直接利用するアルゴリズムをまとめます。`Tree` は `UndirectedGraph` を、`RootedTree` は `Tree` を継承します。辺は [UndirectedGraph のメソッド](../core/UndirectedGraphGuide.md#1-構築更新)で追加します。
 
 ## クラス一覧
 
@@ -69,4 +69,4 @@
 - [RerootingDP 利用ガイド](./RerootingDPGuide.md)
 - [EulerTour](../eulertour/README.md)
 - [CentroidDecomposition](../centroiddecomposition/README.md)
-- [RootedTree と一般グラフのコア](../core/README.md)
+- [Graph Core](../core/README.md)
