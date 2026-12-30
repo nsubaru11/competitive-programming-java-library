@@ -9,17 +9,17 @@
 | [二分探索木](./binarysearchtree/README.md)                   | BST、Treap、B木、赤黒木                       |
 | [Fenwick Tree](./fenwick/README.md)                          | BIT、2D BIT、区間加算BIT                      |
 | [HashMap](./map/README.md)                                   | プリミティブ特化Map、ペア・トリプルキーMap    |
-| [Li Chao Tree](./lichaotree/README.md)                       | Li Chao Tree                                  |
-| [Persistent Segment Tree](./persistentsegmenttree/README.md) | 永続セグメント木                              |
-| [Persistent Union-Find](./persistentunionfind/README.md)     | 永続Union-Find                                |
+| [Li Chao Tree](./lichaotree/README.md)                       | Li Chao Tree（未実装）                        |
+| [Persistent Segment Tree](./persistentsegmenttree/README.md) | 永続セグメント木（未実装）                    |
+| [Persistent Union-Find](./persistentunionfind/README.md)     | 永続Union-Find（未実装）                      |
 | [Priority Queue](./priorityqueue/README.md)                  | 優先度キュー、indexed priority queue          |
 | [Segment Tree](./segmenttree/README.md)                      | 通常・遅延・二乗和セグメント木                |
-| [2D Segment Tree](./segmenttree2d/README.md)                 | 二次元セグメント木                            |
-| [Skip List](./skiplist/README.md)                            | Skip List                                     |
+| [2D Segment Tree](./segmenttree2d/README.md)                 | 二次元セグメント木（未実装）                  |
+| [Skip List](./skiplist/README.md)                            | Skip List（未実装）                           |
 | [Sparse Table](./sparsetable/README.md)                      | 静的区間クエリ                                |
 | [Trie](./trie/README.md)                                     | Trieと文字列・整数キーの派生構造              |
 | [Union-Find](./unionfind/README.md)                          | 素集合データ構造と派生実装                    |
-| [Wavelet Tree](./wavelettree/README.md)                      | Wavelet Tree                                  |
+| [Wavelet Tree](./wavelettree/README.md)                      | Wavelet Tree（未実装）                        |
 
 ## その他のクラス
 

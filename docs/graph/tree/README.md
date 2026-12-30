@@ -11,7 +11,7 @@
 | `HLD`                             | `HLD` は根付き木を heavy-first 順に線形化し、頂点パスや部分木を配列上の半開区間へ分解します。          | [HLDGuide](./HLDGuide.md)                 | [HLD](../../../src/lib/graph/tree/HLD.java)                                     | [Example](../../../test/example/graph/tree/HLDExample.java)         | [Unit](../../../test/unit/graph/tree/HLDTest.java) · [Judge1](../../../test/judge/graph/tree/hld/Judge1.java)                 |
 | `LCA`                             | `LCA` は、根付き木における2頂点の最小共通祖先（Lowest Common Ancestor: LCA）を高速に求めるクラスです。 | [LCAGuide](./LCAGuide.md)                 | [LCA](../../../src/lib/graph/tree/LCA.java)                                     | [Example](../../../test/example/graph/tree/LCAExample.java)         | [Unit](../../../test/unit/graph/tree/LCATest.java) · [Judge1](../../../test/judge/graph/tree/lca/Judge1.java)                 |
 | `RerootingDP`                     | `RerootingDP` は、全頂点を根とした木DPを実装するときに使う2方向の走査を提供します。                    | [RerootingDPGuide](./RerootingDPGuide.md) | [RerootingDP](../../../src/lib/graph/tree/RerootingDP.java)                     | [Example](../../../test/example/graph/tree/RerootingDPExample.java) | [Unit](../../../test/unit/graph/tree/RerootingDPTest.java) · [Judge1](../../../test/judge/graph/tree/rerootingdp/Judge1.java) |
-| `Tree`                            | 重み付き・重みなし木の保持、直径・直径長の計算                                                         | —                                         | [Tree](../../../src/lib/graph/tree/Tree.java)                                   | [Example](../../../test/example/graph/tree/TreeExample.java)        | [Unit](../../../test/unit/graph/tree/TreeTest.java) · [Judge2](../../../test/judge/graph/tree/core/Judge2.java)               |
+| `Tree`                            | 重み付き・重みなし木の保持、直径の辺数・重みの和の計算                                                 | —                                         | [Tree](../../../src/lib/graph/tree/Tree.java)                                   | [Example](../../../test/example/graph/tree/TreeExample.java)        | [Unit](../../../test/unit/graph/tree/TreeTest.java) · [Judge2](../../../test/judge/graph/tree/core/Judge2.java)               |
 | `RootedTree`                      | 親・親辺ID・深さ・部分木サイズ・根からの距離とpreorder区間                                             | —                                         | [RootedTree](../../../src/lib/graph/tree/RootedTree.java)                       | [Example](../../../test/example/graph/tree/RootedTreeExample.java)  | [Unit](../../../test/unit/graph/tree/RootedTreeTest.java) · [Judge1](../../../test/judge/graph/tree/core/Judge1.java)         |
 | `EulerTour`                       | 長さ `2N` の入退場イベント列                                                                           | —                                         | [EulerTour](../../../src/lib/graph/tree/EulerTour.java)                         | [Example](../../../test/example/graph/tree/EulerTourExample.java)   | [Unit](../../../test/unit/graph/tree/EulerTourTest.java)                                                                      |
 | `CentroidDecomposition`（未実装） | 重心分解木の構築                                                                                       | —                                         | [CentroidDecomposition](../../../src/lib/graph/tree/CentroidDecomposition.java) | —                                                                   | —                                                                                                                             |
@@ -22,7 +22,7 @@
 
 | クラス                                                                            | 状態       | 用途                                                       |
 |-----------------------------------------------------------------------------------|------------|------------------------------------------------------------|
-| [`Tree`](../../../src/lib/graph/tree/Tree.java)                                   | 一部未実装 | 重み付き・重みなし木の保持、直径・直径長の計算             |
+| [`Tree`](../../../src/lib/graph/tree/Tree.java)                                   | 一部未実装 | 重み付き・重みなし木の保持、直径の辺数・重みの和の計算     |
 | [`RootedTree`](../../../src/lib/graph/tree/RootedTree.java)                       | 実装済み   | 親・親辺ID・深さ・部分木サイズ・根からの距離とpreorder区間 |
 | [`HLD`](../../../src/lib/graph/tree/HLD.java)                                     | 実装済み   | Heavy-Light Decomposition、LCA、パス・部分木の区間分解     |
 | [`EulerTour`](../../../src/lib/graph/tree/EulerTour.java)                         | 実装済み   | 長さ `2N` の入退場イベント列                               |
@@ -38,7 +38,7 @@
 
 | 目的                                                     | クラス                  |
 |----------------------------------------------------------|-------------------------|
-| 木を入力して直径を求めます。                             | `Tree`                  |
+| 木を入力して直径の辺数・重みの和を求めます。             | `Tree`                  |
 | preorder順の部分木区間、祖先判定、根からの情報を得ます。 | `RootedTree`            |
 | 親頂点と親子間の論理辺IDを得ます。                       | `RootedTree`            |
 | LCA、距離、k-th ancestor、パスを区間分解します。         | `HLD`                   |

@@ -21,7 +21,7 @@
 
 ### [Convolution](../../../src/lib/math/polynomial/Convolution.java)
 
-- NTT、FFT、XOR・AND・OR、GCD・LCM 畳み込みの公開 API を提供します。
+- NTT、XOR・AND・OR、GCD・LCM 畳み込みの公開 API を提供します。
 - `convolveAnd` / `convolveOr`は、部分集合・上位集合ゼータ変換を用いて利用できます。`convolveXor`はFWHTを、`convolveGcd` / `convolveLcm`は倍数・約数ゼータ変換を用いて利用できます。
 - 通常の多項式畳み込みは、内部の変換長にかかわらず`a.length + b.length - 1`要素を返します。
 - NTTおよび3素数NTTとGarner復元による任意mod畳み込みを利用できます。FFTは未実装です。

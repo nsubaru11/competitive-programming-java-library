@@ -7,7 +7,7 @@
 | [変換](./conversions/README.md)                | 数値・文字・配列の変換                   |
 | [Dice](./dice/README.md)                       | サイコロの向きと回転                     |
 | [数字・桁](./digitutils/README.md)             | 桁数や十進表現の操作                     |
-| [分割統治](./divideconquer/README.md)          | Divide and Conquerに関する処理           |
+| [分割統治](./divideconquer/README.md)          | Divide and Conquerに関する処理（未完成） |
 | [書式化](./formatutils/README.md)              | 数値・配列の文字列化                     |
 | [関数型インターフェース](./function/README.md) | プリミティブ特化の関数型インターフェース |
 | [Mo's Algorithm](./moalgorithm/README.md)      | 区間クエリのオフライン処理               |

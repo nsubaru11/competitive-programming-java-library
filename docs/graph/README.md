@@ -4,16 +4,16 @@
 
 | 分野                                          | 主な実装                                                |
 |-----------------------------------------------|---------------------------------------------------------|
-| [重心分解](./centroiddecomposition/README.md) | Centroid Decomposition                                  |
+| [重心分解](./centroiddecomposition/README.md) | Centroid Decomposition（未実装）                        |
 | [連結性](./connectivity/README.md)            | 橋・関節点の検出                                        |
 | [グラフ基盤](./core/README.md)                | 有向・無向グラフ、探索、SCC、二部判定                   |
 | [Euler Tour](./eulertour/README.md)           | 木の頂点の入場と退場を並べたイベント列                  |
-| [最大流](./maxflow/README.md)                 | Dinic法などの最大流                                     |
-| [最小費用流](./mincostflow/README.md)         | Min-Cost Flow                                           |
+| [最大流](./maxflow/README.md)                 | Dinic法などの最大流（未実装）                           |
+| [最小費用流](./mincostflow/README.md)         | Min-Cost Flow（未実装）                                 |
 | [全域木](./minimumspanningtree/README.md)     | Kruskal法、Prim法                                       |
 | [最短路](./shortestpath/README.md)            | BFS、0-1 BFS、Dijkstra、Bellman-Ford、DAG、全点対最短路 |
 | [木アルゴリズム](./tree/README.md)            | LCA、HLD、全方位木DP、Euler Tourなど                    |
-| [2-SAT](./twosat/README.md)                   | 含意グラフと強連結成分分解による2-SAT                   |
+| [2-SAT](./twosat/README.md)                   | 含意グラフと強連結成分分解による2-SAT（未実装）         |
 
 ## 個別アルゴリズム
 
