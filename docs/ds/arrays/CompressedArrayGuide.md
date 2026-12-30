@@ -42,6 +42,7 @@ dense ranking に加え、competition ranking と modified competition ranking �
 - `java.util.Spliterator`
 - [`lib.sort.Sorter`](../../sort/Sorter.md)
 - [`lib.ds.IntCollection`](../../../src/lib/ds/IntCollection.java)
+- [`lib.ds.LongCollection`](../../../src/lib/ds/LongCollection.java)
 - [`lib.ds.arrays.IntArray`](../../../src/lib/ds/arrays/IntArray.java)
 - [`lib.ds.arrays.LongArray`](../../../src/lib/ds/arrays/LongArray.java)
 - [`lib.ds.arrays.RankType`](../../../src/lib/ds/arrays/RankType.java)

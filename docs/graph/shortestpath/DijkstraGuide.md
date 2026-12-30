@@ -25,6 +25,7 @@
 
 - [`Graph`](../core/GraphGuide.md)
 - [`LongIndexedPriorityQueue`](../../ds/priorityqueue/IndexedPriorityQueueGuide.md)
+- [`PathResult`](./PathResultGuide.md)
 
 ## API
 

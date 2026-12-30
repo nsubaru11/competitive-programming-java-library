@@ -24,6 +24,7 @@
 ## 依存関係
 
 - [`Graph`](../core/GraphGuide.md)
+- [`PathResult`](./PathResultGuide.md)
 
 ## API
 

@@ -21,9 +21,9 @@
 
 ## 依存関係
 
-- [`UndirectedGraph`](../core/UndirectedGraphGuide.md)
-- [`Kruskal`](./KruskalGuide.md)
-- [`Prim`](./PrimGuide.md)
+- `java.util.Arrays`
+
+このクラスだけでコンパイルできます。[`UndirectedGraph`](../core/UndirectedGraphGuide.md) を入力とする [`Kruskal`](./KruskalGuide.md) か [`Prim`](./PrimGuide.md) が、結果としてこのクラスを作ります。
 
 ## API
 

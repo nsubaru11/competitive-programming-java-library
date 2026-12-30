@@ -20,6 +20,8 @@
 ## 依存関係
 
 - `java.util.Objects`
+- [`lib.util.function.IntComparator`](../../src/lib/util/function/IntComparator.java)
+- [`lib.util.function.LongComparator`](../../src/lib/util/function/LongComparator.java)
 
 ## API
 
