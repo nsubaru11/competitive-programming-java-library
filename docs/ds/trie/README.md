@@ -2,7 +2,7 @@
 
 ## 概要
 
-このフォルダには、前方一致（Trie）および語尾一致（SuffixTrie）に特化したシンプルな木構造の実装と、各種派生Trie（RadixTrie / PatriciaTrie / TernarySearchTree / DoubleArrayTrie / SuffixArray）の実装が含まれます。
+このフォルダには、前方一致（Trie）および語尾一致（SuffixTrie）に特化したシンプルな木構造の実装と、各種派生Trie（RadixTrie / PatriciaTrie / TernarySearchTree / DoubleArrayTrie）の実装が含まれます。
 競技プログラミング環境でのコピペ利用を前提とした最小構成です。
 
 ## クラス一覧
@@ -15,7 +15,6 @@
 | `PatriciaTrie`              | ビット単位の分岐による二分Trie。開発中のため使用しません。           | —                                       | [PatriciaTrie](../../../src/lib/ds/trie/PatriciaTrie.java)             | —                                                                      | —                                                             |
 | `TernarySearchTree`         | 文字の大小で三方向に分岐する三分探索木                               | —                                       | [TernarySearchTree](../../../src/lib/ds/trie/TernarySearchTree.java)   | [Example](../../../test/example/ds/trie/TernarySearchTreeExample.java) | [Unit](../../../test/unit/ds/trie/TernarySearchTreeTest.java) |
 | `DoubleArrayTrie`           | BASE・CHECK の2配列を使う静的構築のTrie                              | —                                       | [DoubleArrayTrie](../../../src/lib/ds/trie/DoubleArrayTrie.java)       | [Example](../../../test/example/ds/trie/DoubleArrayTrieExample.java)   | [Unit](../../../test/unit/ds/trie/DoubleArrayTrieTest.java)   |
-| `SuffixArray`               | 接尾辞配列とLCP配列。部分文字列の検索に対応                          | —                                       | [SuffixArray](../../../src/lib/string/suffix/SuffixArray.java)         | [Example](../../../test/example/string/suffix/SuffixArrayExample.java) | [Unit](../../../test/unit/string/suffix/SuffixArrayTest.java) |
 | `CompactTrie`（未実装）     | ビットマップで子を管理する圧縮Trie                                   | —                                       | [CompactTrie](../../../src/lib/ds/trie/CompactTrie.java)               | —                                                                      | —                                                             |
 | `SuffixAutomaton`（未実装） | すべての部分文字列を線形個の状態で表すオートマトン                   | —                                       | [SuffixAutomaton](../../../src/lib/string/suffix/SuffixAutomaton.java) | —                                                                      | —                                                             |
 | `BinaryTrie`（未実装）      | 整数集合のXORクエリ向けの二分Trie                                    | —                                       | [BinaryTrie](../../../src/lib/ds/trie/BinaryTrie.java)                 | —                                                                      | —                                                             |
@@ -54,7 +53,6 @@
 - [PatriciaTrie](../../../src/lib/ds/trie/PatriciaTrie.java)：ビット単位の分岐による二分Trie（葉でキー照合）
 - [TernarySearchTree](../../../src/lib/ds/trie/TernarySearchTree.java)：三分探索木。文字比較の三方向分岐で省メモリにプレフィックス検索を提供
 - [DoubleArrayTrie](../../../src/lib/ds/trie/DoubleArrayTrie.java)：BASE/CHECK 2配列による静的構築Trie。検索が高速
-- [SuffixArray](../../../src/lib/string/suffix/SuffixArray.java)：接尾辞配列+LCP配列（簡易構築版、部分文字列検索 `contains` 付き）
 - [CompactTrie](../../../src/lib/ds/trie/CompactTrie.java)（未実装）：ビットマップ圧縮Trie
 - [SuffixAutomaton](../../../src/lib/string/suffix/SuffixAutomaton.java)（未実装）：全ての部分文字列を線形個の状態で表すオートマトン
 - [BinaryTrie](../../../src/lib/ds/trie/BinaryTrie.java)（未実装）：整数集合のXORクエリ向け二分Trie
@@ -66,6 +64,7 @@
 
 いずれも完全一致の存在判定は `search` で可能です。部分一致の存在判定（例：`SuffixTrie#search("ana")`
 で末尾一致のみ判断）はできない点に注意してください。
+部分文字列の検索には、文字列の [`SuffixArray`](../../string/README.md#sequence--suffix-の実装) を使います。
 
 ## 注意事項
 
