@@ -66,7 +66,7 @@ if not exist "%JFR_LOG_DIR%" mkdir "%JFR_LOG_DIR%"
 if not exist "%STARTUP_LOG_DIR%" mkdir "%STARTUP_LOG_DIR%"
 
 echo [1/4] Compiling benchmark classes...
-%JAVAC_EXE% --release 24 -encoding UTF-8 -cp "%CP_LIBS%" -d "%OUT_PATH%" "%SRC_PATH%\FastScanner.java" "%SRC_PATH%\FastPrinter.java" "%TEST_PATH%\FastScanner2.java" "%TEST_PATH%\FastPrinter2.java" "%TEST_PATH%\Test1.java" "%TEST_PATH%\Test2.java" "%TEST_PATH%\GenerateTestInput.java"
+%JAVAC_EXE% --release 24 -encoding UTF-8 -cp "%CP_LIBS%" -sourcepath "%PROJECT_ROOT%src" -d "%OUT_PATH%" "%SRC_PATH%\FastScanner.java" "%SRC_PATH%\FastPrinter.java" "%TEST_PATH%\FastScanner2.java" "%TEST_PATH%\FastPrinter2.java" "%TEST_PATH%\Test1.java" "%TEST_PATH%\Test2.java" "%TEST_PATH%\GenerateTestInput.java"
 if errorlevel 1 (
     echo [ERROR] Compilation failed.
     exit /b 1

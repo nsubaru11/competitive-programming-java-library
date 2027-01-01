@@ -92,7 +92,7 @@ mkdir -p "$OUT_PATH" "$GC_LOG_DIR" "$JFR_LOG_DIR" "$STARTUP_LOG_DIR"
 
 echo "[1/4] Compiling benchmark classes..."
 # コンパイル時にも外部ライブラリをクラスパスに含める
-$JAVAC_EXE --release 24 -encoding UTF-8 -cp "$CP_LIBS" -d "$OUT_PATH" "$SRC_PATH/FastScanner.java" "$SRC_PATH/FastPrinter.java" "$TEST_PATH/FastScanner2.java" "$TEST_PATH/FastPrinter2.java" "$TEST_PATH/Test1.java" "$TEST_PATH/Test2.java" "$TEST_PATH/GenerateTestInput.java"
+$JAVAC_EXE --release 24 -encoding UTF-8 -cp "$CP_LIBS" -sourcepath "${PROJECT_ROOT}src" -d "$OUT_PATH" "$SRC_PATH/FastScanner.java" "$SRC_PATH/FastPrinter.java" "$TEST_PATH/FastScanner2.java" "$TEST_PATH/FastPrinter2.java" "$TEST_PATH/Test1.java" "$TEST_PATH/Test2.java" "$TEST_PATH/GenerateTestInput.java"
 if [ $? -ne 0 ]; then
     echo "[ERROR] Compilation failed."
     exit 1
