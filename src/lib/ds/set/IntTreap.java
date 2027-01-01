@@ -100,7 +100,7 @@ public final class IntTreap implements Iterable<Integer> {
 	}
 
 	public boolean removeAt(final int index) {
-		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, size);
 		final int oldSize = size;
 		root = root.removeAt(index);
 		update();
@@ -185,7 +185,7 @@ public final class IntTreap implements Iterable<Integer> {
 	}
 
 	public int getByIndex(int index) {
-		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, size);
 		Node cur = root;
 		while (cur != null) {
 			final int leftSize = cur.left == null ? 0 : cur.left.size;

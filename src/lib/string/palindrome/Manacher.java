@@ -1,6 +1,7 @@
 package lib.string.palindrome;
 
 import java.nio.*;
+import java.util.*;
 
 import static java.lang.Math.*;
 
@@ -113,32 +114,24 @@ public final class Manacher {
 	}
 
 	public int getOddPalindromeLengthAt(int center) {
-		if (center < 0 || center >= chars.length) {
-			throw new IllegalArgumentException("Center index out of bounds: " + center);
-		}
+		Objects.checkIndex(center, chars.length);
 		return palindromeLengths[center << 1];
 	}
 
 	public int getEvenPalindromeLengthAt(int center) {
-		if (center < 0 || center >= chars.length - 1) {
-			throw new IllegalArgumentException("Center index out of bounds: " + center);
-		}
+		Objects.checkIndex(center, chars.length - 1);
 		return palindromeLengths[(center << 1) + 1];
 	}
 
 	public String getOddPalindromeAt(int center) {
-		if (center < 0 || center >= chars.length) {
-			throw new IllegalArgumentException("Center index out of bounds: " + center);
-		}
+		Objects.checkIndex(center, chars.length);
 		int len = getOddPalindromeLengthAt(center);
 		int start = center - (len >> 1);
 		return slice(start, start + len);
 	}
 
 	public String getEvenPalindromeAt(int center) {
-		if (center < 0 || center >= chars.length - 1) {
-			throw new IllegalArgumentException("Center index out of bounds: " + center);
-		}
+		Objects.checkIndex(center, chars.length - 1);
 		int length = getEvenPalindromeLengthAt(center);
 		int start = center - ((length - 1) >> 1);
 		return slice(start, start + length);

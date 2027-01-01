@@ -109,12 +109,12 @@ public final class LongAVLMultiset implements Iterable<Long> {
 	// endregion
 
 	public boolean removeAt(final long index) {
-		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, size);
 		return removeByIndex(index, false);
 	}
 
 	public boolean removeUniqueAt(final int index) {
-		if (index < 0 || uniqueSize <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, uniqueSize);
 		return removeByIndex(index, true);
 	}
 
@@ -179,12 +179,12 @@ public final class LongAVLMultiset implements Iterable<Long> {
 	}
 
 	public long getByIndex(long index) {
-		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, size);
 		return getByIndex(index, false).label;
 	}
 
 	public long getByUniqueIndex(int index) {
-		if (index < 0 || uniqueSize <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, uniqueSize);
 		return getByIndex(index, true).label;
 	}
 
@@ -354,22 +354,22 @@ public final class LongAVLMultiset implements Iterable<Long> {
 	}
 
 	public long prefixSum(final int i) {
-		if (i < 0 || size <= i) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(i, size);
 		return headSum(i + 1L, false);
 	}
 
 	public long prefixUniqueSum(final int i) {
-		if (i < 0 || uniqueSize <= i) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(i, uniqueSize);
 		return headSum(i + 1L, true);
 	}
 
 	public long suffixSum(final int i) {
-		if (i < 0 || size <= i) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(i, size);
 		return sum - headSum(i, false);
 	}
 
 	public long suffixUniqueSum(final int i) {
-		if (i < 0 || uniqueSize <= i) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(i, uniqueSize);
 		return uniqueSum - headSum(i, true);
 	}
 

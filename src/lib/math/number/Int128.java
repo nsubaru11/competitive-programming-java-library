@@ -1,5 +1,7 @@
 package lib.math.number;
 
+import java.util.*;
+
 public final class Int128 extends Number implements Comparable<Int128> {
 	private long hi, lo;
 
@@ -174,7 +176,7 @@ public final class Int128 extends Number implements Comparable<Int128> {
 	}
 
 	public boolean getBit(int i) {
-		if (i < 0 || i >= 128) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(i, 128);
 		if (i >= 64) return (hi >>> (i - 64) & 1) == 1;
 		return (lo >>> i & 1) == 1;
 	}

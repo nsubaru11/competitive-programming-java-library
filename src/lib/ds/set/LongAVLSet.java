@@ -101,7 +101,7 @@ public final class LongAVLSet implements Iterable<Long> {
 	}
 
 	public boolean removeAt(final int index) {
-		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, size);
 		final int oldSize = size;
 		root = root.removeAt(index);
 		update();
@@ -147,7 +147,7 @@ public final class LongAVLSet implements Iterable<Long> {
 	}
 
 	public long getByIndex(int index) {
-		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, size);
 		Node cur = root;
 		while (cur != null) {
 			final int leftSize = cur.left == null ? 0 : cur.left.size;

@@ -109,12 +109,12 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 	// endregion
 
 	public boolean removeAt(final long index) {
-		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, size);
 		return removeByIndex(index, false);
 	}
 
 	public boolean removeUniqueAt(final int index) {
-		if (index < 0 || uniqueSize <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, uniqueSize);
 		return removeByIndex(index, true);
 	}
 
@@ -179,7 +179,7 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 	}
 
 	public T getByIndex(long index) {
-		if (index < 0 || size <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, size);
 		Node cur = root;
 		while (cur != null) {
 			final long leftSize = cur.left == null ? 0 : cur.left.size;
@@ -196,7 +196,7 @@ public final class AVLMultiset<T extends Comparable<T>> implements Iterable<T> {
 	}
 
 	public T getByUniqueIndex(int index) {
-		if (index < 0 || uniqueSize <= index) throw new IndexOutOfBoundsException();
+		Objects.checkIndex(index, uniqueSize);
 		Node cur = root;
 		while (cur != null) {
 			final int leftSize = cur.left == null ? 0 : cur.left.uniqueSize;

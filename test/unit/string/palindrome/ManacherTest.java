@@ -69,10 +69,10 @@ final class ManacherTest {
 		@Test
 		void outOfRangeCenterThrows() {
 			final Manacher m = new Manacher("abc".toCharArray());
-			assertThrows(IllegalArgumentException.class, () -> m.getOddPalindromeLengthAt(3));
-			assertThrows(IllegalArgumentException.class, () -> m.getEvenPalindromeLengthAt(2), "偶数長の中心は n - 2 まで");
-			assertThrows(IllegalArgumentException.class, () -> m.getOddPalindromeAt(-1));
-			assertThrows(IllegalArgumentException.class, () -> m.getEvenPalindromeAt(2));
+			assertThrows(IndexOutOfBoundsException.class, () -> m.getOddPalindromeLengthAt(3));
+			assertThrows(IndexOutOfBoundsException.class, () -> m.getEvenPalindromeLengthAt(2), "偶数長の中心は n - 2 まで");
+			assertThrows(IndexOutOfBoundsException.class, () -> m.getOddPalindromeAt(-1));
+			assertThrows(IndexOutOfBoundsException.class, () -> m.getEvenPalindromeAt(2));
 		}
 	}
 }
