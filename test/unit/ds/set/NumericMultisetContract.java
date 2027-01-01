@@ -91,10 +91,13 @@ abstract class NumericMultisetContract extends MultisetContract {
 		@Test
 		void ranges() {
 			final Numeric s = numericSample();
-			assertEquals(40L, s.sumRange(1, 3), "l を除き r を含む");
+			assertEquals(40L, s.sumRange(1, 3), "l を含み r を除く");
+			assertEquals(100L, s.sumRange(0, 5));
 			assertEquals(0L, s.sumRange(2, 2));
-			assertEquals(50L, s.uniqueSumRange(0, 2));
+			assertEquals(30L, s.uniqueSumRange(0, 2));
+			assertEquals(60L, s.uniqueSumRange(0, 3));
 			assertThrows(IndexOutOfBoundsException.class, () -> s.sumRange(3, 1));
+			assertThrows(IndexOutOfBoundsException.class, () -> s.sumRange(0, 6));
 		}
 	}
 }

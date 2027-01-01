@@ -396,13 +396,13 @@ public final class LongAVLMultiset implements Iterable<Long> {
 	}
 
 	public long sumRange(final int l, final int r) {
-		if (l > r) throw new IndexOutOfBoundsException();
-		return prefixSum(r) - prefixSum(l);
+		Objects.checkFromToIndex(l, r, size);
+		return headSum(r, false) - headSum(l, false);
 	}
 
 	public long uniqueSumRange(final int l, final int r) {
-		if (l > r) throw new IndexOutOfBoundsException();
-		return prefixUniqueSum(r) - prefixUniqueSum(l);
+		Objects.checkFromToIndex(l, r, uniqueSize);
+		return headSum(r, true) - headSum(l, true);
 	}
 
 	public long first() {

@@ -86,8 +86,8 @@
 | `prefixUniqueSum(int i)`       | `long`     | ユニークインデックス0からiまでの累積和を返します。             |
 | `suffixSum(int i)`             | `long`     | インデックスiから最後までの累積和を返します。                  |
 | `suffixUniqueSum(int i)`       | `long`     | ユニークインデックスiから最後までの累積和を返します。          |
-| `sumRange(int l, int r)`       | `long`     | インデックスl(除く)からr(含む)までの区間和を返します。         |
-| `uniqueSumRange(int l, int r)` | `long`     | ユニークインデックスl(除く)からr(含む)までの区間和を返します。 |
+| `sumRange(int l, int r)`       | `long`     | インデックスl(含む)からr(除く)までの区間和を返します。         |
+| `uniqueSumRange(int l, int r)` | `long`     | ユニークインデックスl(含む)からr(除く)までの区間和を返します。 |
 
 ### 6. エンドポイント系メソッド
 
@@ -148,6 +148,7 @@
 | **バージョン 2.1** | 2025-10-17 | ドキュメント修正: メソッド名表記（suffixSum 系）と空集合時の挙動、sumRange の半開区間仕様を明確化                                                                |
 | **バージョン 3.0** | 2026-11-10 | `rank`・`uniqueRank` が存在しない値に挿入位置の補数を返すよう変更。`prefixSum`・`suffixSum`・`sumRange` と unique 版が部分木の中の和だけを返していた不具合を修正 |
 | **バージョン 4.0** | 2026-11-17 | 値が `[l, r)` に入る要素数 `count(l, r)` と、異なる要素の個数 `uniqueCount(l, r)` を追加                                                                         |
+| **バージョン 5.0** | 2027-01-02 | `sumRange`・`uniqueSumRange` を、左端を含み右端を含まない区間に変更                                                                                              |
 
 ### バージョン管理について
 
