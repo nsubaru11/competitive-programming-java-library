@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
       # リンク切れか、サイトで使えない数式があれば失敗する。
-      - uses: nsubaru11/competitive-programming-tools/.github/actions/build-site@f04001bff4169e8beba341819dc5bb923025a196
+      - uses: nsubaru11/competitive-programming-tools/.github/actions/build-site@ce2df7227beba5e5ca5c8f66c87bedb478e6146b
         with:
           upload: ${{ github.ref_name == github.event.repository.default_branch }}
 
