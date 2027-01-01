@@ -137,6 +137,10 @@ public final class Fraction {
 		return (numerator == 0 && f.numerator == 0) || (numerator == f.numerator && denominator == f.denominator);
 	}
 
+	public int hashCode() {
+		return 31 * Long.hashCode(numerator) + Long.hashCode(denominator);
+	}
+
 	public String toString() {
 		if (denominator == 1) return Long.toString(numerator);
 		return numerator + "/" + denominator;

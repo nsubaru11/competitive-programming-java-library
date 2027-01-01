@@ -96,4 +96,12 @@ final class FractionTest {
 			assertNotEquals(new Fraction(1, 2), "1/2");
 		}
 	}
+
+	@Test
+	void equalFractionsShareHash() {
+		final Set<Fraction> set = new HashSet<>();
+		set.add(new Fraction(1, 2));
+		set.add(new Fraction(1, 2));
+		assertEquals(1, set.size());
+	}
 }
