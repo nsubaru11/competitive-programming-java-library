@@ -46,7 +46,7 @@
 - `ntt`では`mod`が素数であり、変換長が`mod - 1`を割り切ることを前提とします。係数は`[0, mod)`に正規化して渡してください。
 - `convolveGcd` / `convolveLcm`では配列添字`t`が数学上の整数`t + 1`を表します。返却長は最大入力長であり、LCM畳み込みではその定義域外となる添字の結果を返しません。
 - `Convolution`の通常多項式畳み込みは、NTT向けの法では`convolveNtt`、それ以外の法では`convolveArbitraryMod`を利用できます。FFTは未実装です。
-- `PolynomialUtils`の係数は次数の昇順に格納します。
+- `PolynomialUtils`の係数は次数の降順に格納します。
 
 ## 利用例・テスト
 
