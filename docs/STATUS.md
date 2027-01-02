@@ -194,6 +194,6 @@ Javaの`available()`は全入力長を保証せず、`read`もshort readを許�
 1. `Convolution`は利用可能なNTT・任意mod・ビット演算・GCD / LCM畳み込みの契約を維持しつつ、FFTを実装します。
 2. `DivideConquer`を実装するか公開APIから隔離します。
 3. `FastScanner`の一括読み込みをEOF/short read対応にし、現行高速パスとベンチマーク比較します。
-4. 頻出度が高い`KMP`、`Dinic`、`TwoSat`、`SparseTable`、`WeightedUnionFind`を実装します。
+4. 頻出度が高い`KMP`、`Dinic`、`TwoSat`、`WeightedUnionFind`を実装します。
 5. `IntTreap`のsplit/mergeを完成させ、ランダムテストでAVL/TreeSetと照合します。
 6. 実装済みだが未検証のクラスへ小規模決定的テストを追加し、詳細ガイドのメソッド表をソースからシグネチャ単位で機械比較する保守チェックを追加します。

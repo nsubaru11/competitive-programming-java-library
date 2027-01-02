@@ -1,7 +1,7 @@
 # FastIO24 Benchmark
 
 `FastScanner` / `FastPrinter`（src 本体）と、比較用実装 `FastScanner2` / `FastPrinter2`
-（ストリーミング型・本フォルダ内）の性能を比較計測するためのベンチマーク一式です。
+（ストリーミング型）の性能を比較計測するためのベンチマーク一式です。
 
 ## 構成
 

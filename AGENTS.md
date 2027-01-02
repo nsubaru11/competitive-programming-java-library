@@ -42,15 +42,15 @@
 - Java 24 向けのライブラリで `Sorter.sort` を使っている箇所は、整列速度を優先し、提出コードを短くするために `Arrays.sort` に置き換えない。`lib.io.compat17` は Java 17 互換を保つ。
 - `@SuppressWarnings("unused")` は付けない。未使用の警告は IDE の設定側で扱う。
 - static ユーティリティは、`final` クラス、private コンストラクタ、static メソッドを基本にする（例：`src/lib/search/BinarySearch.java`）。二分探索の API は、挿入位置をビット反転（`~index`）の意味で返す。
-- 汎用のデータ構造は、必要なら操作の関数を受け取る（例：`src/lib/ds/SegmentTree.java`）。
-- 依存は標準ライブラリと `lib.*` だけにする。`lib.*` どうしは通常の import で依存し、依存グラフは小さく、できるだけ循環させない。上位のアルゴリズムの中に、共通部品の私的な複製を戻さない（`lib.graph.Kruskal` は `lib.ds.UnionFind` を使う）。
+- 汎用のデータ構造は、必要なら操作の関数を受け取る（例：`src/lib/ds/segmenttree/SegmentTree.java`）。
+- 依存は標準ライブラリと `lib.*` だけにする。`lib.*` どうしは通常の import で依存し、依存グラフは小さく、できるだけ循環させない。上位のアルゴリズムの中に、共通部品の私的な複製を戻さない（`lib.graph.Kruskal` は `lib.ds.unionfind.UnionFind` を使う）。
 - 桁やバイトの順序を公開する API は、具体例で順序を書く。ビッグエンディアンは最上位の単位が先で、`00121` は `121`。リトルエンディアンは最下位の単位が先で、10進の桁として読むと `00121` は `12100`。
 
 ### バンドラとの互換
 
 - `lib.*` の import は、提出側のバンドラが推移的に展開する。次は使わない。
     - `import static lib...`（バンドラが展開できない）
-    - メソッド本文中の完全修飾名（`lib.ds.UnionFind` など。展開はできるが、依存は通常の import で表す）
+    - メソッド本文中の完全修飾名（`lib.ds.unionfind.UnionFind` など。展開はできるが、依存は通常の import で表す）
 - トップレベル型の単純名が、ほかとぶつからないようにする。同じパッケージの中だけで暗黙に参照している兄弟クラスも、推移的な依存になることに注意する。
 - 古い `Algorithms/` や `DataStructures/` のパス、デフォルトパッケージを前提にした説明を足さない。
 
@@ -80,7 +80,7 @@
 
 ## 提出との連携
 
-- 解答は、ローカルで編集するときは `import lib.ds.UnionFind;` のような通常の import を使う。
+- 解答は、ローカルで編集するときは `import lib.ds.unionfind.UnionFind;` のような通常の import を使う。
 - import に頼った生のソースは、AtCoder に提出できない。ランナーの `lr run`、`lr test`、`lr localtest`、`lr crosscheck`、`lr submit`、`lr tomain`、`lr toclip` は、すべてバンドルしたソースを対象にする。
 - 手動の代替手段を残す。バンドルされるクラスの完全修飾名は、`src/` のソースに対応する。バンドラの出力は、展開したクラスの一覧を報告する。
 

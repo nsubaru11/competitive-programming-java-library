@@ -5,7 +5,7 @@
 ## 配置と命名
 
 - `lib` の package に対応するフォルダへ置きます。例えば `lib.ds.map` のテストは `test/unit/ds/map/` に置き、package は `unit.ds.map` とします。
-- `lib` の1クラスに対してテストも1クラス・1ファイルとし、クラス名は `<対象>Test` とします。例: `IntBITTest`。既存の `PriorityQueueTest` のように、Guide の単位で型別クラスをまとめたものもあります。
+- `lib` の1クラスに対してテストも1クラス・1ファイルとし、クラス名は `<対象>Test` とします。例: `IntBITTest`。
 - クラス名を `Test` にしません。`@Test` が自分自身のクラスを指してコンパイルエラーになります。
 - テストはバンドル対象外のため、`import static org.junit.jupiter.api.Assertions.*;` を使っても構いません。
 

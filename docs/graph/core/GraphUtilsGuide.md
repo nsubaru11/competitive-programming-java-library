@@ -47,9 +47,9 @@
 |----------------------------------------|------------|----------------------------------------------|
 | `topologicalSort(DirectedGraph graph)` | `int[]`    | トポロジカル順。閉路があれば`null`           |
 | `hasCycle(DirectedGraph graph)`        | `boolean`  | 有向閉路があれば`true`                       |
-| `findCycle(DirectedGraph graph)`       | `Diameter` | 最初に見つけた有向閉路。閉路がなければ`null` |
+| `findCycle(DirectedGraph graph)`       | `Cycle`    | 最初に見つけた有向閉路。閉路がなければ`null` |
 | `hasCycle(UndirectedGraph graph)`      | `boolean`  | 無向閉路があれば`true`                       |
-| `findCycle(UndirectedGraph graph)`     | `Diameter` | 最初に見つけた無向閉路。閉路がなければ`null` |
+| `findCycle(UndirectedGraph graph)`     | `Cycle`    | 最初に見つけた無向閉路。閉路がなければ`null` |
 
 ### 4. 強連結成分分解
 
@@ -65,7 +65,7 @@
 | `Cycle.edges()`    | `int[]`    | 頂点列の対応する辺ID列 |
 | `Cycle.size()`     | `int`      | 閉路の頂点数および辺数 |
 
-`Diameter`では、`vertices[i]`から`vertices[(i + 1) % cycle.size()]`へ
+`Cycle`では、`vertices[i]`から`vertices[(i + 1) % cycle.size()]`へ
 `edges[i]`番の辺で進みます。有向グラフでは有向辺ID、無向グラフでは無向辺IDです。
 `vertices()`と`edges()`が返す配列はコピーされません。
 
